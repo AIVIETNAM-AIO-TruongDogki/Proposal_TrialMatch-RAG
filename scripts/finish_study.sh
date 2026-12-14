@@ -19,7 +19,20 @@ fi
 DEVICE=${DEVICE:-cpu}
 say() { printf '\n== %s ==\n' "$*"; }
 
+# ---------------------------------------------------------------- 2022 + 2021 (no 2023 dependency)
+say "S5 2022 (only pairs new in the regenerated top-20)"
+$PY -m src.reasoning.reason --run runs/hybrid.test.txt --year 2022 || true
+say "S4 2022"
+$PY -m src.reasoning.whole_trial --year 2022 --workers 4 || true
+say "S4 2021 (fill)"
+$PY -m src.reasoning.whole_trial --year 2021 --workers 2 || true
+
 # ---------------------------------------------------------------- 2023 retrieval
+# Never start a second encoder on the same checkpoint folder: wait for one
+# already running (it may have been started by hand or an earlier call).
+while pgrep -f "scripts/dense_reuse.py" >/dev/null; do
+  echo "  cho dense_reuse dang chay xong ..."; sleep 120
+done
 if [ ! -f runs/dense.2023.txt ]; then
   [ -f indexes/dense/qwen3.base.2023.npz ] || {
     say "dense index 2023"
@@ -34,17 +47,11 @@ fi
   --lexical runs/bm25_prof_narr.2023.txt --dense runs/dense.2023.txt \
   --out runs/hybrid.2023.txt --year 2023; }
 
-# ---------------------------------------------------------------- LLM systems
-say "S5 2022 (only pairs new in the regenerated top-20)"
-$PY -m src.reasoning.reason --run runs/hybrid.test.txt --year 2022 || true
-say "S4 2022"
-$PY -m src.reasoning.whole_trial --year 2022 --workers 4 || true
+# ---------------------------------------------------------------- 2023 LLM systems
 say "S5 2023"
 $PY -m src.reasoning.reason --run runs/hybrid.2023.txt --year 2023 --db data/trials2023.db || true
 say "S4 2023"
 $PY -m src.reasoning.whole_trial --year 2023 --db data/trials2023.db --workers 4 || true
-say "S4 2021 (fill)"
-$PY -m src.reasoning.whole_trial --year 2021 --workers 2 || true
 
 say "trang thai"
 if ! $PY scripts/study_status.py; then
@@ -53,6 +60,7 @@ if ! $PY scripts/study_status.py; then
 fi
 
 # ---------------------------------------------------------------- S3 / S6 (no API)
+while pgrep -f "src.rerank.rerank" >/dev/null; do echo "  cho reranker dang chay ..."; sleep 120; done
 for spec in "2022 test data/trials.db" "2023 2023 data/trials2023.db"; do
   set -- $spec
   [ -f "runs/rerank_medcpt_crit.$2.txt" ] || { say "S3 MedCPT+criteria $1"; \
