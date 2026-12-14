@@ -52,7 +52,7 @@ evidence rules) was run on dev 2021 before any further test-set use:
 | **Whole-trial (S4)** | **0.4758** | **0.372** | **0.682** | 0.29 M |
 
 S4 beats S5 on dev (nDCG diff −0.055, 95% CI [−0.082, −0.028], $p=0.0002$), also on condensed
-lists, and S5 is not significantly better than the no-LLM age/sex filter ($p=0.098$). Configuration
+lists, and S5 is not significantly better than the no-LLM age/sex filter ($p=0.10$). Configuration
 is frozen (`6720e9b`); 2022 (retrospective) and 2023 (confirmatory, 37 judged questionnaire topics)
 decide the claim. Until then, the defensible value of criterion-level output is auditability, not
 ranking. Numbers: `results/_s4_vs_s5.2021.json`.

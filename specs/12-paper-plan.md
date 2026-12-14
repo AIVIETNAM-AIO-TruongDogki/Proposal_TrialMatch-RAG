@@ -26,7 +26,7 @@ on 2022 or 2023 was computed.
   nDCG@10 (0.4758 vs 0.4209; diff −0.055, CI [−0.082, −0.028], p = 0.0002), on X/(E+X)@10
   (+0.046 against S5), on condensed nDCG@10, trial-level F1 (0.68 vs 0.62) and E-vs-X AUROC
   (0.77 vs 0.72), at ~7× fewer output tokens. S5's best aggregation rule is still strict (M4).
-  S5 v2 vs S6 (age/sex filter, no LLM): +0.034, p = 0.098. Both H1 and H2 point **against** the
+  S5 v2 vs S6 (age/sex filter, no LLM): +0.034, p = 0.10. Both H1 and H2 point **against** the
   predicted direction on dev. Per §9, nothing is re-tuned to change this: 2022 (retrospective) and
   2023 (confirmatory) run as frozen, and §8's outcome table decides the claim.
 - **TREC 2023 facts (verified at ingest).** 451,538 trials; 40 questionnaire topics in 8 templates

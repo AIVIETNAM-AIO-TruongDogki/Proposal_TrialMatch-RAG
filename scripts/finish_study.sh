@@ -74,6 +74,9 @@ $PY scripts/s4_vs_s5.py --year 2023 --base-run runs/hybrid.2023.txt --db data/tr
   --extra "S0 BM25=runs/bm25_prof_narr.2023.txt" --extra "S1 dense=runs/dense.2023.txt" \
   --extra "S3 MedCPT+criteria=runs/rerank_medcpt_crit.2023.txt"
 
+say "paper tables"
+$PY scripts/paper_tables.py
+
 say "human-audit sets (2022)"
 [ -f annotation/judgments_2022.json ] || $PY scripts/make_annotation_sets.py --year 2022
 echo
