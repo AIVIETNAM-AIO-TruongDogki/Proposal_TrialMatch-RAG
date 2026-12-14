@@ -26,4 +26,4 @@ See also: [what "done" looks like](definition-of-done.md) for the minimum publis
 [research edge](research-edge.md) for where the write-up's contribution actually lives.
 
 ---
-[← specs index](README.md) · prev: [10 — End-to-end system](10-end-to-end-system.md)
+[← specs index](README.md) · prev: [10 — End-to-end system](10-end-to-end-system.md) · next: [12 — Paper plan](12-paper-plan.md)

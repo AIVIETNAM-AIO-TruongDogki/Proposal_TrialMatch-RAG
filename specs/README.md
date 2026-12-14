@@ -86,6 +86,7 @@ small — they are engineering, not research.
 - [Phase 9 — Evidence-grounded generation](09-evidence-grounded-generation.md)
 - [Phase 10 — End-to-end system](10-end-to-end-system.md)
 - [Phase 11 — Ablation study, error analysis, write-up](11-ablation-writeup.md)
+- [Phase 12 — Paper plan: controlled study, frozen protocol](12-paper-plan.md)
 
 ## Reference
 
