@@ -23,7 +23,7 @@ import json
 import sys
 
 from src.corpus import store
-from src.eval import data, metrics, run_io
+from src.eval import data, run_io
 from src.extraction import extract, gemini
 
 WINDOW = 20
@@ -100,6 +100,7 @@ def main() -> int:
     known = sum(1 for p in profiles.values() if patient_demo(p) != (None, None))
     print(f"S6 demographic: {len(fails)} cap bi loai trong top-{WINDOW} "
           f"({known}/{len(profiles)} benh an co tuoi/gioi). NIST cua cap bi loai: {lab}")
+    from src.eval import metrics  # pytrec_eval: not installed on the lite demo host
     agg = metrics.aggregate(metrics.evaluate(run, qrels))
     for k in ("eligible/ndcg_cut_10", "elig/contamination_10", "elig/judged_10"):
         print(f"  {k} = {agg[k]:.4f}")

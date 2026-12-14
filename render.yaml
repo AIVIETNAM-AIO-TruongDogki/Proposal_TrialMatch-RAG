@@ -1,0 +1,18 @@
+# Render Blueprint: the free-tier demo (deploy/render/Dockerfile).
+# GEMINI_API_KEY_1 is entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: trialmatch-rag
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: GEMINI_API_KEY_1
+        sync: false
+      - key: DEMO_GEMINI_DAILY_CAP
+        value: "150"
+      - key: DEMO_MATCH_CONCURRENCY
+        value: "1"

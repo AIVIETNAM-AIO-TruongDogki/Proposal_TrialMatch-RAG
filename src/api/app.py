@@ -30,7 +30,7 @@ from sse_starlette.sse import EventSourceResponse
 
 from src.api.pipeline import (CORPUS_SNAPSHOT_DATE, LIVE_TOP_N, MAX_NARRATIVE_CHARS,
                               RECRUITING_ONLY, run_match)
-from src.api.state import AppState
+from src.api.state import RETRIEVAL, AppState
 
 DAILY_CAP = int(os.environ.get("DEMO_GEMINI_DAILY_CAP", "150"))
 MATCH_CONCURRENCY = int(os.environ.get("DEMO_MATCH_CONCURRENCY", "2"))
@@ -60,9 +60,18 @@ def _client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
-@app.get("/")
+# DEMO_FRONTEND_DIR=frontend serves the static UI from this same process at
+# "/" (one URL, no CORS) — how the Hugging Face Space runs. Unset, the API
+# stays API-only and "/" is the health check, as before.
+FRONTEND_DIR = os.environ.get("DEMO_FRONTEND_DIR", "")
+
+
 async def health():
     return {"service": "trialmatch-rag-api", "status": "ok"}
+
+app.add_api_route("/health", health, methods=["GET"])
+if not FRONTEND_DIR:
+    app.add_api_route("/", health, methods=["GET"])
 
 
 @app.get("/quota")
@@ -73,7 +82,12 @@ async def quota_status(request: Request):
 @app.get("/meta")
 async def meta():
     """Static facts the UI must show next to any result."""
-    return {"corpus_snapshot": CORPUS_SNAPSHOT_DATE,
+    if RETRIEVAL == "ctgov":
+        return {"retrieval": "ctgov", "corpus_snapshot": None,
+                "corpus_source": "ClinicalTrials.gov API v2, searched at query time",
+                "recruiting_filter": True,
+                "status_source": "ClinicalTrials.gov API v2, at query time"}
+    return {"retrieval": "local","corpus_snapshot": CORPUS_SNAPSHOT_DATE,
             "corpus_source": "ClinicalTrials.gov snapshot (TREC Clinical Trials 2021/2022)",
             "recruiting_filter": RECRUITING_ONLY,
             "status_source": "ClinicalTrials.gov API v2, checked at query time"
@@ -130,3 +144,9 @@ async def match_stream(request: Request, body: MatchRequest):
             await state.concurrency.release()
 
     return EventSourceResponse(event_gen())
+
+
+if FRONTEND_DIR:
+    from fastapi.staticfiles import StaticFiles
+    # Mounted last so /health, /quota, /meta and /match/stream keep priority.
+    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

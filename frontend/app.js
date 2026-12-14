@@ -45,6 +45,15 @@ let corpusSnapshot = "2021-04-27";
 async function loadMeta() {
   try {
     const m = await (await fetch(`${API_BASE}/meta`)).json();
+    if (m.retrieval === "ctgov") {
+      dataNote.innerHTML =
+        "<strong>Data:</strong> trials are searched live on ClinicalTrials.gov at query time, " +
+        "open to patients only; only the extracted condition names are sent there, never your text. " +
+        "<strong>Lightweight deployment:</strong> retrieval here is the registry's own search, not the " +
+        "evaluated BM25 + dense pipeline over the TREC snapshot; criterion checking is the same. " +
+        "Always confirm eligibility with the trial team.";
+      return;
+    }
     corpusSnapshot = m.corpus_snapshot || corpusSnapshot;
     dataNote.innerHTML =
       `<strong>Data:</strong> trials come from a ClinicalTrials.gov snapshot dated ` +
@@ -224,7 +233,13 @@ form.addEventListener("submit", async (e) => {
 
     candidates({ nct_ids, status_filter: sf }) {
       const lines = [{ text: "Retrieving candidate trials… done", active: false }];
-      if (sf && sf.applied) {
+      if (sf && sf.source === "ctgov_search") {
+        lines.push({ text: sf.error
+          ? `ClinicalTrials.gov search failed (${sf.error}).`
+          : `Searched ClinicalTrials.gov for "${sf.query}": ${sf.found} open trials screened, ` +
+            `${sf.demographic_excluded} excluded by age/sex, ${sf.no_criteria} without parseable criteria.`,
+          active: false });
+      } else if (sf && sf.applied) {
         lines.push({ text: `Checked current status of ${sf.checked} top-ranked trials on ClinicalTrials.gov — ${sf.open} open to patients today.`, active: false });
       } else if (sf && sf.source === "snapshot" && sf.error) {
         lines.push({ text: `Could not reach ClinicalTrials.gov (${sf.error}) — showing unfiltered results; status shown is from the ${sf.corpus_snapshot} snapshot.`, active: false });

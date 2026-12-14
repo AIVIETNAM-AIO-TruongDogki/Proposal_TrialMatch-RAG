@@ -13,8 +13,8 @@ __pycache__/
 *.pyc
 .env
 
-# Not needed inside the backend image.
-frontend/
+# Not needed inside the backend image. (frontend/ IS needed: the free-tier
+# image in deploy/render serves the UI from the same process.)
 tests/
 paper/
 specs/

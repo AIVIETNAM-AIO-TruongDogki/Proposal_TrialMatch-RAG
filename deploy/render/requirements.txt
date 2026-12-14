@@ -1,0 +1,9 @@
+# Free-tier demo (DEMO_RETRIEVAL=ctgov): no torch, pyserini/JVM, numpy or indexes.
+# Versions match the project .venv; see src/api/live_search.py.
+fastapi==0.141.1
+uvicorn==0.57.0
+sse-starlette==3.8.0
+pydantic==2.14.4
+google-genai==2.20.0
+httpx==0.28.1
+python-dotenv==1.2.3

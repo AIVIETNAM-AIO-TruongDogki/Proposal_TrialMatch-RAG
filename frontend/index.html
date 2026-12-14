@@ -47,11 +47,15 @@
 </main>
 
 <script>
-  // Backend API URL — point this at your deployed backend. Defaults to a
-  // backend run locally per the README's "Live demo" section. Leave as ""
-  // (empty string) only if something else proxies /quota, /meta and /match/stream
-  // to the API on this same origin.
-  window.TRIALMATCH_API_BASE = "http://localhost:8000";
+  // Backend API URL. "" = same origin: the backend serves this page itself
+  // (DEMO_FRONTEND_DIR, as on the Hugging Face Space). A page opened from a
+  // file or a separate local server (README's "Live demo") talks to a
+  // backend on localhost:8000. Hosting the page elsewhere (e.g. GitHub Pages):
+  // set this to the backend's URL.
+  window.TRIALMATCH_API_BASE =
+    (location.protocol === "file:" ||
+     (["localhost", "127.0.0.1"].includes(location.hostname) && location.port !== "8000"))
+      ? "http://localhost:8000" : "";
 </script>
 <script src="app.js"></script>
 </body>
