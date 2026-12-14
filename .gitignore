@@ -20,6 +20,8 @@ logs/
 !results/rung?_*.json
 !results/_sig_ladder.2022.json
 !results/_error_taxonomy.2022.json
+# specs/12: so sanh S4 vs S5 (dung cache API, khong tai tao duoc neu mat)
+!results/_s4_vs_s5.*.json
 
 # Du lieu dan xuat: parse tu rawdata, dung lai duoc bang code
 data/*

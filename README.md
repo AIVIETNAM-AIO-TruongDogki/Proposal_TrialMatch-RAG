@@ -32,12 +32,20 @@ with the configuration frozen on dev-2021. Significance: paired bootstrap, 10k r
 
 † Reranking only reorders the top-N and truncates, so its Recall@1000 isn't comparable.
 
-**Central finding.** Three independent tiers of the pipeline (indexing, querying, model choice) all
-showed the same pattern on dev: improving medical relevance *increased* contamination. On test that
-pattern is significant too — going dense → hybrid raises official nDCG@10 ($p=0.0019$) while making
-contamination *worse* ($+0.0640$, $p=0.0010$). Rung 5 reverses it: contamination@10 drops
-$0.2460\to0.1600$ ($p<0.0001$) and elig nDCG@10 rises $0.3997\to0.4641$ ($p=0.0048$), at **no** cost
-to official nDCG@10 ($p=0.51$) and with recall untouched.
+**Central finding.** Rung 5 lowers the share of relevant-but-excluded trials in the top 10:
+contamination@10 drops $0.2460\to0.1600$ ($p<0.0001$) and elig nDCG@10 rises $0.3997\to0.4641$
+($p=0.0048$), with recall untouched. The effect survives conditioning on judged documents:
+EXCLUDED/(ELIGIBLE+EXCLUDED) in the top 10 falls $0.392\to0.265$ (95% CI of the change
+$[-0.169, -0.083]$). Official nDCG@10 does not change detectably ($p=0.51$, CI $[-0.025, +0.048]$) —
+that is "no detectable change", not proof that nothing was lost.
+
+**What is weaker than first reported.** On dev, three tiers (indexing, querying, model choice) showed
+contamination rising as relevance improved, and on test dense → hybrid raises raw contamination@10
+($+0.0640$, $p=0.0010$). But raw contamination counts unjudged documents as clean, and hybrid's
+judged@10 is much higher (0.722 → 0.912): holding dense's EXCLUDED-per-judged rate fixed, the coverage
+change alone explains ~75% of the rise, and the judged-conditional rate moves only $+0.018$
+(CI $[-0.025, +0.062]$). The "relevance ↑ ⇒ contamination ↑" pattern is therefore not established
+beyond pool coverage; it is a hypothesis for [specs/12](specs/12-paper-plan.md) to test.
 
 **Honest negatives.** On 50 test topics, dense beats lexical on no metric at significance ($p\ge0.10$
 across all five) — the dev ladder's monotone look doesn't survive the smaller sample. Reranking
@@ -51,11 +59,32 @@ never disqualifies). The grounding check turns out to verify that a quote is *ve
 is *relevant* — 25% of cases cleared an exclusion criterion with a real but unrelated quote, and all
 of them passed verification.
 
-**On the three-state design:** a forced-choice ablation (removing `unverifiable`, dev-2021) shows its
-contribution is *not* uniform — it wins Macro F1 (0.6222 vs 0.5851) but loses raw accuracy (0.6982 vs
-0.7134), because forcing a binary choice wrongly disqualifies more truly-eligible trials. F1, the
-metric this project treats as primary, favors three states.
-Details: [`specs/08`](specs/08-eligibility-reasoning.md).
+**On the three-state design — not demonstrated.** The forced-choice ablation (removing `unverifiable`,
+dev-2021) gives trial-level F1 with ELIGIBLE as positive class 0.6222 vs 0.5851 and accuracy 0.6982 vs
+0.7134; binary macro-F1 is 0.6855 vs 0.6831 — essentially tied. The ablation is also confounded: the
+forced branch reused the system prompt that says `unverifiable` is the default, so the verifier
+rejected 27.4% of its decisions vs 5.7% for three states. No claim that three states beat two is made.
+Details: [`specs/08`](specs/08-eligibility-reasoning.md), [Errata](#errata-december-2026).
+
+## Errata (December 2026)
+
+An audit of code, caches and the report (`TrialMatch-RAG.pdf`) found the following. Published Phase 11
+numbers are kept as they were produced; fixes are opt-in as **method v2** (`specs/12` §4) so the old
+numbers stay reproducible.
+
+| # | Issue | Effect on reported results | Fix |
+|---|---|---|---|
+| 1 | "Macro F1 0.6222" (this README, `specs/08`) is binary F1 with ELIGIBLE as positive class. | Mislabel only. Binary macro-F1 is 0.6855 (three states) vs 0.6831 (forced). | Relabelled; `src.reasoning.score` prints both. |
+| 2 | Forced-choice ablation reused the three-state system prompt ("`unverifiable` is the default"). | Verifier rejections 27.4% vs 5.7%; 16 vs 1 trials lost every decision. The ablation cannot show three states help. | Claim withdrawn; a consistent forced prompt is deferred with RQ5 (`specs/12`). |
+| 3 | Report §V.5 says rejected decisions become `unverifiable`; the code dropped them, and a trial with no surviving decision scored as disqualified. | Small (1 dev trial with no decision; 398 trials with ≥1 dropped). | v2: `trial_score(..., n_total=)` / `score --v2` count missing criteria as `unverifiable`. Live demo uses v2 and shows "not assessed" criteria. |
+| 4 | Report §VII.9.3 picks reasoning over reranking because it "does not break recall". Rung 4's low recall is the run being cut to top-100. | Argument void. On test, rung 4 vs 5 contamination is not distinguishable ($p=0.066$). | `src.rerank` now keeps the retrieval tail to depth 1,000 (`--no-tail` for the old behaviour). |
+| 5 | Rerankers scored `retrieval_text()`, which excludes criteria — they never saw an exclusion criterion. | Rung 4 vs 5 mixes model size, information access and depth. | `--with-criteria` (baseline S3 in `specs/12`). |
+| 6 | `official/P_10`, `official/recall_1000`, `official/recip_rank` used threshold rel > 0, counting EXCLUDED as relevant; TREC binary measures count only ELIGIBLE. | Affects those keys in result JSONs. The report's P@10 column already used eligible P@10. | `src/eval/metrics.py`: official binary measures at relevance level 2; nDCG still graded. |
+| 7 | pytrec_eval and `_rank()` broke score ties differently. | P@10 and contamination@10 could look at different top-10 sets (e.g. dense, topic `2022_9`). | Runs re-scored by rank before pytrec_eval. |
+| 8 | Strict score $(s-0.5u)/n$ is presented as a tunable weighting. | None: for surviving trials $s+u=n$, so ranking equals the satisfied ratio for any weight. | Documented in `aggregate.trial_score`. |
+| 9 | Related work: TrialGPT (Jin et al., 2024) already labels criteria with "not enough information"/"not applicable" and cites evidence sentences; Jullien et al. (2024) already compare aggregation rules. | The three-state design and quote grounding are not new by themselves. | Contribution re-scoped in `specs/12`: a controlled criterion-level vs whole-trial comparison. |
+| 10 | Contamination paradox (see "What is weaker than first reported" above). | Not established beyond pool coverage. | Supplementary-judgment study in `specs/12` §6. |
+| 11 | Error-analysis shares (40% / 31% / 25%) come from regex and word-overlap rules (`scripts/phase11_error_analysis.py`), not human annotation. | Indicative only. | Evidence audit in `specs/12` §7. |
 
 Dev-2021 numbers and per-phase detail: [`specs/03`](specs/03-lexical-retrieval.md)–[`specs/08`](specs/08-eligibility-reasoning.md).
 

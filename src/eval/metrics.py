@@ -1,11 +1,20 @@
 """Two metric families, always reported side by side.
 
 FAMILY 1 — OFFICIAL (for comparing against published papers)
-    Uses qrels as-is. Verified empirically against pytrec_eval:
-      * ndcg uses LINEAR gain (gain = rel), not 2^rel - 1;
-      * P / recall / recip_rank are BINARY with threshold rel > 0.
-    Consequence: an EXCLUDED(1) trial counts as a HIT in P@10 and MRR, and
-    gets positive gain in nDCG.
+    Uses qrels as-is, scored the way the TREC 2021/2022 overviews define it:
+      * ndcg uses the graded qrels with LINEAR gain (gain = rel), so an
+        EXCLUDED(1) trial gets positive gain;
+      * binary measures (P, recall, recip_rank, bpref) count ONLY ELIGIBLE(2)
+        as relevant (`relevance_level=2`).
+    Until specs/12 §4 the binary measures used pytrec_eval's default threshold
+    rel > 0, so `official/P_10` etc. counted EXCLUDED as hits. Result JSONs
+    written before that fix carry the old meaning for those keys.
+
+TIES. Every ranking here goes through `_rank()` (score desc, then doc id
+asc). pytrec_eval breaks ties its own way, so runs are re-scored by rank
+(`_by_rank`) before reaching it — otherwise a tie (common after FP16 dense
+scores are rounded) can make P@10 and contamination@10 look at different
+top-10 sets.
 
 FAMILY 2 — ELIGIBILITY-AWARE (measures this project's actual claim)
     Uses remapped qrels: only ELIGIBLE gets gain. Adds `contamination@k` —
@@ -92,18 +101,36 @@ def condense(run: Run, qrels: Qrels) -> Run:
             for t, docs in run.items()}
 
 
-def _pytrec(run: Run, qrels: Qrels) -> dict[str, dict[str, float]]:
+GRADED = {"ndcg_cut.10", "ndcg_cut.100"}
+BINARY = MEASURES - GRADED
+
+
+def _by_rank(run: Run) -> Run:
+    """Same ranking as `_rank()`, expressed as strictly decreasing scores."""
+    out = {}
+    for tid, docs in run.items():
+        order = _rank(docs)
+        out[tid] = {d: float(len(order) - i) for i, d in enumerate(order)}
+    return out
+
+
+def _pytrec(run: Run, qrels: Qrels, measures: set[str] = MEASURES,
+            relevance_level: int = 1) -> dict[str, dict[str, float]]:
     # pytrec_eval skips topics with no relevant documents; that behavior is kept as-is.
-    ev = pytrec_eval.RelevanceEvaluator(qrels, MEASURES)
-    return ev.evaluate(run)
+    ev = pytrec_eval.RelevanceEvaluator(qrels, measures, relevance_level=relevance_level)
+    return ev.evaluate(_by_rank(run))
 
 
 def evaluate(run: Run, qrels: Qrels) -> dict[str, dict[str, float]]:
     """Returns {metric_name: {topic_id: score}} for BOTH metric families."""
     per: dict[str, dict[str, float]] = {}
 
-    for label, q in (("official", qrels), ("eligible", eligible_only(qrels))):
-        res = _pytrec(run, q)
+    elig = eligible_only(qrels)
+    passes = (("official", qrels, GRADED, 1),     # graded gain 2/1/0
+              ("official", qrels, BINARY, 2),     # TREC: only ELIGIBLE is relevant
+              ("eligible", elig, MEASURES, 1))
+    for label, q, measures, level in passes:
+        res = _pytrec(run, q, measures, level)
         for tid, scores in res.items():
             for m, v in scores.items():
                 per.setdefault(f"{label}/{m}", {})[tid] = v
@@ -127,7 +154,7 @@ def aggregate(per_topic: dict[str, dict[str, float]]) -> dict[str, float]:
 
 # Print order. The two families are kept visually separate so no one misreads a row.
 REPORT_ORDER = [
-    ("CHINH THUC (excluded=1 duoc tinh diem)", [
+    ("CHINH THUC (nDCG: excluded=1 duoc tinh diem; P/MRR/recall: chi eligible)", [
         ("official/ndcg_cut_10",   "nDCG@10"),
         ("official/ndcg_cut_100",  "nDCG@100"),
         ("official/P_10",          "P@10"),

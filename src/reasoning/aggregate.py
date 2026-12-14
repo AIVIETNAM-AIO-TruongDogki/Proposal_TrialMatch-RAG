@@ -51,7 +51,7 @@ def _spread(raw: float, lo: float, hi: float) -> float:
 
 
 def trial_score(decisions: list[dict], rule: str = "strict",
-                infer_section: bool = True) -> float:
+                infer_section: bool = True, n_total: int | None = None) -> float:
     """Ranking score for one trial from its verified criterion-level decisions.
 
     strict  — any `violated` decision (any section) disqualifies the trial;
@@ -63,12 +63,24 @@ def trial_score(decisions: list[dict], rule: str = "strict",
 
     `infer_section=False` disables the negation-based section inference, to
     ablate how much of `lenient`'s behavior it accounts for.
+
+    `n_total` (method v2, specs/12 §4) is the trial's TOTAL criterion count.
+    A criterion with no surviving decision — the model skipped it, or the
+    verifier rejected its quote — then counts as `unverifiable` instead of
+    vanishing from the denominator, and a trial with no surviving decision at
+    all is no longer disqualified: missing information never disqualifies.
+    Left as None (v1, the Phase 8/11 numbers), only surviving decisions count
+    and an empty list is DISQUALIFIED, exactly as before.
+
+    Under `strict`, a surviving trial has sat + unv = n, so
+    (sat - 0.5*unv)/n = 1.5*(sat/n) - 0.5: the ranking is the satisfied ratio.
     """
-    if not decisions:
+    missing = max(0, n_total - len(decisions)) if n_total is not None else 0
+    if not decisions and not missing:
         return DISQUALIFIED
-    n = len(decisions)
+    n = len(decisions) + missing
     sat = sum(1 for d in decisions if d["label"] == "satisfied")
-    unv = sum(1 for d in decisions if d["label"] == "unverifiable")
+    unv = sum(1 for d in decisions if d["label"] == "unverifiable") + missing
     vio_any = sum(1 for d in decisions if d["label"] == "violated")
     sec_of = effective_section if infer_section else (lambda d: d.get("section"))
     vio_exc = sum(1 for d in decisions
@@ -94,7 +106,8 @@ def trial_score(decisions: list[dict], rule: str = "strict",
 
 def rerank_by_eligibility(base_run: dict, decisions_by: dict, rule: str = "strict",
                           keep_unjudged: bool = True,
-                          demote_disqualified: bool = False) -> dict:
+                          demote_disqualified: bool = False,
+                          n_total_by: dict | None = None) -> dict:
     """Re-rank a run by eligibility score, keeping retrieval score as tie-break.
 
     Trials outside the reasoned top-N keep their original relative order rather
@@ -106,6 +119,9 @@ def rerank_by_eligibility(base_run: dict, decisions_by: dict, rule: str = "stric
     31% of residual top-10 contamination is trials that were correctly disqualified
     and stayed visible only because every reasoned trial outranks every unreasoned
     one. They are still demoted, never dropped, for the recall reason above.
+
+    `n_total_by` maps (topic, nct) -> total criterion count to score with the
+    v2 missing-as-unverifiable policy (see `trial_score`); None keeps v1.
     """
     out: dict[str, dict[str, float]] = {}
     for tid, docs in base_run.items():
@@ -116,7 +132,8 @@ def rerank_by_eligibility(base_run: dict, decisions_by: dict, rule: str = "stric
             key = (tid, nct)
             tie = (n - i) / (n + 1)
             if key in decisions_by:
-                elig = trial_score(decisions_by[key], rule)
+                elig = trial_score(decisions_by[key], rule,
+                                   n_total=(n_total_by or {}).get(key))
                 if demote_disqualified and elig == DISQUALIFIED:
                     new[nct] = -1000.0 + tie
                 else:

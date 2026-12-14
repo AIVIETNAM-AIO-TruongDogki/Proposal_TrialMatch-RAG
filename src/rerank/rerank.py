@@ -14,6 +14,13 @@ qwen3   Qwen3-Reranker-0.6B: NOT a cross-encoder. It's an LLM asked "is this
         Forcing the cross-encoder interface on it produces a meaningless
         score with no error raised.
 
+Method v2 (specs/12 §4): the written run keeps the retrieval TAIL — reranked
+top-`depth` first, then ranks depth+1..1000 in their original order — so
+Recall@1000 stays comparable with every other rung (Phase 11's rung-4 recall
+was a truncation artefact). `--with-criteria` appends the eligibility-criteria
+text to each trial (baseline S3): without it the reranker never sees a single
+exclusion criterion, so it cannot be compared with eligibility reasoning.
+
 Hard ceiling: Recall@100. Reranking can't save a trial retrieval never
 returns — the input run's Recall@100 caps every reranker here. Report it
 before any score table, or you'd be tuning against something already capped.
@@ -69,8 +76,9 @@ class _CrossEncoder:
         self.torch = torch
         self.device = device
         self.tok = AutoTokenizer.from_pretrained(name)
-        self.mod = (AutoModelForSequenceClassification
-                    .from_pretrained(name).to(device).eval().half())
+        self.mod = AutoModelForSequenceClassification.from_pretrained(name).to(device).eval()
+        if str(device).startswith("cuda"):
+            self.mod = self.mod.half()    # fp16 only on GPU; CPU stays fp32
 
         labels = {str(v).lower(): int(k)
                   for k, v in (self.mod.config.id2label or {}).items()}
@@ -125,7 +133,8 @@ class _QwenReranker:
         self.device = device
         self.tok = AutoTokenizer.from_pretrained(name, padding_side="left")
         self.mod = AutoModelForCausalLM.from_pretrained(
-            name, dtype=torch.float16).to(device).eval()
+            name, dtype=torch.float16 if str(device).startswith("cuda") else torch.float32
+        ).to(device).eval()
         self.yes = self.tok.convert_tokens_to_ids("yes")
         self.no = self.tok.convert_tokens_to_ids("no")
 
@@ -203,33 +212,62 @@ def self_test(device: str = "cuda", keys: list[str] | None = None,
     return ok_all
 
 
-def doc_texts(nct_ids: list[str], conn) -> dict[str, str]:
-    """Trial text to rerank — must match store.retrieval_text() exactly, as used at index time."""
+def doc_texts(nct_ids: list[str], conn, with_criteria: bool = False) -> dict[str, str]:
+    """Trial text to rerank — store.retrieval_text() exactly, as used at index time.
+
+    `with_criteria` appends the raw eligibility-criteria block (baseline S3).
+    The topical part stays FIRST, so when a 512-token cross-encoder truncates,
+    it cuts criteria, not the title/conditions.
+    """
     out = {}
     for nct in nct_ids:
         t = store.get_trial(conn, nct)
-        out[nct] = store.retrieval_text(t) if t else ""
+        txt = store.retrieval_text(t) if t else ""
+        if with_criteria and t and t.get("criteria_raw"):
+            txt += "\nEligibility criteria:\n" + " ".join(t["criteria_raw"].split())
+        out[nct] = txt
     return out
+
+
+def with_tail(base_topic: dict[str, float], reranked: dict[str, float]) -> dict[str, float]:
+    """Reranked docs first (by reranker score), then the rest of the base run in
+    its original order — scores rewritten as ranks so nothing can interleave."""
+    head = sorted(reranked.items(), key=lambda kv: (-kv[1], kv[0]))
+    tail = [d for d, _ in sorted(base_topic.items(), key=lambda kv: (-kv[1], kv[0]))
+            if d not in reranked]
+    order = [d for d, _ in head] + tail
+    return {d: float(len(order) - i) for i, d in enumerate(order)}
 
 
 def rerank_run(run: dict, topics: dict[str, str], key: str, depth: int = DEPTH,
                device: str = "cuda", db: str = "data/trials.db",
-               score_mode: str = "auto") -> tuple[dict, float]:
+               score_mode: str = "auto", with_criteria: bool = False,
+               keep_tail: bool = True) -> tuple[dict, float]:
     conn = store.open_db(db)
     rr = load_reranker(key, device, score_mode)
     out: dict[str, dict[str, float]] = {}
+    n_pairs = n_trunc = 0
+    max_len = getattr(rr, "MAX_LEN", None)
     t0 = time.time()
     for n, tid in enumerate(sorted(run), 1):
         cand = [d for d, _ in sorted(run[tid].items(),
                                      key=lambda kv: (-kv[1], kv[0]))[:depth]]
-        texts = doc_texts(cand, conn)
-        scores = rr.score(topics[tid], [texts[d] for d in cand])
-        out[tid] = dict(zip(cand, scores))
+        texts = doc_texts(cand, conn, with_criteria)
+        docs = [texts[d] for d in cand]
+        if max_len and hasattr(rr, "tok"):
+            lens = [len(rr.tok(topics[tid], d)["input_ids"]) for d in docs]
+            n_trunc += sum(1 for x in lens if x > max_len)
+        n_pairs += len(docs)
+        scores = dict(zip(cand, rr.score(topics[tid], docs)))
+        out[tid] = with_tail(run[tid], scores) if keep_tail else scores
         if n % 25 == 0:
             print(f"    {n}/{len(run)} topic  {time.time()-t0:.0f}s", flush=True)
     el = time.time() - t0
-    print(f"  {key}: {len(run)} topic x {depth} = {len(run)*depth:,} cap, "
-          f"{el:.0f}s ({el/len(run):.2f}s/topic)")
+    print(f"  {key}{' +criteria' if with_criteria else ''}: {len(run)} topic x {depth} = "
+          f"{n_pairs:,} cap, {el:.0f}s ({el/len(run):.2f}s/topic)")
+    if n_pairs and max_len:
+        print(f"  bi cat o {max_len} token: {n_trunc:,}/{n_pairs:,} cap "
+              f"({n_trunc/n_pairs*100:.1f}%)")
     del rr
     import torch
     torch.cuda.empty_cache()
@@ -259,6 +297,10 @@ def main() -> int:
     ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
     ap.add_argument("--depth", type=int, default=DEPTH)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--with-criteria", action="store_true",
+                    help="noi them khoi tieu chi vao van ban trial (baseline S3, specs/12)")
+    ap.add_argument("--no-tail", action="store_true",
+                    help="chi ghi top-depth nhu Phase 7/11 (Recall@1000 khong so sanh duoc)")
     ap.add_argument("--score-mode", default="auto", choices=["auto", "logit0", "nli"],
                     help="cach doc logit cua head phan loai — 'auto' doc tu id2label "
                          "cua checkpoint, 'nli' ep logP(entailment)-logP(contradiction), "
@@ -294,12 +336,14 @@ def main() -> int:
     for key in keys:
         print(f"== {key} ==")
         r, el = rerank_run(base, topics, key, args.depth, args.device,
-                          score_mode=args.score_mode)
+                          score_mode=args.score_mode, with_criteria=args.with_criteria,
+                          keep_tail=not args.no_tail)
         a = metrics.aggregate(metrics.evaluate(r, qrels))
         # `key` can be a path when it isn't one of MODELS, and a '/' in it would
         # be read as a directory that doesn't exist. Keep the last segment only.
         out = args.out or f"runs/rerank_{key.rstrip('/').split('/')[-1]}.dev.txt"
-        run_io.write_run(out, r, f"rerank_{key}", depth=args.depth)
+        run_io.write_run(out, r, f"rerank_{key}",
+                         depth=args.depth if args.no_tail else 1000)
         rows.append({"model": key, "elig_ndcg10": a["eligible/ndcg_cut_10"],
                      "official_ndcg10": a["official/ndcg_cut_10"],
                      "contam10": a["elig/contamination_10"],

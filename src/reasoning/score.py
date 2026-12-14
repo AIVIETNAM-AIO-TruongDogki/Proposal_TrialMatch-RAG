@@ -3,7 +3,15 @@
     python -m src.reasoning.score --year 2021
     python -m src.reasoning.score --year 2021 --rule lenient --emit runs/elig.dev.txt
 
-Macro-F1 alone is gameable (answering `unverifiable` on everything scores
+Trial-level F1 below is BINARY F1 with ELIGIBLE as the positive class (plus
+binary macro-F1 over both classes) — not the criterion-level three-label
+Macro-F1 the proposal named, which needs criterion-level gold TREC lacks.
+
+`--v2` scores with method v2 (specs/12 §4): criteria with no surviving
+decision count as `unverifiable` (n_total from the cache's `n_criteria`), so
+a trial whose quotes all failed verification is no longer disqualified.
+
+Any F1 alone is gameable (answering `unverifiable` on everything scores
 tolerably while being useless), so it's always reported with the abstention
 rate and non-abstained accuracy. TREC qrels are trial-level only, so
 correctness here means criteria aggregated to a trial score checked against
@@ -53,7 +61,17 @@ def label_stats(decisions_by: dict) -> dict:
             "abstention": c["unverifiable"] / tot if tot else 0.0}
 
 
-def trial_level_eval(decisions_by: dict, qrels: dict, rule: str) -> dict:
+def n_total_map(blob: dict) -> dict:
+    """(topic, nct) -> total criterion count, from a reasoning cache blob."""
+    out = {}
+    for key, rec in blob["records"].items():
+        tid, nct = key.split("|", 1)
+        out[(tid, nct)] = rec.get("n_criteria")
+    return out
+
+
+def trial_level_eval(decisions_by: dict, qrels: dict, rule: str,
+                     n_total_by: dict | None = None) -> dict:
     """Aggregate to trial level and check against qrels (specs/08 path (a)).
 
     Predicted label: eligible if the aggregated score > 0 (not disqualified).
@@ -65,7 +83,8 @@ def trial_level_eval(decisions_by: dict, qrels: dict, rule: str) -> dict:
         if gold is None:
             continue                      # outside the judged pool, no conclusion possible
         y = 1 if gold == data.ELIGIBLE else 0
-        p = 1 if aggregate.trial_score(ds, rule) > 0 else 0
+        nt = (n_total_by or {}).get((tid, nct))
+        p = 1 if aggregate.trial_score(ds, rule, n_total=nt) > 0 else 0
         if p and y:
             tp += 1
         elif p and not y:
@@ -78,8 +97,12 @@ def trial_level_eval(decisions_by: dict, qrels: dict, rule: str) -> dict:
     prec = tp / (tp + fp) if tp + fp else 0.0
     rec = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
+    nprec = tn / (tn + fn) if tn + fn else 0.0
+    nrec = tn / (tn + fp) if tn + fp else 0.0
+    f1_neg = 2 * nprec * nrec / (nprec + nrec) if nprec + nrec else 0.0
     return {"n_judged": n, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
             "precision": prec, "recall": rec, "f1": f1,
+            "macro_f1": (f1 + f1_neg) / 2,
             "accuracy": (tp + tn) / n if n else 0.0}
 
 
@@ -95,6 +118,8 @@ def main() -> int:
     ap.add_argument("--emit", default=None, help="ghi run da xep lai")
     ap.add_argument("--demote-disqualified", action="store_true",
                     help="ha trial bi loai xuong DUOI trial chua suy luan (Phase 11 nhom A)")
+    ap.add_argument("--v2", action="store_true",
+                    help="method v2: tieu chi khong con quyet dinh = unverifiable (specs/12 §4)")
     ap.add_argument("--vs", default="results/bm25_best.dev.json")
     ap.add_argument("--out-dir", default=reason.OUT_DIR)
     args = ap.parse_args()
@@ -109,6 +134,9 @@ def main() -> int:
         return 1
 
     dec, blob = load_decisions(path)
+    ntot = n_total_map(blob) if args.v2 else None
+    if args.v2:
+        print("METHOD v2: tieu chi khong con quyet dinh duoc tinh la unverifiable")
     qrels = data.load_qrels(args.year)
     base = run_io.read_run(args.base_run)
 
@@ -125,12 +153,14 @@ def main() -> int:
 
     rules = list(aggregate.RULES) if args.all_rules else [args.rule]
     print(f"\nMUC TRIAL (gop tu tieu chi, doi chieu qrels {args.year})")
-    hdr = f"{'luat':10s} {'n':>6s} {'P':>7s} {'R':>7s} {'F1':>7s} {'acc':>7s}"
+    print("(F1 = F1 nhi phan, lop duong ELIGIBLE; mF1 = macro-F1 nhi phan hai lop)")
+    hdr = (f"{'luat':10s} {'n':>6s} {'P':>7s} {'R':>7s} {'F1':>7s} {'mF1':>7s} "
+           f"{'acc':>7s}")
     print(hdr); print("-" * len(hdr))
     for rule in rules:
-        e = trial_level_eval(dec, qrels, rule)
+        e = trial_level_eval(dec, qrels, rule, ntot)
         print(f"{rule:10s} {e['n_judged']:6,} {e['precision']:7.4f} "
-              f"{e['recall']:7.4f} {e['f1']:7.4f} {e['accuracy']:7.4f}")
+              f"{e['recall']:7.4f} {e['f1']:7.4f} {e['macro_f1']:7.4f} {e['accuracy']:7.4f}")
     print("\nLuu y: phep do nay do CA luat gop lan chat luong suy luan — qrels")
     print("chi co nhan muc trial, khong tach duoc hai thu (specs/08 duong (a)).")
 
@@ -140,15 +170,19 @@ def main() -> int:
         # `unverifiable` from the enum). Compute the forced file's own
         # expected hash instead.
         want_forced_hash = schema.prompt_hash(True, args.mode == "trial")
-        fdec, _ = load_decisions(forced_path, want_forced_hash)
+        fdec, fblob = load_decisions(forced_path, want_forced_hash)
+        fntot = n_total_map(fblob) if args.v2 else None
         if len(fdec) < len(dec):
             print(f"\n(Ablation ep buoc CHUA DAY DU: {len(fdec):,}/{len(dec):,} cap "
                   f"— chay --forced cho het truoc khi doc con so nay)")
-        fe = trial_level_eval(fdec, qrels, args.rule)
-        e = trial_level_eval(dec, qrels, args.rule)
+        fe = trial_level_eval(fdec, qrels, args.rule, fntot)
+        e = trial_level_eval(dec, qrels, args.rule, ntot)
         print(f"\nABLATION LUA CHON EP BUOC (kiem chung invariant 1)")
-        print(f"  ba trang thai  F1={e['f1']:.4f}  acc={e['accuracy']:.4f}")
-        print(f"  hai trang thai F1={fe['f1']:.4f}  acc={fe['accuracy']:.4f}")
+        print("  CANH BAO: nhanh ep buoc dung CHUNG system prompt noi 'unverifiable la")
+        print("  mac dinh' -> verifier vut ~27% quyet dinh (vs ~6%). So sanh nay bi")
+        print("  nhieu, KHONG chung minh duoc ba trang thai tot hon (specs/12 §4).")
+        print(f"  ba trang thai  F1={e['f1']:.4f}  mF1={e['macro_f1']:.4f}  acc={e['accuracy']:.4f}")
+        print(f"  hai trang thai F1={fe['f1']:.4f}  mF1={fe['macro_f1']:.4f}  acc={fe['accuracy']:.4f}")
         if fe["f1"] >= e["f1"]:
             print("  -> Hai trang thai lam KHONG KEM HON. Dong gop ba trang thai")
             print("     CHUA duoc chung minh tren du lieu nay — phai noi ro.")
@@ -157,7 +191,8 @@ def main() -> int:
 
     if args.emit:
         r = aggregate.rerank_by_eligibility(
-            base, dec, args.rule, demote_disqualified=args.demote_disqualified)
+            base, dec, args.rule, demote_disqualified=args.demote_disqualified,
+            n_total_by=ntot)
         run_io.write_run(args.emit, r, f"elig_{args.rule}")
         a_new = metrics.aggregate(metrics.evaluate(r, qrels))
         a_old = metrics.aggregate(metrics.evaluate(base, qrels))

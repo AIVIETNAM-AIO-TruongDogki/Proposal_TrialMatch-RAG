@@ -9,7 +9,7 @@ never add them, so no API call is needed — then re-scores rung 5 both ways.
 
 Two variants are measured, because the carve-out is the whole design question:
 without it a stated sex or age can no longer clear a criterion the patient
-cannot meet by definition. Reports Macro-F1 (the project's primary metric)
+cannot meet by definition. Reports trial-level F1 (ELIGIBLE as positive class)
 alongside contamination, since a rule that cuts contamination by disqualifying
 more trials is the exact failure the three-state design exists to avoid.
 """

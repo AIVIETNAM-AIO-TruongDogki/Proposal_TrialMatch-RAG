@@ -60,7 +60,7 @@ def supports(evidence: str, criterion_quote: str, exempt_demographic: bool = Tru
     clinic due to a left wrist mass"). Every one passed verification.
 
     NOT WIRED INTO `check()` — measured and rejected. On dev 2021 it drops 4,439
-    more decisions and makes every metric worse: Macro F1 0.6222 -> 0.5993,
+    more decisions and makes every metric worse: trial-level F1 (ELIGIBLE positive) 0.6222 -> 0.5993,
     accuracy 0.6982 -> 0.6078, and contamination@10 0.2813 -> 0.3000, i.e. the
     opposite of its purpose. The reason is the instrument, not the tuning: word
     overlap cannot tell "cleared an exclusion with an unrelated quote" (what we

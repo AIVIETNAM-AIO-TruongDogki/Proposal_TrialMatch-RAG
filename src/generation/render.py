@@ -47,7 +47,8 @@ def criterion_row(d: dict) -> dict:
     }
 
 
-def headline(n_criteria: int, n_satisfied: int, n_violated: int) -> str:
+def headline(n_criteria: int, n_satisfied: int, n_violated: int,
+             n_not_assessed: int = 0) -> str:
     """Verdict WITH the verified fraction — never a verdict on its own.
 
     Measured on the Phase 9 dev sample: a trial where 9 of 71 criteria were
@@ -56,32 +57,51 @@ def headline(n_criteria: int, n_satisfied: int, n_violated: int) -> str:
     correct (silence never disqualifies), so nothing here is a wrong label — the
     overstatement lives entirely in the wording. Carrying the count is the only
     fix that survives an automated check, since there is no error to detect.
+
+    `n_criteria` is the trial's TOTAL criterion count, including criteria with
+    no surviving decision (`n_not_assessed`). When nothing survived, there is
+    no basis for any verdict, so the card says so instead of "potentially
+    eligible — 0 of 0".
     """
+    if n_criteria and n_not_assessed >= n_criteria:
+        return (f"Not assessed — none of {n_criteria} criteria could be verified "
+                f"— requires clinician review.")
     verdict = "Likely ineligible" if n_violated else "Potentially eligible"
     return (f"{verdict} — {n_satisfied + n_violated} of {n_criteria} criteria "
             f"verified — requires clinician review.")
 
 
-def trial_card(trial: dict, decisions: list[dict], score: float) -> dict:
+def trial_card(trial: dict, decisions: list[dict], score: float,
+               n_total: int | None = None, rejections: dict | None = None) -> dict:
     """One ranked trial card, ready to JSON-serialize over SSE.
 
     `trial` is a dict from `store.get_trial()`. `decisions` is the verified
     output of `reason.run_batch_trial()`. No Gemini call happens here.
+
+    `n_total` is the trial's total criterion count. Criteria without a
+    surviving decision (skipped by the model, or a quote the verifier could
+    not find in the source) are reported as `n_not_assessed`, with the
+    verifier's reasons in `not_assessed_reasons`, rather than silently
+    dropped from the count.
     """
     rows = [criterion_row(d) for d in sorted(decisions, key=lambda x: x["criterion_idx"])]
     n_vio = sum(1 for r in rows if r["label"] == "violated")
     n_unv = sum(1 for r in rows if r["label"] == "unverifiable")
     n_sat = sum(1 for r in rows if r["label"] == "satisfied")
+    total = max(n_total if n_total is not None else len(rows), len(rows))
+    n_na = total - len(rows)
     return {
         "nct_id": trial["nct_id"],
         "title": trial.get("title") or "",
         "phase": trial.get("phase") or "",
         "status": trial.get("status") or "",
         "score": score,
-        "headline": headline(len(rows), n_sat, n_vio),
-        "n_criteria": len(rows),
+        "headline": headline(total, n_sat, n_vio, n_na),
+        "n_criteria": total,
         "n_satisfied": n_sat,
         "n_violated": n_vio,
         "n_unverifiable": n_unv,
+        "n_not_assessed": n_na,
+        "not_assessed_reasons": dict(rejections or {}),
         "criteria": rows,
     }

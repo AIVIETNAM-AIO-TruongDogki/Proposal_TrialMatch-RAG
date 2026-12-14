@@ -94,6 +94,26 @@ function renderCriterionRow(row) {
     </div>`;
 }
 
+// Why a criterion has no decision — keys are verify.check()'s rejection reasons.
+const NOT_ASSESSED_COPY = {
+  criterion_quote_not_in_criterion: "quoted criterion text not found in the trial",
+  patient_evidence_empty: "no supporting text cited from the narrative",
+  patient_evidence_not_in_narrative: "cited text not found in the narrative",
+  criterion_idx_bad: "model answer could not be matched to a criterion",
+  label_invalid: "invalid label returned",
+};
+
+function notAssessedNote(card) {
+  const n = card.n_not_assessed || 0;
+  if (!n) return "";
+  const reasons = Object.entries(card.not_assessed_reasons || {})
+    .map(([k, v]) => `${NOT_ASSESSED_COPY[k] || k} (${v})`)
+    .join("; ");
+  return `<div class="not-assessed-note">${n} of ${card.n_criteria} criteria were not assessed — ` +
+    `the model's answer could not be verified against the source text` +
+    `${reasons ? `: ${escapeHtml(reasons)}` : ""}. They count as undetermined, never as disqualifying.</div>`;
+}
+
 function renderTrialCard(card) {
   const el = document.createElement("details");
   el.className = "trial-card";
@@ -120,9 +140,11 @@ function renderTrialCard(card) {
         <span class="badge sat">${card.n_satisfied} satisfied</span>
         <span class="badge vio">${card.n_violated} violated</span>
         <span class="badge unv">${card.n_unverifiable} unverifiable</span>
+        ${card.n_not_assessed ? `<span class="badge na">${card.n_not_assessed} not assessed</span>` : ""}
       </div>
     </summary>
     <div class="criteria-table">
+      ${notAssessedNote(card)}
       ${decisive.map(renderCriterionRow).join("")}
       ${unknown.length ? `
         <details class="unknown-group">

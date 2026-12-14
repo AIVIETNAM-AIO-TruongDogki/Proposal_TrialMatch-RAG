@@ -90,31 +90,36 @@ async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
         "pool": min(STATUS_POOL, len(fused_order)),
         "corpus_snapshot": CORPUS_SNAPSHOT_DATE}}
 
-    async def reason_one(nct: str) -> tuple[str, list[dict], int]:
+    async def reason_one(nct: str) -> tuple[str, list[dict], int, int, dict]:
         crit = store.get_criteria(state.conn, nct)
         if not crit:
-            return nct, [], 0
+            return nct, [], 0, 0, {}
+        rejections: dict[str, int] = {}
         kept, _meta = await asyncio.to_thread(
             reason.run_batch_trial, gemini.MODEL, request_id, nct, crit,
-            narrative, state.conn, False, {}, reason.MAX_CRIT_PER_CALL)
+            narrative, state.conn, False, rejections, reason.MAX_CRIT_PER_CALL)
         calls = -(-len(crit) // reason.MAX_CRIT_PER_CALL)
-        return nct, kept, calls
+        return nct, kept, calls, len(crit), rejections
 
     tasks = [asyncio.create_task(reason_one(nct)) for nct in ranked]
-    decisions_by: dict[str, list[dict]] = {}
+    scores: dict[str, float] = {}
     for coro in asyncio.as_completed(tasks):
         try:
-            nct, kept, calls = await coro
+            nct, kept, calls, n_total, rejections = await coro
         except Exception as e:  # noqa: BLE001 — one bad trial must not cancel the whole request
             yield "trial_error", {"message": str(e)}
             continue
         n_gemini_calls += calls
-        decisions_by[nct] = kept
         trial = store.get_trial(state.conn, nct)
         if trial is None:
             continue
-        score = aggregate.trial_score(kept, rule=AGG_RULE)
-        card = render.trial_card(trial, kept, score)
+        # Method v2 (specs/12 §4): a criterion with no surviving decision counts
+        # as unverifiable, so a trial is never ranked as disqualified just
+        # because its quotes failed verification.
+        score = aggregate.trial_score(kept, rule=AGG_RULE, n_total=n_total)
+        scores[nct] = score
+        card = render.trial_card(trial, kept, score, n_total=n_total,
+                                 rejections=rejections)
         live = live_status.get(nct)
         if live:
             card["status"] = live["status"]
@@ -124,7 +129,7 @@ async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
             card["status_source"] = f"snapshot {CORPUS_SNAPSHOT_DATE}"
         yield "trial_result", card
 
-    final_order = sorted(decisions_by,
-                         key=lambda n: -aggregate.trial_score(decisions_by[n], rule=AGG_RULE))
+    # Ties (e.g. two disqualified trials) keep retrieval order.
+    final_order = sorted(scores, key=lambda n: (-scores[n], ranked.index(n)))
     yield "done", {"ranked": final_order, "elapsed_seconds": round(time.time() - t0, 1),
                    "gemini_calls": n_gemini_calls}
