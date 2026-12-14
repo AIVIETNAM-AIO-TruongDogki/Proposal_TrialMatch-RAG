@@ -16,6 +16,30 @@ deferred, stability runs reduced, human annotation done by a single annotator va
 controls. Week 1 also finishes the web demo and the report errata, and week 2 ends with an explicit
 off-ramp (§10). Changes are marked *(solo)* below.
 
+**Amendment 2 — 2026-12-14, configuration freeze and dev outcome.** Recorded *before* any S4/S5 result
+on 2022 or 2023 was computed.
+
+- **Freeze.** Systems S0–S6, prompts and scoring are frozen at commit `6720e9b` (S4 prompt hash
+  `b71d89e00b15`); later commits change analysis/reporting code only, never a system or prompt. The
+  primary endpoint, H1/H2 directions, units and tests (§8) are unchanged.
+- **Dev outcome (exploratory, 2021, `results/_s4_vs_s5.2021.json`).** S4 beats S5 v2 on eligible
+  nDCG@10 (0.4758 vs 0.4209; diff −0.055, CI [−0.082, −0.028], p = 0.0002), on X/(E+X)@10
+  (+0.046 against S5), on condensed nDCG@10, trial-level F1 (0.68 vs 0.62) and E-vs-X AUROC
+  (0.77 vs 0.72), at ~7× fewer output tokens. S5's best aggregation rule is still strict (M4).
+  S5 v2 vs S6 (age/sex filter, no LLM): +0.034, p = 0.098. Both H1 and H2 point **against** the
+  predicted direction on dev. Per §9, nothing is re-tuned to change this: 2022 (retrospective) and
+  2023 (confirmatory) run as frozen, and §8's outcome table decides the claim.
+- **TREC 2023 facts (verified at ingest).** 451,538 trials; 40 questionnaire topics in 8 templates
+  × 5; **37 judged** (topics 2, 11, 40 have no qrels); 33,870 qrels. The questionnaires state no age or
+  sex, so S6 is vacuous on 2023 and is reported for 2021/2022 only.
+- **2023 dense index (deviation, CPU-only machine).** Vectors are reused from the 2021 index for
+  328,123 byte-identical trials; 45,011 edited trials keep their 2021 vector (stale); new or edited
+  trials in the BM25 top-1000 union are encoded fresh (5,081); 73,323 new trials outside that union
+  are absent from the dense index (BM25 can still retrieve them, RRF keeps them). This affects the
+  2023 retrieval rungs only: S4 and S5 are compared on identical candidates. `scripts/dense_reuse.py`.
+- **Order of work forced by API quota** (free tier, 500 requests/key/day): S4 on 2022 and S4/S5 on
+  2023 may span several days; caches are resumable and every run is logged.
+
 ---
 
 ## 1. Positioning
@@ -177,7 +201,7 @@ numbers). The estimate below already accounts for that.
 | Week | Work | Gate |
 |---|---|---|
 | **1** | **Finish the demo:** end-to-end run on the full-data machine (POST/SSE, live status filter; raise `ctgov` pool to ~1000 if top-300 often yields < 5 open trials); show criteria rejected by the verifier instead of dropping them silently (the demo passes `rejections={}` and counts only kept decisions in "X of N verified"); show "not assessed" for a trial with no surviving decision instead of ranking it as disqualified; deploy (`DEMO_CORS_ORIGINS`). **Report errata** (see §11). **§4 fixes** in code (missing → `unverifiable`, official binary metrics at level 2, retrieval tail to 1,000, one tie-break). | demo runs live end to end; report and code agree |
-| **2** | M1 reproduce Phase 11 tables under v2; **M2 S4 on dev** (+ pilot SD/power); M3 S3-with-criteria + S6; M4 aggregation/demote ablations from cache; M5 pool sensitivity (0 API); ingest TREC 2023 (verify topic count) and build its indexes (5–8 GPU-h) | **configuration freeze** (record commit hash here) — and **off-ramp** |
+| **2** | M1 reproduce Phase 11 tables under v2; **M2 S4 on dev** (+ pilot SD/power); M3 S3-with-criteria + S6; M4 aggregation/demote ablations from cache; M5 pool sensitivity (0 API); ingest TREC 2023 (verify topic count) and build its indexes (5–8 GPU-h) | **configuration freeze** — `6720e9b` (Amendment 2) — and **off-ramp** |
 | **3** | S4 and S5 on 2022 and 2023; M6 stability (5 topics); randomization + Holm, bootstrap CIs, cost table | RQ1/RQ2 answered |
 | **4** | §7 evidence audit (100 pairs, ~10 h); §6 supplementary judgments (~240 pairs + 90 controls, ~25–30 h) | RQ3/RQ4 exploratory results |
 | **5** | Short paper (4 pages), figures, artefact packaging, reproducibility check | draft ready |

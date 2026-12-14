@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TrialMatch-RAG — human audit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#fafaf8; --fg:#1d1d1b; --muted:#6b6b66; --line:#dcdcd6; --accent:#1f5f8b;
+          --e:#2e7d32; --x:#b3261e; --n:#5f5f5f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:10px 16px;
+           border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:2; }
+  header h1 { font-size:16px; margin:0 12px 0 0; }
+  header .grow { flex:1; }
+  button, select, input[type=text] { font:inherit; }
+  button { padding:5px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { display:grid; grid-template-columns: 1fr 1.25fr; gap:0; height:calc(100vh - 52px); }
+  section { overflow:auto; padding:14px 18px; border-right:1px solid var(--line); }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 6px; }
+  .patient { white-space:pre-wrap; }
+  .crit { margin:0; padding-left:0; list-style:none; }
+  .crit li { padding:3px 0 3px 8px; border-left:3px solid var(--line); margin:2px 0; }
+  .crit li.inc { border-left-color:#8fb8d8; }
+  .crit li.exc { border-left-color:#e0a39d; }
+  .crit .idx { color:var(--muted); font-variant-numeric:tabular-nums; margin-right:6px; }
+  .labels { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 4px; }
+  .labels button { min-width:150px; text-align:left; }
+  .labels button.on[data-v=E] { background:var(--e); border-color:var(--e); }
+  .labels button.on[data-v=X] { background:var(--x); border-color:var(--x); }
+  .labels button.on[data-v=N] { background:var(--n); border-color:var(--n); }
+  .out { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:10px 0; background:#fff; }
+  .out h3 { margin:0 0 6px; font-size:15px; }
+  .item { border-top:1px dashed var(--line); padding:6px 0; }
+  .item .q { font-style:italic; }
+  .checks label { display:block; margin:2px 0; }
+  .muted { color:var(--muted); }
+  textarea { width:100%; min-height:48px; font:inherit; }
+  .empty { padding:40px; max-width:720px; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px; font-size:12px; }
+  .done { color:var(--e); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Human audit</h1>
+  <input type="file" id="file" accept=".json">
+  <span id="pos" class="muted"></span>
+  <span class="grow"></span>
+  <button id="prev" title="previous (←)">←</button>
+  <button id="next" title="next (→)">→</button>
+  <button id="nextTodo" title="next unlabelled (Enter)">next unlabelled</button>
+  <input type="text" id="annotator" placeholder="annotator id" size="10">
+  <button id="export">Export labels</button>
+  <label class="muted">import <input type="file" id="importFile" accept=".json"></label>
+</header>
+<main id="main">
+  <div class="empty">
+    <p>Load <code>judgments_2022.json</code> or <code>evidence_audit_2022.json</code> (made by
+    <code>scripts/make_annotation_sets.py</code>). Labels are kept in this browser
+    (localStorage) and can be exported/imported as JSON.</p>
+    <p><b>Blind:</b> never open the <code>_key_*.json</code> files while annotating.
+    Read <code>GUIDELINE.md</code> first.</p>
+    <p>Keys: <kbd>e</kbd> <kbd>x</kbd> <kbd>n</kbd> label · <kbd>u</kbd> uncertain ·
+    <kbd>←</kbd> <kbd>→</kbd> move · <kbd>Enter</kbd> next unlabelled.</p>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v);
+  }
+  for (const c of kids) n.append(c instanceof Node ? c : document.createTextNode(String(c ?? "")));
+  return n;
+};
+
+let set = null, i = 0, labels = {};
+const storeKey = () => `audit:${set.task}:${set.year}`;
+const save = () => localStorage.setItem(storeKey(), JSON.stringify(labels));
+const load = () => { labels = JSON.parse(localStorage.getItem(storeKey()) || "{}"); };
+
+const AUDIT_CHECKS = [
+  ["quote_exists", "Every quoted span is really in the patient text / trial criteria"],
+  ["quote_relevant", "The quotes concern the criteria they are attached to"],
+  ["quote_sufficient", "The quotes are enough to justify the trial-level verdict"],
+  ["unstated_inference", "The verdict relies on information the patient text does NOT state"],
+  ["decisive_missed", "A decisive criterion (one that settles eligibility) was missed"],
+];
+
+function isDone(item) {
+  const l = labels[item.id];
+  if (!l) return false;
+  if (set.task === "judgments") return !!l.label;
+  return ["A", "B"].every((o) => l[o] && AUDIT_CHECKS.every(([k]) => l[o][k] !== undefined));
+}
+
+function trialPane(t) {
+  const crit = el("ol", { class: "crit" });
+  for (const c of t.criteria) {
+    crit.append(el("li", { class: (c.section || "").startsWith("exc") ? "exc" : "inc" },
+      el("span", { class: "idx" }, `[${c.idx}] ${c.section || ""}`), c.text));
+  }
+  return [
+    el("h2", {}, "Trial"),
+    el("div", {}, el("b", {}, t.title || "(no title)")),
+    el("div", { class: "muted" }, (t.conditions || []).join("; ")),
+    el("h2", {}, "Summary"),
+    el("div", {}, t.summary || "—"),
+    el("h2", {}, `Eligibility criteria (${t.criteria.length})`),
+    crit,
+  ];
+}
+
+function judgmentPane(item) {
+  const l = labels[item.id] || (labels[item.id] = {});
+  const pick = (v) => { l.label = v; l.at = new Date().toISOString(); save(); render(); };
+  const btn = (v, text) => el("button", { "data-v": v, class: l.label === v ? "on" : "", onclick: () => pick(v) }, text);
+  return [
+    el("h2", {}, "Your label"),
+    el("div", { class: "labels" },
+      btn("E", "E — eligible (e)"), btn("X", "X — excluded (x)"), btn("N", "N — not relevant (n)")),
+    el("label", {}, el("input", { type: "checkbox", ...(l.uncertain ? { checked: "" } : {}),
+      onchange: (ev) => { l.uncertain = ev.target.checked; save(); } }), " uncertain (u)"),
+    el("h2", {}, "Note (optional)"),
+    el("textarea", { oninput: (ev) => { l.note = ev.target.value; save(); } }, l.note || ""),
+  ];
+}
+
+function outputBox(item, key) {
+  const o = item.outputs[key];
+  const l = labels[item.id] || (labels[item.id] = {});
+  const lo = l[key] || (l[key] = {});
+  const box = el("div", { class: "out" },
+    el("h3", {}, `Output ${key} — verdict: ${o.verdict}`));
+  if (o.rationale) box.append(el("div", { class: "muted" }, o.rationale));
+  if (o.n_unverifiable !== undefined) box.append(el("div", { class: "muted" }, `${o.n_unverifiable} criteria left unverifiable`));
+  for (const it of o.items) {
+    box.append(el("div", { class: "item" },
+      el("div", {}, el("b", {}, `[${it.criterion_idx}] ${it.label}`)),
+      el("div", {}, "criterion: ", el("span", { class: "q" }, it.criterion_quote || "—")),
+      el("div", {}, "patient: ", el("span", { class: "q" }, it.patient_evidence || "—")),
+      it.reasoning ? el("div", { class: "muted" }, it.reasoning) : ""));
+  }
+  if (!o.items.length) box.append(el("div", { class: "muted" }, "(no cited evidence)"));
+  const checks = el("div", { class: "checks" });
+  for (const [k, text] of AUDIT_CHECKS) {
+    const row = el("div", {}, text, " ");
+    for (const v of ["yes", "no"]) {
+      row.append(el("label", { style: "display:inline; margin-left:8px" },
+        el("input", { type: "radio", name: `${item.id}-${key}-${k}`, ...(lo[k] === v ? { checked: "" } : {}),
+          onchange: () => { lo[k] = v; l.at = new Date().toISOString(); save(); updatePos(); } }), ` ${v}`));
+    }
+    checks.append(row);
+  }
+  box.append(el("h2", {}, "Audit"), checks);
+  return box;
+}
+
+function updatePos() {
+  const done = set.items.filter(isDone).length;
+  $("#pos").textContent = `${i + 1} / ${set.items.length} · ${set.items[i].id} · labelled ${done}`;
+}
+
+function render() {
+  const item = set.items[i];
+  const left = el("section", {},
+    el("h2", {}, `Patient ${item.topic_id}`), el("div", { class: "patient" }, item.patient),
+    ...(set.task === "judgments" ? judgmentPane(item) :
+        [el("h2", {}, "Outputs (order randomised)"), outputBox(item, "A"), outputBox(item, "B"),
+         el("h2", {}, "Note (optional)"),
+         el("textarea", { oninput: (ev) => { labels[item.id].note = ev.target.value; save(); } },
+            (labels[item.id] || {}).note || "")]));
+  const right = el("section", {}, ...trialPane(item.trial));
+  $("#main").replaceChildren(left, right);
+  updatePos();
+}
+
+function go(d) { if (!set) return; i = Math.max(0, Math.min(set.items.length - 1, i + d)); render(); }
+function nextTodo() {
+  if (!set) return;
+  for (let k = 1; k <= set.items.length; k++) {
+    const j = (i + k) % set.items.length;
+    if (!isDone(set.items[j])) { i = j; render(); return; }
+  }
+}
+
+$("#file").addEventListener("change", async (ev) => {
+  const f = ev.target.files[0]; if (!f) return;
+  set = JSON.parse(await f.text());
+  if (!["judgments", "evidence"].includes(set.task)) { alert("Unknown file"); set = null; return; }
+  load(); i = 0; render();
+});
+$("#importFile").addEventListener("change", async (ev) => {
+  const f = ev.target.files[0]; if (!f || !set) return;
+  const got = JSON.parse(await f.text());
+  if (got.task !== set.task || got.year !== set.year) { alert("File is for another set"); return; }
+  labels = { ...labels, ...got.labels }; save(); render();
+});
+$("#prev").onclick = () => go(-1);
+$("#next").onclick = () => go(1);
+$("#nextTodo").onclick = nextTodo;
+$("#annotator").value = localStorage.getItem("audit:annotator") || "";
+$("#annotator").oninput = (ev) => localStorage.setItem("audit:annotator", ev.target.value);
+$("#export").onclick = () => {
+  if (!set) return;
+  const out = { task: set.task, year: set.year, annotator: $("#annotator").value,
+                exported_at: new Date().toISOString(), labels };
+  const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" })),
+                      download: `labels_${set.task}_${set.year}_${$("#annotator").value || "anon"}.json` });
+  a.click();
+};
+document.addEventListener("keydown", (ev) => {
+  if (!set || ["TEXTAREA", "INPUT"].includes(ev.target.tagName)) return;
+  if (ev.key === "ArrowLeft") go(-1);
+  else if (ev.key === "ArrowRight") go(1);
+  else if (ev.key === "Enter") nextTodo();
+  else if (set.task === "judgments") {
+    const l = labels[set.items[i].id] || (labels[set.items[i].id] = {});
+    const k = ev.key.toLowerCase();
+    if ("exn".includes(k) && k.length === 1) { l.label = k.toUpperCase(); l.at = new Date().toISOString(); save(); render(); }
+    else if (k === "u") { l.uncertain = !l.uncertain; save(); render(); }
+  }
+});
+</script>
+</body>
+</html>

@@ -53,6 +53,17 @@ def s4_scores(recs: dict) -> tuple[dict, dict, int]:
     return score, decision, n_invalid
 
 
+def s4_records(year: int, model: str, s5_keys) -> tuple[dict, dict, list]:
+    """S4 cache records, with every S5 pair S4 never answered (quota/5xx after
+    all retries) added as an invalid output — the same neutral score as an
+    unparseable answer. Returns (records, blob, missing keys)."""
+    blob = json.load(open(reason.cache_path(year, model, whole_trial.MODE, False),
+                          encoding="utf-8"))
+    missing = [k for k in s5_keys if k not in blob["records"]]
+    recs = {**{k: {"valid": False, "missing": True} for k in missing}, **blob["records"]}
+    return recs, blob, missing
+
+
 def rerank_scores(base: dict, sc: dict, demote: set | None = None) -> dict:
     """Same placement policy as aggregate.rerank_by_eligibility."""
     out = {}
@@ -96,13 +107,60 @@ def boot_ci(stat, tids: list, rng: random.Random) -> tuple[float, float]:
     return draws[int(0.025 * N_BOOT)], draws[int(0.975 * N_BOOT) - 1]
 
 
-def sign_flip_p(diffs: list[float], rng: random.Random) -> float:
-    obs = abs(sum(diffs) / len(diffs))
+def units_for(year: int, tids: list[str]) -> dict[str, str]:
+    """Unit of analysis (specs/12 §8): the topic, except on 2023 where the
+    5 questionnaires of one condition template form one unit."""
+    if year != 2023:
+        return {t: t for t in tids}
+    import xml.etree.ElementTree as ET
+    root = ET.parse(f"rawdata/topics{year}.xml").getroot()
+    tmpl = {data.topic_id(year, t.get("number")): t.get("template") for t in root.findall("topic")}
+    return {t: tmpl[t] for t in tids}
+
+
+def _groups(tids: list[str], unit_of: dict[str, str]) -> list[list[str]]:
+    g: dict[str, list[str]] = {}
+    for t in tids:
+        g.setdefault(unit_of[t], []).append(t)
+    return [g[k] for k in sorted(g)]
+
+
+def cluster_boot(stat, tids: list[str], unit_of: dict[str, str],
+                 rng: random.Random) -> tuple[float, float]:
+    groups = _groups(tids, unit_of)
+    draws = sorted(stat([t for _ in groups for t in rng.choice(groups)])
+                   for _ in range(N_BOOT))
+    return draws[int(0.025 * N_BOOT)], draws[int(0.975 * N_BOOT) - 1]
+
+
+def perm_p(stat, tids: list[str], unit_of: dict[str, str], rng: random.Random
+           ) -> tuple[float, str]:
+    """Paired randomization test: swap the two systems' outputs within whole
+    units. `stat(swapped)` recomputes the statistic with the topics in
+    `swapped` exchanged. Exact (all 2^G swaps) when G <= 16, else Monte Carlo."""
+    groups = _groups(tids, unit_of)
+    G = len(groups)
+    obs = abs(stat(frozenset()))
+    if G <= 16:
+        hit = 0
+        for mask in range(2 ** G):
+            sw = frozenset(t for i, g in enumerate(groups) if mask >> i & 1 for t in g)
+            hit += abs(stat(sw)) >= obs - 1e-12
+        return hit / 2 ** G, f"exact, {G} unit"
     hit = 0
     for _ in range(N_PERM):
-        s = sum(d if rng.random() < 0.5 else -d for d in diffs) / len(diffs)
-        hit += abs(s) >= obs - 1e-12
-    return (hit + 1) / (N_PERM + 1)
+        sw = frozenset(t for g in groups if rng.random() < 0.5 for t in g)
+        hit += abs(stat(sw)) >= obs - 1e-12
+    return (hit + 1) / (N_PERM + 1), f"MC {N_PERM:,}, {G} unit"
+
+
+def holm(ps: dict[str, float]) -> dict[str, float]:
+    order = sorted(ps, key=ps.get)
+    out, run = {}, 0.0
+    for i, k in enumerate(order):
+        run = max(run, min(1.0, (len(order) - i) * ps[k]))
+        out[k] = run
+    return out
 
 
 def auroc(pos: list[float], neg: list[float]) -> float:
@@ -147,17 +205,11 @@ def main() -> int:
     base = run_io.read_run(args.base_run)
     s5_dec, s5_blob = rscore.load_decisions(reason.cache_path(args.year, args.model, "trial", False))
     ntot = rscore.n_total_map(s5_blob)
-    s4_blob = json.load(open(reason.cache_path(args.year, args.model, whole_trial.MODE, False),
-                             encoding="utf-8"))
-    s4_recs = s4_blob["records"]
-    missing = [k for k in s5_blob["records"] if k not in s4_recs]
+    s4_recs, s4_blob, missing = s4_records(args.year, args.model, s5_blob["records"])
     if len(missing) > args.max_missing:
         print(f"!! S4 thieu {len(missing)} cap so voi S5 (> --max-missing "
               f"{args.max_missing}) — chay whole_trial truoc.", file=sys.stderr)
         return 1
-    # A pair S4 never answered (quota/5xx after all retries) is an invalid
-    # output: same neutral score, and counted separately in the report.
-    s4_recs = {**{k: {"valid": False, "missing": True} for k in missing}, **s4_recs}
     s4, s4_decision, n_invalid = s4_scores(s4_recs)
 
     s5v1 = {k: aggregate.trial_score(v, "strict") for k, v in s5_dec.items()}
@@ -172,6 +224,10 @@ def main() -> int:
         "S4 + demote": rerank_scores(base, s4, {k for k, d in s4_decision.items()
                                                 if d == "likely_ineligible"}),
     }
+    # M4: the other aggregation rules on the same decisions (ranking view)
+    for rule in ("lenient", "count"):
+        sc = {k: aggregate.trial_score(v, rule, n_total=ntot.get(k)) for k, v in s5_dec.items()}
+        systems[f"S5 v2 {rule} (M4)"] = rerank_scores(base, sc)
     if args.s6_run:
         systems["S6 demographic filter"] = run_io.read_run(args.s6_run)
 
@@ -188,21 +244,25 @@ def main() -> int:
                       "contam10": agg["elig/contamination_10"],
                       "judged10": agg["elig/judged_10"],
                       "x_over_ex10": ratio_x(cnt, tids),
-                      "recall1000": agg["elig/recall_1000"]}
+                      "recall1000": agg["elig/recall_1000"],
+                      # M5 pool sensitivity: unjudged docs removed (Sakai 2007) / bpref
+                      "cond_ndcg10": agg["cond/ndcg_cut_10"],
+                      "bpref": agg["eligible/bpref"]}
 
     print(f"\nTREC CT {args.year} — {len(qrels)} topic, base {args.base_run}, "
           f"{len(s5_dec):,} cap suy luan (S4 khong hop le: {n_invalid}, "
           f"trong do thieu: {len(missing)})")
     hdr = (f"{'he thong':28s} {'eNDCG10':>8s} {'eP10':>6s} {'oNDCG10':>8s} "
-           f"{'conta10':>8s} {'X/(E+X)':>8s} {'judged':>7s} {'R@1000':>7s}")
+           f"{'conta10':>8s} {'X/(E+X)':>8s} {'judged':>7s} {'R@1000':>7s} {'cNDCG10':>8s} {'bpref':>6s}")
     print(hdr); print("-" * len(hdr))
     for n, r in rows.items():
         print(f"{n:28s} {r['elig_ndcg10']:8.4f} {r['elig_p10']:6.3f} {r['official_ndcg10']:8.4f} "
               f"{r['contam10']:8.4f} {r['x_over_ex10']:8.4f} {r['judged10']:7.3f} "
-              f"{r['recall1000']:7.4f}")
+              f"{r['recall1000']:7.4f} {r['cond_ndcg10']:8.4f} {r['bpref']:6.4f}")
 
     rng = random.Random(SEED)
     comparisons = {}
+    m, mc = "eligible/ndcg_cut_10", "cond/ndcg_cut_10"
     for a, b in (("S4 whole-trial", "S5 v2"), ("S4 whole-trial", "S5 v1 (published rung 5)"),
                  ("S2 hybrid (base)", "S4 whole-trial"), ("S2 hybrid (base)", "S5 v2"),
                  ("S4 + demote", "S5 v2 + demote"),
@@ -211,22 +271,59 @@ def main() -> int:
             continue
         ea, ca = per[a]
         eb, cb = per[b]
-        m = "eligible/ndcg_cut_10"
-        tids = sorted(set(ea[m]) & set(eb[m]))
-        diffs = [eb[m][t] - ea[m][t] for t in tids]
-        d1 = sum(diffs) / len(diffs)
-        lo1, hi1 = boot_ci(lambda s: sum(eb[m][t] - ea[m][t] for t in s) / len(s), tids, rng)
-        p1 = sign_flip_p(diffs, rng)
-        ct = sorted(set(ca) & set(cb))
-        d2 = ratio_x(cb, ct) - ratio_x(ca, ct)
-        lo2, hi2 = boot_ci(lambda s: ratio_x(cb, s) - ratio_x(ca, s), ct, rng)
+        tids = sorted(set(ea[m]) & set(eb[m]) & set(ca) & set(cb))
+        unit_of = units_for(args.year, tids)
+
+        def h1(sw, ea=ea, eb=eb, tids=tids, key=m):
+            return sum((ea[key][t] - eb[key][t]) if t in sw else (eb[key][t] - ea[key][t])
+                       for t in tids) / len(tids)
+
+        def h2(sw, ca=ca, cb=cb, tids=tids):
+            A = {t: (cb if t in sw else ca)[t] for t in tids}
+            B = {t: (ca if t in sw else cb)[t] for t in tids}
+            return ratio_x(B, tids) - ratio_x(A, tids)
+
+        d1, d2 = h1(frozenset()), h2(frozenset())
+        lo1, hi1 = cluster_boot(lambda s: sum(eb[m][t] - ea[m][t] for t in s) / len(s),
+                                tids, unit_of, rng)
+        lo2, hi2 = cluster_boot(lambda s: ratio_x(cb, s) - ratio_x(ca, s), tids, unit_of, rng)
+        p1, how = perm_p(h1, tids, unit_of, rng)
+        p2, _ = perm_p(h2, tids, unit_of, rng)
+        ct_ = sorted(set(ea[mc]) & set(eb[mc]))
+        dc = sum(eb[mc][t] - ea[mc][t] for t in ct_) / len(ct_)
+        loc, hic = cluster_boot(lambda s: sum(eb[mc][t] - ea[mc][t] for t in s) / len(s),
+                                ct_, units_for(args.year, ct_), rng)
         comparisons[f"{b} - {a}"] = {
-            "elig_ndcg10": {"diff": d1, "ci": [lo1, hi1], "p_signflip": p1, "n_topics": len(tids)},
-            "x_over_ex10": {"diff": d2, "ci": [lo2, hi2], "n_topics": len(ct)}}
-        print(f"\n{b}  −  {a}")
-        print(f"  elig nDCG@10  {d1:+.4f}  CI95 [{lo1:+.4f}, {hi1:+.4f}]  p(sign-flip)={p1:.4f}"
+            "test": how,
+            "elig_ndcg10": {"diff": d1, "ci": [lo1, hi1], "p": p1, "n_topics": len(tids)},
+            "x_over_ex10": {"diff": d2, "ci": [lo2, hi2], "p": p2, "n_topics": len(tids)},
+            "cond_ndcg10": {"diff": dc, "ci": [loc, hic], "n_topics": len(ct_)}}
+        print(f"\n{b}  −  {a}   [{how}]")
+        print(f"  elig nDCG@10  {d1:+.4f}  CI95 [{lo1:+.4f}, {hi1:+.4f}]  p={p1:.4f}"
               f"  ({len(tids)} topic)")
-        print(f"  X/(E+X)@10    {d2:+.4f}  CI95 [{lo2:+.4f}, {hi2:+.4f}]")
+        print(f"  X/(E+X)@10    {d2:+.4f}  CI95 [{lo2:+.4f}, {hi2:+.4f}]  p={p2:.4f}")
+        print(f"  cond nDCG@10  {dc:+.4f}  CI95 [{loc:+.4f}, {hic:+.4f}]  (bo doc chua cham)")
+
+    # specs/12 §8: H1 (S5 > S4 on eligible nDCG@10) and H2 (S5 < S4 on
+    # X/(E+X)@10), Holm over the two. Confirmatory ONLY on 2023; on other years
+    # the same numbers are labelled exploratory/retrospective.
+    prim = comparisons["S5 v2 - S4 whole-trial"]
+    adj = holm({"H1": prim["elig_ndcg10"]["p"], "H2": prim["x_over_ex10"]["p"]})
+    hyp = {
+        "status": "confirmatory" if args.year == 2023 else
+                  ("retrospective" if args.year == 2022 else "exploratory (dev)"),
+        "H1": {"diff": prim["elig_ndcg10"]["diff"], "p_holm": adj["H1"],
+               "predicted_direction": prim["elig_ndcg10"]["diff"] > 0,
+               "confirmed": prim["elig_ndcg10"]["diff"] > 0 and adj["H1"] < 0.05},
+        "H2": {"diff": prim["x_over_ex10"]["diff"], "p_holm": adj["H2"],
+               "predicted_direction": prim["x_over_ex10"]["diff"] < 0,
+               "confirmed": prim["x_over_ex10"]["diff"] < 0 and adj["H2"] < 0.05},
+    }
+    print(f"\nGia thuyet ({hyp['status']}), S5 v2 vs S4, Holm:")
+    for h in ("H1", "H2"):
+        r = hyp[h]
+        print(f"  {h}: diff {r['diff']:+.4f}  p_holm={r['p_holm']:.4f}  "
+              f"dung chieu du doan={r['predicted_direction']}  XAC NHAN={r['confirmed']}")
 
     # trial-level classification on judged pairs
     cls = {
@@ -278,7 +375,7 @@ def main() -> int:
                "s4_prompt_hash": s4_blob.get("prompt_hash"), "s5_prompt_hash": s5_blob.get("prompt_hash"),
                "seed": SEED, "n_boot": N_BOOT, "n_perm": N_PERM, "s4_invalid": n_invalid,
                "s4_missing": len(missing),
-               "systems": rows, "comparisons": comparisons, "classification": cls,
+               "systems": rows, "comparisons": comparisons, "hypotheses": hyp, "classification": cls,
                "auroc_e_vs_x": disc, "cost": costs, "evidence": {"S4": s4_ev, "S5": s5_ev}},
               open(out, "w", encoding="utf-8"), indent=2)
     print(f"\nDa ghi {out}")

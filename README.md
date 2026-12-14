@@ -39,6 +39,24 @@ EXCLUDED/(ELIGIBLE+EXCLUDED) in the top 10 falls $0.392\to0.265$ (95% CI of the 
 $[-0.169, -0.083]$). Official nDCG@10 does not change detectably ($p=0.51$, CI $[-0.025, +0.048]$) —
 that is "no detectable change", not proof that nothing was lost.
 
+**Controlled comparison (in progress — specs/12).** The ladder above does not show that
+*decomposing* eligibility into criteria is what helps. Holding the LLM, patient text, criteria text and
+candidates fixed, a **whole-trial** baseline (S4: one call per trial, one verdict and score, same
+evidence rules) was run on dev 2021 before any further test-set use:
+
+| Dev 2021 (75 topics) | elig nDCG@10 | X/(E+X)@10 ↓ | trial F1 | output tokens |
+|---|---|---|---|---|
+| Hybrid (no reasoning) | 0.3506 | 0.518 | — | — |
+| Age/sex structured filter, no LLM (S6) | 0.3872 | 0.472 | — | 0 |
+| Criterion-level, this project (S5 v2) | 0.4209 | 0.418 | 0.622 | 2.03 M |
+| **Whole-trial (S4)** | **0.4758** | **0.372** | **0.682** | 0.29 M |
+
+S4 beats S5 on dev (nDCG diff −0.055, 95% CI [−0.082, −0.028], $p=0.0002$), also on condensed
+lists, and S5 is not significantly better than the no-LLM age/sex filter ($p=0.098$). Configuration
+is frozen (`6720e9b`); 2022 (retrospective) and 2023 (confirmatory, 37 judged questionnaire topics)
+decide the claim. Until then, the defensible value of criterion-level output is auditability, not
+ranking. Numbers: `results/_s4_vs_s5.2021.json`.
+
 **What is weaker than first reported.** On dev, three tiers (indexing, querying, model choice) showed
 contamination rising as relevance improved, and on test dense → hybrid raises raw contamination@10
 ($+0.0640$, $p=0.0010$). But raw contamination counts unjudged documents as clean, and hybrid's

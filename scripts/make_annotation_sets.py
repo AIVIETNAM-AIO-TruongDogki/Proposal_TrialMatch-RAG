@@ -30,13 +30,18 @@ sys.path.insert(0, "scripts")
 from src.corpus import store
 from src.eval import data, metrics, run_io
 from src.extraction import gemini
-from src.reasoning import aggregate, reason, score as rscore, whole_trial
-from s4_vs_s5 import rerank_scores, s4_scores
+from src.reasoning import aggregate, reason, score as rscore
+from s4_vs_s5 import rerank_scores, s4_records, s4_scores
 
 SEED = 20261214
 YEAR = 2022
 OUT = "annotation"
+SPLIT = {2021: "dev", 2022: "test"}
 RUNS = {"S1": "runs/dense.test.txt", "S2": "runs/hybrid.test.txt"}
+
+
+def runs_for(year: int) -> dict[str, str]:
+    return {"S1": f"runs/dense.{SPLIT[year]}.txt", "S2": f"runs/hybrid.{SPLIT[year]}.txt"}
 N_CONTROLS_PER_LABEL = 30
 N_AUDIT = 100
 
@@ -51,6 +56,17 @@ def trial_view(conn, nct: str) -> dict:
 
 
 def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--year", type=int, default=YEAR, choices=sorted(SPLIT),
+                    help="2022 = the study; 2021 only to dry-run the tooling")
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args()
+    return build(a.year, a.out)
+
+
+def build(YEAR: int, OUT: str) -> int:
+    RUNS = runs_for(YEAR)
     rng = random.Random(SEED)
     os.makedirs(OUT, exist_ok=True)
     conn = store.open_db("data/trials.db")
@@ -62,8 +78,9 @@ def main() -> int:
     s5_dec, s5_blob = rscore.load_decisions(reason.cache_path(YEAR, model, "trial", False))
     ntot = rscore.n_total_map(s5_blob)
     s5v2 = {k: aggregate.trial_score(v, "strict", n_total=ntot.get(k)) for k, v in s5_dec.items()}
-    s4_recs = json.load(open(reason.cache_path(YEAR, model, whole_trial.MODE, False),
-                             encoding="utf-8"))["records"]
+    s4_recs, _, missing = s4_records(YEAR, model, s5_blob["records"])
+    if missing:
+        print(f"!! S4 thieu {len(missing)} cap — tinh nhu khong hop le", file=sys.stderr)
     s4, s4_decision, _ = s4_scores(s4_recs)
     runs = {"S1": run_io.read_run(RUNS["S1"]), "S2": base,
             "S4": rerank_scores(base, s4), "S5": rerank_scores(base, s5v2)}

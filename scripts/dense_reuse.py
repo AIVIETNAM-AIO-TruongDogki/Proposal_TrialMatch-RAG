@@ -18,6 +18,14 @@ reused documents on CPU and prints the max/mean absolute cosine gap.
 
 Encoding is checkpointed every --shard-docs documents in <out>.parts/ so a
 crash loses at most one part.
+
+CPU-only fallback (--pool RUN): re-encoding every new/changed document is
+~131k chunks, days on this machine's CPU. With --pool, only new/changed
+documents that appear in RUN (the BM25 top-1000 union) are encoded; a
+changed document outside it keeps its 2021 vector (stale), and a NEW
+document outside it is left out of the dense index (BM25 can still find
+it, and RRF keeps it). This is a documented deviation for the 2023 rungs
+only — S4 and S5 are compared on the same candidates either way.
 """
 
 from __future__ import annotations
@@ -50,6 +58,8 @@ def main() -> int:
     ap.add_argument("--check", type=int, default=0,
                     help="re-encode N reused docs to measure the GPU/CPU gap, then exit")
     ap.add_argument("--plan-only", action="store_true")
+    ap.add_argument("--pool", default=None,
+                    help="run file: only encode new/changed docs that appear in it")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -58,7 +68,17 @@ def main() -> int:
     del old_texts
     new_ids, new_texts = encode.read_jsonl_dir(args.new_jsonl)
     reuse = [old_hash.get(i) == digest(t) for i, t in zip(new_ids, new_texts)]
-    todo = [k for k, r in enumerate(reuse) if not r]
+    stale, drop = set(), set()
+    if args.pool:
+        from src.eval import run_io
+        pool = {d for t in run_io.read_run(args.pool).values() for d in t}
+        for k, (i, r) in enumerate(zip(new_ids, reuse)):
+            if r or i in pool:
+                continue
+            (stale if i in old_hash else drop).add(k)
+        print(f"--pool: {len(pool):,} doc; giu vector cu (da sua) {len(stale):,}, "
+              f"bo khoi dense (moi, ngoai pool) {len(drop):,}", flush=True)
+    todo = [k for k, r in enumerate(reuse) if not r and k not in stale and k not in drop]
     n_chunks_todo = sum(len(encode.chunk_words(new_texts[k])) for k in todo)
     print(f"2023: {len(new_ids):,} doc; dung lai {sum(reuse):,} "
           f"({sum(reuse)/len(new_ids):.1%}); can encode {len(todo):,} doc / "
@@ -115,9 +135,11 @@ def main() -> int:
     fs = np.searchsorted(fown, np.arange(len(new_ids)))
     fe = np.searchsorted(fown, np.arange(len(new_ids)), side="right")
 
-    out_V, out_own = [], []
+    out_V, out_own, out_ids = [], [], []
     for k, d in enumerate(new_ids):
-        if reuse[k]:
+        if k in drop:
+            continue
+        if reuse[k] or k in stale:
             i = pos[d]
             block = oV[starts[i]:ends[i]]
         else:
@@ -126,11 +148,13 @@ def main() -> int:
                 print(f"!! {d}: thieu vector (phan chua encode?)", file=sys.stderr)
                 return 1
         out_V.append(block)
-        out_own.append(np.full(len(block), k, dtype=np.int32))
+        out_own.append(np.full(len(block), len(out_ids), dtype=np.int32))
+        out_ids.append(d)
     V = np.concatenate(out_V).astype(np.float16)
     own = np.concatenate(out_own)
-    encode.save(args.out, new_ids, V, own, args.model)
-    print(f"Da ghi {args.out}: {len(new_ids):,} doc, {len(V):,} chunk "
+    encode.save(args.out, out_ids, V, own, args.model)
+    print(f"Da ghi {args.out}: {len(out_ids):,} doc ({len(stale):,} vector cu, "
+          f"{len(drop):,} bo), {len(V):,} chunk "
           f"({time.time()-t0:.0f}s)")
     return 0
 
