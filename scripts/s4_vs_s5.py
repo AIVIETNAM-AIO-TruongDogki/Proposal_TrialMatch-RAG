@@ -29,6 +29,7 @@ import json
 import random
 import sys
 
+from src.corpus import store
 from src.eval import data, metrics, run_io
 from src.reasoning import aggregate, reason, score as rscore, whole_trial
 from src.extraction import gemini
@@ -64,8 +65,12 @@ def s4_records(year: int, model: str, s5_keys) -> tuple[dict, dict, list]:
     return recs, blob, missing
 
 
-def rerank_scores(base: dict, sc: dict, demote: set | None = None) -> dict:
-    """Same placement policy as aggregate.rerank_by_eligibility."""
+def rerank_scores(base: dict, sc: dict, demote: set | None = None,
+                  window: int = reason.TOP_N) -> dict:
+    """Same placement policy as aggregate.rerank_by_eligibility, restricted to
+    the reasoned window: a cached score for a pair that is NOT in this base
+    run's top-`window` is ignored (a regenerated base run can shift a few
+    pairs across the boundary; they must not be promoted from rank 21+)."""
     out = {}
     for tid, docs in base.items():
         ranked = sorted(docs.items(), key=lambda kv: (-kv[1], kv[0]))
@@ -74,7 +79,7 @@ def rerank_scores(base: dict, sc: dict, demote: set | None = None) -> dict:
         for i, (nct, _) in enumerate(ranked):
             tie = (n - i) / (n + 1)
             key = (tid, nct)
-            if key in sc:
+            if i < window and key in sc:
                 if demote and key in demote:
                     new[nct] = -1000.0 + tie
                 else:
@@ -195,8 +200,14 @@ def main() -> int:
     ap.add_argument("--year", type=int, default=2021)
     ap.add_argument("--base-run", required=True)
     ap.add_argument("--model", default=gemini.MODEL)
+    ap.add_argument("--db", default="data/trials.db",
+                    help="data/trials2023.db cho nam 2023")
     ap.add_argument("--max-missing", type=int, default=0,
                     help="so cap S4 thieu toi da, tinh nhu khong hop le")
+    ap.add_argument("--extra", action="append", default=[], metavar="NAME=RUN",
+                    help="them he thong tu file run vao Bang 1, vd 'S0 BM25=runs/bm25_prof_narr.test.txt'")
+    ap.add_argument("--write-runs", default=None, metavar="SPLIT",
+                    help="ghi run TREC cua S4/S5 thanh runs/{s4_whole,s5_v2,...}.SPLIT.txt")
     ap.add_argument("--s6-run", default=None,
                     help="run cua S6 (src.reasoning.demographic) de so sanh cung bang")
     args = ap.parse_args()
@@ -205,7 +216,23 @@ def main() -> int:
     base = run_io.read_run(args.base_run)
     s5_dec, s5_blob = rscore.load_decisions(reason.cache_path(args.year, args.model, "trial", False))
     ntot = rscore.n_total_map(s5_blob)
+    # The study's pairs = this base run's reasoned window. Cached pairs outside
+    # it are dropped everywhere (ranking, classification, AUROC, cost).
+    window = {(t, d) for t, docs in base.items()
+              for d in metrics._rank(docs)[:reason.TOP_N]}
+    conn = store.open_db(args.db)
+    # A trial with no parsed criteria is never reasoned by either system
+    # (reason.plan_work skips it); both leave it below the reasoned trials.
+    no_s5 = sorted(k for k in window - set(s5_dec) if store.get_criteria(conn, k[1]))
+    if no_s5:
+        print(f"!! {len(no_s5)} cap trong top-{reason.TOP_N} chua co S5 — chay "
+              f"src.reasoning.reason --run {args.base_run} truoc.", file=sys.stderr)
+        return 1
+    s5_dec = {k: v for k, v in s5_dec.items() if k in window}
+    s5_blob = {**s5_blob, "records": {k: r for k, r in s5_blob["records"].items()
+                                      if tuple(k.split("|", 1)) in window}}
     s4_recs, s4_blob, missing = s4_records(args.year, args.model, s5_blob["records"])
+    s4_recs = {k: r for k, r in s4_recs.items() if tuple(k.split("|", 1)) in window}
     if len(missing) > args.max_missing:
         print(f"!! S4 thieu {len(missing)} cap so voi S5 (> --max-missing "
               f"{args.max_missing}) — chay whole_trial truoc.", file=sys.stderr)
@@ -230,6 +257,13 @@ def main() -> int:
         systems[f"S5 v2 {rule} (M4)"] = rerank_scores(base, sc)
     if args.s6_run:
         systems["S6 demographic filter"] = run_io.read_run(args.s6_run)
+    for spec in args.extra:
+        name, path = spec.split("=", 1)
+        systems[name] = run_io.read_run(path)
+    if args.write_runs:
+        for name, fname in (("S4 whole-trial", "s4_whole"), ("S4 + demote", "s4_whole_demote"),
+                            ("S5 v2", "s5_v2"), ("S5 v2 + demote", "s5_v2_demote")):
+            run_io.write_run(f"runs/{fname}.{args.write_runs}.txt", systems[name], tag=fname)
 
     rows, per = {}, {}
     for name, run in systems.items():

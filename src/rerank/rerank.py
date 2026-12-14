@@ -299,6 +299,8 @@ def main() -> int:
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--with-criteria", action="store_true",
                     help="noi them khoi tieu chi vao van ban trial (baseline S3, specs/12)")
+    ap.add_argument("--db", default="data/trials.db",
+                    help="data/trials2023.db cho TREC 2023")
     ap.add_argument("--no-tail", action="store_true",
                     help="chi ghi top-depth nhu Phase 7/11 (Recall@1000 khong so sanh duoc)")
     ap.add_argument("--score-mode", default="auto", choices=["auto", "logit0", "nli"],
@@ -335,7 +337,7 @@ def main() -> int:
     rows = []
     for key in keys:
         print(f"== {key} ==")
-        r, el = rerank_run(base, topics, key, args.depth, args.device,
+        r, el = rerank_run(base, topics, key, args.depth, args.device, db=args.db,
                           score_mode=args.score_mode, with_criteria=args.with_criteria,
                           keep_tail=not args.no_tail)
         a = metrics.aggregate(metrics.evaluate(r, qrels))

@@ -1,0 +1,2593 @@
+{
+ "prompt_hash": "b71d89e00b15",
+ "model": "gemini-3.5-flash-lite",
+ "mode": "whole",
+ "records": {
+  "2022_1|NCT00064987": {
+   "n_criteria": 8,
+   "seconds": 1.96,
+   "prompt_tokens": 910,
+   "output_tokens": 265,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "clinical hypogonadism",
+     "patient_evidence": "poorly developed secondary sexual characteristics",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "infantile testes (< 3 ml)",
+     "patient_evidence": "testes volume of 1-2 ml",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 4,
+     "criterion_quote": "serum testosterone < 100 ng/dl",
+     "patient_evidence": "serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets several key inclusion criteria such as infantile testes, low testosterone, and clinical hypogonadism. However, information for several other criteria, including LH pulse testing, anterior pituitary testing, and brain MRI, is missing.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 4,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT00392756": {
+   "n_criteria": 11,
+   "seconds": 2.22,
+   "prompt_tokens": 996,
+   "output_tokens": 238,
+   "valid": true,
+   "eligibility_score": 0.9,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 7,
+     "criterion_quote": "adolescent boys (age 16-17 years) and adult male individuals (age 18 years and older) with a single serum sample demonstrating low testosterone in association with low or inappropriately normal gonadotropin levels",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 9,
+     "criterion_quote": "suitable male and female hypogonadotropic hypogonadal subjects",
+     "patient_evidence": "serum testosterone level of 65 ng/dL with low levels of GnRH",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is an adult male with low testosterone and low GnRH levels, matching the inclusion criteria for male hypogonadotropic hypogonadism.",
+   "evidence_check": [
+    {
+     "criterion_idx": 7,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 9,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01270841": {
+   "n_criteria": 25,
+   "seconds": 1.17,
+   "prompt_tokens": 1428,
+   "output_tokens": 144,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Healthy males between the ages of 21 and 65 years of age",
+     "patient_evidence": "A 19-year-old male came to clinic",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is 19 years old, which violates the inclusion criterion requiring subjects to be between 21 and 65 years of age.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01511588": {
+   "n_criteria": 5,
+   "seconds": 2.1,
+   "prompt_tokens": 1044,
+   "output_tokens": 163,
+   "valid": true,
+   "eligibility_score": 0.8,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Males or females who are greater than or equal to 14 years old with clinical findings of HH as outlined above will be included.",
+     "patient_evidence": "A 19-year-old male came to clinic with some sexual concern.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is a 19-year-old male with clinical findings and hormonal evaluation consistent with hypogonadotropic hypogonadism, and no stated exclusion criteria apply.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT00392457": {
+   "n_criteria": 9,
+   "seconds": 1.14,
+   "prompt_tokens": 886,
+   "output_tokens": 135,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Men aged 18 to 50 years",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion, but the narrative lacks information regarding several exclusion criteria such as liver function, alcohol consumption, and medication use.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01370369": {
+   "n_criteria": 16,
+   "seconds": 1.94,
+   "prompt_tokens": 1120,
+   "output_tokens": 199,
+   "valid": true,
+   "eligibility_score": 0.8,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Ages 18-65",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Screening morning serum testosterone ≤ 297 ng/dL",
+     "patient_evidence": "serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age and low testosterone inclusion criteria. Most other health status criteria lack detailed information in the narrative but nothing rules the patient out.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT00522431": {
+   "n_criteria": 4,
+   "seconds": 1.36,
+   "prompt_tokens": 884,
+   "output_tokens": 146,
+   "valid": true,
+   "eligibility_score": 0.4,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Single serum total testosterone concentration < 250 ng/dL, or",
+     "patient_evidence": "hormonal evaluation showed serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion and has a testosterone level supporting hypogonadism, but the narrative lacks information regarding his BMI, preventing full verification.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01206270": {
+   "n_criteria": 12,
+   "seconds": 1.73,
+   "prompt_tokens": 1118,
+   "output_tokens": 141,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 5,
+     "criterion_quote": "Hypogonadotropic Hypogonadism",
+     "patient_evidence": "The hormonal evaluation showed serum testosterone level of 65 ng/dL with low levels of GnRH.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient has low levels of GnRH and testosterone presenting as hypogonadotropic hypogonadism, which directly meets exclusion criterion [5].",
+   "evidence_check": [
+    {
+     "criterion_idx": 5,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT03118479": {
+   "n_criteria": 13,
+   "seconds": 1.28,
+   "prompt_tokens": 999,
+   "output_tokens": 145,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "mean testosterone level less than 300 ng/dl",
+     "patient_evidence": "serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the testosterone criterion and has signs of hypogonadism with anosmia indicating possible Kallmann syndrome, but several other inclusion and exclusion criteria lack any mentioned information.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01601327": {
+   "n_criteria": 12,
+   "seconds": 1.31,
+   "prompt_tokens": 994,
+   "output_tokens": 125,
+   "valid": true,
+   "eligibility_score": 0.2,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 4,
+     "criterion_quote": "normal smell test and normal karyotypes",
+     "patient_evidence": "He is unable to detect coffee smell during the examination",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient fails the inclusion criterion requiring a normal smell test because he is unable to detect coffee smell.",
+   "evidence_check": [
+    {
+     "criterion_idx": 4,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01717768": {
+   "n_criteria": 7,
+   "seconds": 1.97,
+   "prompt_tokens": 975,
+   "output_tokens": 173,
+   "valid": true,
+   "eligibility_score": 0.3,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Prior documentation of a diagnosis of hypogonadism as evidenced by a screening serum testosterone < 300 ng/dL (based on the average of 2 morning samples taken at least 1 week apart)",
+     "patient_evidence": "hormonal evaluation showed serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the testosterone level requirement, but several inclusion criteria such as BMI, weight, hemoglobin, and study consent are not mentioned in the narrative.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01689896": {
+   "n_criteria": 29,
+   "seconds": 1.75,
+   "prompt_tokens": 1249,
+   "output_tokens": 257,
+   "valid": true,
+   "eligibility_score": 0.2,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Men",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "18 Years of Age and Older",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "Serum total testosterone level <300 ng/dl or free testosterone < 50 pg/ml",
+     "patient_evidence": "serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the basic demographic and testosterone criteria, but there is insufficient information regarding opioid consumption requirements and numerous other inclusion and exclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT02222558": {
+   "n_criteria": 13,
+   "seconds": 1.71,
+   "prompt_tokens": 1103,
+   "output_tokens": 171,
+   "valid": true,
+   "eligibility_score": 0.2,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Symptomatic hypogonadal male subjects (Testosterone > 100 and <300 ng/dL, two separate 10 am samples one week apart),",
+     "patient_evidence": "The hormonal evaluation showed serum testosterone level of 65 ng/dL",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is likely ineligible because his serum testosterone level of 65 ng/dL falls below the inclusion threshold of greater than 100 ng/dL.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT03245827": {
+   "n_criteria": 15,
+   "seconds": 1.8,
+   "prompt_tokens": 1075,
+   "output_tokens": 214,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Males",
+     "patient_evidence": "A 19-year-old male came to clinic with some sexual concern.",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Age 18-30 years inclusive will be recruited.",
+     "patient_evidence": "A 19-year-old male came to clinic with some sexual concern.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is a 19-year-old male, satisfying the basic demographic criteria, but the specific BMI and gonadotropin/testosterone subgroup criteria cannot be fully determined from the narrative.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01500447": {
+   "n_criteria": 8,
+   "seconds": 2.72,
+   "prompt_tokens": 1060,
+   "output_tokens": 145,
+   "valid": true,
+   "eligibility_score": 0.85,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "pre-pubertal individuals with features suggestive of hypogonadotropic hypogonadism",
+     "patient_evidence": "poorly developed secondary sexual characteristics",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient presents with delayed puberty, low testosterone, low GnRH, and poorly developed secondary sexual characteristics, fitting the criteria for hypogonadotropic hypogonadism without any stated exclusion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT03203681": {
+   "n_criteria": 27,
+   "seconds": 2.08,
+   "prompt_tokens": 1634,
+   "output_tokens": 273,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Male between 18 and 55 years of age, inclusive, with documented onset of hypogonadism prior to age 55.",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Serum total testosterone < 350 ng/dL based on 2 consecutive blood samples obtained at least 1.5 hours apart between 6:00 am and 10:00 am following an appropriate washout of current androgen replacement therapy.",
+     "patient_evidence": "hormonal evaluation showed serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is a 19-year-old male with low serum testosterone and hypogonadotropic hypogonadism signs, but many required baseline evaluations and specific exclusion parameters are not mentioned in the narrative.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT00493961": {
+   "n_criteria": 3,
+   "seconds": 1.74,
+   "prompt_tokens": 838,
+   "output_tokens": 199,
+   "valid": true,
+   "eligibility_score": 1.0,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Adult male 18-65 years of age",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Serum testosterone <100 ng/dL",
+     "patient_evidence": "serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is a 19-year-old adult male with a testosterone level of 65 ng/dL, supporting the inclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT03687606": {
+   "n_criteria": 22,
+   "seconds": 2.09,
+   "prompt_tokens": 1276,
+   "output_tokens": 327,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Age ≥ 18, ≤ 45 years old;",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "Serum FSH and LH levels are low or in normal low value, testosterone was lower than normal range (1.75ng / ml, the lower limit of the normal blood testosterone reference range of Tongji Hospital affiliated to Tongji Medical College, Huazhong University of Science and Technology);",
+     "patient_evidence": "serum testosterone level of 65 ng/dL with low levels of GnRH.",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "With or without olfactory loss/reduction;",
+     "patient_evidence": "He is unable to detect coffee smell during the examination",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets several inclusion criteria including age and low testosterone levels with olfactory loss. However, many criteria regarding pituitary hormones, head MRI, and exclusion conditions lack sufficient stated information to make a definitive full eligibility determination.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT04648527": {
+   "n_criteria": 17,
+   "seconds": 1.26,
+   "prompt_tokens": 1113,
+   "output_tokens": 139,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 14,
+     "criterion_quote": "Dorsal or volar ganglions",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient presents with a wrist mass that transilluminates, consistent with a ganglion cyst, which is an explicit exclusion criterion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 14,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT03019575": {
+   "n_criteria": 24,
+   "seconds": 1.8,
+   "prompt_tokens": 1893,
+   "output_tokens": 246,
+   "valid": true,
+   "eligibility_score": 0.85,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Diagnosed with hypogonadotropic hypogonadism (either isolated or associated with panhypopituitarism), either congenital or acquired with onset prior to puberty.",
+     "patient_evidence": "The hormonal evaluation showed serum testosterone level of 65 ng/dL with low levels of GnRH.",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "Have bilateral pre-gonadarche testes as defined by testicular volume <4.0 mL for each testicle, as determined by ultrasound",
+     "patient_evidence": "Ultrasound reveals the testes volume of 1-2 ml.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient presents with hypogonadotropic hypogonadism and small testicular volume consistent with the trial requirements, with no stated exclusionary history.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT02445118": {
+   "n_criteria": 12,
+   "seconds": 1.13,
+   "prompt_tokens": 1029,
+   "output_tokens": 138,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Between 35 and 75 years of age",
+     "patient_evidence": "A 19-year-old girl",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is 19 years old, which fails the inclusion criterion requiring patients to be between 35 and 75 years of age.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT03408808": {
+   "n_criteria": 4,
+   "seconds": 2.57,
+   "prompt_tokens": 815,
+   "output_tokens": 134,
+   "valid": true,
+   "eligibility_score": 0.9,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Solitary dorsal wrist ganglion.",
+     "patient_evidence": "Examination shows a nontender, rounded mass on the dorsal wrist that transilluminates with a penlight.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient presents with a solitary dorsal wrist ganglion and no stated evidence of underlying pathology, meeting the inclusion criterion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT04796090": {
+   "n_criteria": 6,
+   "seconds": 1.36,
+   "prompt_tokens": 903,
+   "output_tokens": 66,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [],
+   "rationale": "The narrative does not provide enough information regarding study group allocation criteria such as genital warts diagnosis or admission for contraceptive counselling.",
+   "evidence_check": []
+  },
+  "2022_10|NCT01145716": {
+   "n_criteria": 6,
+   "seconds": 1.39,
+   "prompt_tokens": 841,
+   "output_tokens": 182,
+   "valid": true,
+   "eligibility_score": 0.2,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Age 18-65",
+     "patient_evidence": "A 19-year-old girl",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Distal radius fracture",
+     "patient_evidence": "left wrist mass",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion, but the narrative describes a wrist mass rather than a distal radius fracture, leaving the core inclusion criteria mostly unsupported.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT03199781": {
+   "n_criteria": 12,
+   "seconds": 1.4,
+   "prompt_tokens": 963,
+   "output_tokens": 202,
+   "valid": true,
+   "eligibility_score": 0.3,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Female gender, over 18 years of age;",
+     "patient_evidence": "A 19-year-old girl comes to the clinic",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Non smokers;",
+     "patient_evidence": "She does not smoke or use illicit drugs.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age, gender, and non-smoking criteria, but the narrative lacks information regarding most criteria such as body mass index, GI lipodystrophy, and TCLE agreement.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT04213352": {
+   "n_criteria": 6,
+   "seconds": 1.42,
+   "prompt_tokens": 879,
+   "output_tokens": 140,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Being an office worker between 20-35 years of age",
+     "patient_evidence": "A 19-year-old girl",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is 19 years old, which violates the inclusion criterion requiring participants to be between 20-35 years of age.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT04716309": {
+   "n_criteria": 17,
+   "seconds": 1.05,
+   "prompt_tokens": 1005,
+   "output_tokens": 129,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": ">18 years and <65 years",
+     "patient_evidence": "A 19-year-old girl",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion, but there is insufficient information regarding the specific fracture type and guidelines required by the trial.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT03153566": {
+   "n_criteria": 3,
+   "seconds": 1.69,
+   "prompt_tokens": 823,
+   "output_tokens": 156,
+   "valid": true,
+   "eligibility_score": 0.1,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "All types of genital and anal warts will be included in this study especially patients with 5 or more warts and more than 1 cm in size",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient presents with a wrist mass rather than genital or anal warts, failing the primary inclusion criterion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_1|NCT01894308": {
+   "n_criteria": 28,
+   "seconds": 1.58,
+   "prompt_tokens": 1583,
+   "output_tokens": 224,
+   "valid": true,
+   "eligibility_score": 0.3,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Hypogonadal Male subjects - morning testosterone level ≤300 ng/dL (10.4 ng/L).",
+     "patient_evidence": "hormonal evaluation showed serum testosterone level of 65 ng/dL",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "18 and 75 years of age, inclusive.",
+     "patient_evidence": "A 19-year-old male",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age and testosterone criteria for hypogonadism, but much of the required information regarding health history, lifestyle factors, and protocol compliance is missing from the narrative.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT01101750": {
+   "n_criteria": 6,
+   "seconds": 1.65,
+   "prompt_tokens": 868,
+   "output_tokens": 163,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Male and female patients age 9-17 who have undergone liver or kidney transplant are on stable immunosuppressant doses for greater than 6 months",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is 19 years old, which violates the age requirement of 9-17 years specified in the inclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT01974115": {
+   "n_criteria": 14,
+   "seconds": 1.74,
+   "prompt_tokens": 994,
+   "output_tokens": 148,
+   "valid": true,
+   "eligibility_score": 0.4,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Healthy women, < 60 years of age with cellulite grade 2-3",
+     "patient_evidence": "A 19-year-old girl",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is a 19-year-old female, meeting the age requirement, but there is insufficient information regarding cellulite grade and most other inclusion and exclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT04076891": {
+   "n_criteria": 9,
+   "seconds": 2.21,
+   "prompt_tokens": 1212,
+   "output_tokens": 219,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Post-menopausal (at least 2 years) women no more than 65 years old, with lipedema involving substantial fat above the knee or nodular Dercum's disease in such women and in men 20 - 65 years with nodular Dercum's disease.",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is a 19-year-old pre-menopausal female with a wrist mass, failing the age and menopausal status requirements for women, as well as lacking the required conditions of lipedema or Dercum's disease.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT00173251": {
+   "n_criteria": 1,
+   "seconds": 1.25,
+   "prompt_tokens": 770,
+   "output_tokens": 137,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "patients receiving reduction mammoplasty",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is presenting with a left wrist mass and is not receiving a reduction mammoplasty, thus failing the sole inclusion criterion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT04137237": {
+   "n_criteria": 10,
+   "seconds": 1.56,
+   "prompt_tokens": 1133,
+   "output_tokens": 174,
+   "valid": true,
+   "eligibility_score": 0.3,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "18 years or older at the time he/she receives the information and signs the informed consent (when applicable as per local regulatory requirements),",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age inclusion criterion, but the narrative lacks information regarding whether she is considered for treatment with the Wright Medical PyC Hand/Wrist study implant, leaving the key inclusion criteria undecided.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT02353338": {
+   "n_criteria": 9,
+   "seconds": 2.83,
+   "prompt_tokens": 948,
+   "output_tokens": 138,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Aged 55-70 and have had a distal radial fracture",
+     "patient_evidence": "A 19-year-old girl",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is 19 years old, which fails the inclusion criterion requiring patients to be aged 55-70.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT01268397": {
+   "n_criteria": 3,
+   "seconds": 3.35,
+   "prompt_tokens": 865,
+   "output_tokens": 160,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Unilateral unstable dislocated dorsally angulated fracture of the distal radius (radial shortening ≥4 mm and/or dorsal angulation ≥20°).",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient presents with a wrist mass rather than the required distal radius fracture, making her ineligible for the trial.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT00735462": {
+   "n_criteria": 7,
+   "seconds": 2.69,
+   "prompt_tokens": 966,
+   "output_tokens": 156,
+   "valid": true,
+   "eligibility_score": 0.1,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Diagnosis of external genital / perianal warts with at least 2 warts and no more than 30 warts",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient presents with a wrist mass and has no diagnosis of external genital or perianal warts as required by the inclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT01249859": {
+   "n_criteria": 5,
+   "seconds": 1.47,
+   "prompt_tokens": 898,
+   "output_tokens": 200,
+   "valid": true,
+   "eligibility_score": 0.9,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "proven histologically adenocarcinoma (ADCI and ADNCI) of the esophagus, the esogastric junction, or the stomach",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma presenting with signet ring cells that do not form glands.",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Histological type other than adenocarcinoma",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 4,
+     "criterion_quote": "Other localization than esogastric junction, esophagus or stomach",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has a proven histological adenocarcinoma of the stomach matching the inclusion criteria without any stated exclusions.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 4,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT01993290": {
+   "n_criteria": 13,
+   "seconds": 2.19,
+   "prompt_tokens": 937,
+   "output_tokens": 127,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Age above 18 years",
+     "patient_evidence": "A 19-year-old girl",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion and has no explicitly stated exclusionary conditions, but most trial-specific clinical details remain unknown.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT01824966": {
+   "n_criteria": 2,
+   "seconds": 0.81,
+   "prompt_tokens": 778,
+   "output_tokens": 72,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [],
+   "rationale": "The patient has diffuse-type adenocarcinoma of the stomach, but the narrative does not state whether he has undergone an R0 resection or primary surgery.",
+   "evidence_check": []
+  },
+  "2022_11|NCT00004178": {
+   "n_criteria": 26,
+   "seconds": 1.13,
+   "prompt_tokens": 1134,
+   "output_tokens": 131,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 4,
+     "criterion_quote": "18 and over",
+     "patient_evidence": "A 63-year-old man",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion, but most other trial-specific requirements, such as CEA expression and serum levels, are not mentioned in the narrative.",
+   "evidence_check": [
+    {
+     "criterion_idx": 4,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT03193996": {
+   "n_criteria": 9,
+   "seconds": 1.37,
+   "prompt_tokens": 921,
+   "output_tokens": 146,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 8,
+     "criterion_quote": "age under 18 or over 60",
+     "patient_evidence": "A 19-year-old girl comes to the clinic due to a left wrist mass.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion, but there is insufficient information regarding the specific wrist pathology, instability, and imaging required for the other inclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 8,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_10|NCT03477448": {
+   "n_criteria": 3,
+   "seconds": 4.91,
+   "prompt_tokens": 858,
+   "output_tokens": 136,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Patients with positive tuberculin test or with past history of PPD vaccination will include.",
+     "patient_evidence": "She does not smoke or use illicit drugs.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient does not have a positive tuberculin test or past history of PPD vaccination, which violates the inclusion criterion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT01727908": {
+   "n_criteria": 12,
+   "seconds": 1.45,
+   "prompt_tokens": 1005,
+   "output_tokens": 163,
+   "valid": true,
+   "eligibility_score": 0.1,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 9,
+     "criterion_quote": "previous diagnosis of gastric cancer",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma presenting with signet ring cells that do not form glands.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient has a newly diagnosed gastric adenocarcinoma, which violates the exclusion criterion for a previous diagnosis of gastric cancer (or having active gastric cancer depending on interpretation, but explicitly the narrative shows he currently has gastric cancer).",
+   "evidence_check": [
+    {
+     "criterion_idx": 9,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT01717924": {
+   "n_criteria": 27,
+   "seconds": 1.71,
+   "prompt_tokens": 1311,
+   "output_tokens": 270,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 6,
+     "criterion_quote": "age over 18 or under 80 years",
+     "patient_evidence": "A 63-year-old man comes to the clinic",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "adenocarcinoma of the stomach or the oesogastric junction of type III of Siewert classification,histologically proven with the presence of signet ring cells (according to WHO 2000 classification) or diffuse form (according to Lauren classification) on pre-therapeutic biopsies",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma presenting with signet ring cells that do not form glands.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age and histology criteria, but insufficient information is provided regarding staging, resectability, organ function, and laboratory values to fully determine eligibility.",
+   "evidence_check": [
+    {
+     "criterion_idx": 6,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT01659632": {
+   "n_criteria": 2,
+   "seconds": 1.15,
+   "prompt_tokens": 783,
+   "output_tokens": 69,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [],
+   "rationale": "The narrative confirms the patient has gastric cancer, but does not state whether he is a patient at St. Mary's hospital.",
+   "evidence_check": []
+  },
+  "2022_11|NCT00103324": {
+   "n_criteria": 27,
+   "seconds": 1.87,
+   "prompt_tokens": 1899,
+   "output_tokens": 205,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "Eligible pathologic type: patients may have any histological subtype including adenocarcinoma NOS, papillary carcinoma, adenocarcinoma, intestinal type, clear cell adenocarcinoma, mucinous carcinoma, signet ring cell carcinoma, undifferentiated carcinoma, carcinoma NOS; patients must not have carcinoid tumors or sarcomas",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma presenting with signet ring cells that do not form glands.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has a confirmed diagnosis of gastric cancer with signet ring cells, supporting eligibility, but critical information regarding metastatic status, performance status, and laboratory values is entirely missing.",
+   "evidence_check": [
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT01794026": {
+   "n_criteria": 7,
+   "seconds": 2.85,
+   "prompt_tokens": 846,
+   "output_tokens": 141,
+   "valid": true,
+   "eligibility_score": 0.4,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "gastric adenocarcinoma proven by endoscopic biopsy",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has a gastric adenocarcinoma proven by endoscopy, but most of the trial requirements regarding imaging, planned surgeries, and patient desires are not mentioned.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT04237220": {
+   "n_criteria": 11,
+   "seconds": 1.9,
+   "prompt_tokens": 905,
+   "output_tokens": 183,
+   "valid": true,
+   "eligibility_score": 0.8,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Older than 18 years",
+     "patient_evidence": "A 63-year-old man",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 10,
+     "criterion_quote": "Pregnancy",
+     "patient_evidence": "A 63-year-old man",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion and has no stated conditions that would exclude him, though some minor inclusion and exclusion details lack explicit mention.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 10,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT00639808": {
+   "n_criteria": 13,
+   "seconds": 1.6,
+   "prompt_tokens": 1073,
+   "output_tokens": 210,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 4,
+     "criterion_quote": "Subject has normal upper endoscopy",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma presenting with signet ring cells that do not form glands.",
+     "effect": "excludes"
+    },
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Subject has type 1 or type 2 diabetes mellitus",
+     "patient_evidence": "He has no known medical problems and takes no medications.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient fails the inclusion criteria requiring a normal upper endoscopy and diabetes mellitus, having instead a gastric adenocarcinoma and no history of diabetes.",
+   "evidence_check": [
+    {
+     "criterion_idx": 4,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT03030404": {
+   "n_criteria": 10,
+   "seconds": 1.44,
+   "prompt_tokens": 1077,
+   "output_tokens": 142,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 7,
+     "criterion_quote": "Age greater than or equal to 18 years",
+     "patient_evidence": "A 63-year-old man",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion and has a diagnosis of gastric cancer, but the narrative lacks information regarding genetic mutations, family history, or hereditary etiology required by the other criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 7,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT01433263": {
+   "n_criteria": 14,
+   "seconds": 1.7,
+   "prompt_tokens": 1181,
+   "output_tokens": 183,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Patients with pathologically and/or clinically confirmed diagnosis of stage IV non-small (squamous or non-squamous) cell lung cancer (NSCLC) or stage III/IV adenocarcinoma of the pancreas.",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma presenting with signet ring cells that do not form glands.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient has a gastric adenocarcinoma, whereas the trial specifically requires stage IV non-small cell lung cancer or stage III/IV pancreatic adenocarcinoma.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT04296513": {
+   "n_criteria": 7,
+   "seconds": 1.13,
+   "prompt_tokens": 844,
+   "output_tokens": 73,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [],
+   "rationale": "The patient meets age criteria and has no stated exclusions, but lacks information regarding study agreement, Rome criteria for dyspepsia, and other specific trial requirements.",
+   "evidence_check": []
+  },
+  "2022_11|NCT04328324": {
+   "n_criteria": 2,
+   "seconds": 1.85,
+   "prompt_tokens": 782,
+   "output_tokens": 213,
+   "valid": true,
+   "eligibility_score": 1.0,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "All patient undergoing elective and urgent upper GIT endoscopy either therapeutic or diagnostic.",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Patient undergoing endoscopic intervention for previously detected endoscopic lesion",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient underwent an upper endoscopy which revealed a gastric lesion for the evaluation of unintentional weight loss, fitting the inclusion criterion. There is no indication of an intervention for a previously detected lesion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT03648879": {
+   "n_criteria": 10,
+   "seconds": 2.89,
+   "prompt_tokens": 1046,
+   "output_tokens": 145,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "Age greater than or equal to 18 years.",
+     "patient_evidence": "A 63-year-old man comes to the clinic for recent unintentional weight loss.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion and has no stated exclusions, but the specific genetic mutation or clinical HDGC criteria required for inclusion are not mentioned.",
+   "evidence_check": [
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT00171457": {
+   "n_criteria": 7,
+   "seconds": 1.7,
+   "prompt_tokens": 929,
+   "output_tokens": 225,
+   "valid": true,
+   "eligibility_score": 0.8,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Male or female subjects at least 18 years of age.",
+     "patient_evidence": "A 63-year-old man",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Patients with symptoms consistent with dyspepsia (epigastric pain/discomfort characterized by bloating, postprandial fullness and early satiety)",
+     "patient_evidence": "The patient also has epigastric discomfort after meals.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age and dyspepsia symptom criteria, and there is no stated evidence to rule him out, although some criteria like willingness for nasogastric intubation are not mentioned.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT04774367": {
+   "n_criteria": 7,
+   "seconds": 1.52,
+   "prompt_tokens": 859,
+   "output_tokens": 216,
+   "valid": true,
+   "eligibility_score": 0.8,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Minor patient (<18 years old)",
+     "patient_evidence": "A 63-year-old man comes to the clinic",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "Patient having endoscopy biopsies in front of a suspicious lesion suggestive of gastroesophageal adenocarcinoma",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma presenting with signet ring cells",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is an adult male presenting with a suspicious gastric adenocarcinoma lesion found on endoscopy. There is no stated information that violates any exclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT00188890": {
+   "n_criteria": 2,
+   "seconds": 1.09,
+   "prompt_tokens": 853,
+   "output_tokens": 135,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Resident of Ontario, Canada",
+     "patient_evidence": "A 47-year-old man comes to the office for routine checkup.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The narrative confirms prior asbestos exposure, but is completely silent regarding the patient's place of residence, leaving that criterion undecided.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT00987805": {
+   "n_criteria": 22,
+   "seconds": 1.37,
+   "prompt_tokens": 1136,
+   "output_tokens": 167,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 6,
+     "criterion_quote": "No evidence of structural disease (including at upper endoscopy) that is likely to explain the symptoms",
+     "patient_evidence": "Upper endoscopy shows a lesion in the stomach that shows typical features of diffuse-type adenocarcinoma presenting with signet ring cells that do not form glands.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient has a structural disease found on upper endoscopy (gastric adenocarcinoma with signet ring cells), which directly violates the inclusion criterion requiring no evidence of structural disease.",
+   "evidence_check": [
+    {
+     "criterion_idx": 6,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT03944928": {
+   "n_criteria": 8,
+   "seconds": 1.62,
+   "prompt_tokens": 915,
+   "output_tokens": 226,
+   "valid": true,
+   "eligibility_score": 0.3,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "more than 18 years-old",
+     "patient_evidence": "A 47-year-old man",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "diagnosis of IPF validated in a multidisciplinary consultation meeting (RCP) according to French recommendations",
+     "patient_evidence": "The specimen of the lungs reveled pulmonary fibrosis that is most predominant in the lower lobes, characterized by the presence of asbestos bodies",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion and has pulmonary fibrosis, but there is insufficient information to confirm whether the diagnosis was validated in a multidisciplinary consultation meeting (RCP) according to French recommendations.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_11|NCT01398579": {
+   "n_criteria": 17,
+   "seconds": 3.33,
+   "prompt_tokens": 1069,
+   "output_tokens": 230,
+   "valid": true,
+   "eligibility_score": 0.4,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "The subject is greater than 50 years of age",
+     "patient_evidence": "A 63-year-old man comes to the clinic",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "has (had) a history of dyspepsia of at least 4 weeks or more. Dyspeptic symptoms include bloating, epigastric discomfort and early satiety",
+     "patient_evidence": "The patient also has epigastric discomfort after meals.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age and dyspepsia criteria, but there is insufficient information regarding his ethnicity, willingness to consent/comply, and several other trial-specific requirements.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT01719068": {
+   "n_criteria": 12,
+   "seconds": 15.31,
+   "prompt_tokens": 1110,
+   "output_tokens": 150,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Women or men age 50 to 79 years",
+     "patient_evidence": "A 47-year-old man comes to the office for routine checkup.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient fails the age inclusion criterion as he is 47 years old, whereas the trial requires participants to be between 50 and 79 years of age.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT03171870": {
+   "n_criteria": 3,
+   "seconds": 1.3,
+   "prompt_tokens": 877,
+   "output_tokens": 87,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [],
+   "rationale": "The patient narrative describes asbestos exposure and pulmonary fibrosis, but does not provide details regarding HRCT patterns such as UIP, reticular abnormality, honeycombing, or the presence of profuse micronodules required for inclusion.",
+   "evidence_check": []
+  },
+  "2022_12|NCT01110694": {
+   "n_criteria": 11,
+   "seconds": 2.47,
+   "prompt_tokens": 1080,
+   "output_tokens": 138,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 5,
+     "criterion_quote": "asbestosis or other asbestos related disease (pleural plaques, mesothelioma, asbestos pleural effusions)",
+     "patient_evidence": "The patient's documents show chronic exposure to asbestosis.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is explicitly documented as having asbestosis, which directly meets an exclusion criterion for this trial.",
+   "evidence_check": [
+    {
+     "criterion_idx": 5,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT01955018": {
+   "n_criteria": 5,
+   "seconds": 2.49,
+   "prompt_tokens": 859,
+   "output_tokens": 124,
+   "valid": true,
+   "eligibility_score": 0.8,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "asbestos-exposed workers",
+     "patient_evidence": "He used to be a construction worker.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has a known history of asbestos exposure as a construction worker and meets the stated inclusion criteria without triggering any exclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT00524147": {
+   "n_criteria": 5,
+   "seconds": 1.51,
+   "prompt_tokens": 881,
+   "output_tokens": 129,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Diagnosis of tuberculous pleurisy",
+     "patient_evidence": "Chest CT scan reveals a mild bilateral pleural effusion and diffuse thickening of the pleura.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient does not have a diagnosis of tuberculous pleurisy, failing the primary inclusion criterion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT04461587": {
+   "n_criteria": 19,
+   "seconds": 1.64,
+   "prompt_tokens": 1554,
+   "output_tokens": 167,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "2. Coal miners between the ages 40 to 79 years of age at visit 1with a minimum of 15 years in a coal mining environment",
+     "patient_evidence": "The patient's documents show chronic exposure to asbestosis.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient has a history of asbestos exposure rather than coal mining with a minimum of 15 years in a coal mining environment, thus failing inclusion criterion 2.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT02280343": {
+   "n_criteria": 2,
+   "seconds": 1.18,
+   "prompt_tokens": 820,
+   "output_tokens": 125,
+   "valid": true,
+   "eligibility_score": 1.0,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "diagnosis of asbestosis",
+     "patient_evidence": "The patient's documents show chronic exposure to asbestosis.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has a confirmed diagnosis of asbestosis and no explicitly stated exclusion criteria that rule him out.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT02076672": {
+   "n_criteria": 10,
+   "seconds": 1.42,
+   "prompt_tokens": 976,
+   "output_tokens": 148,
+   "valid": true,
+   "eligibility_score": 0.8,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Benign pleural disease (defined as thickening or fibrotic plaques on pleural surfaces of the lung bilaterally)",
+     "patient_evidence": "Chest CT scan reveals a mild bilateral pleural effusion and diffuse thickening of the pleura.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has documented benign pleural disease and diffuse lung findings compatible with the trial criteria, with no stated history of exclusion factors.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT04233359": {
+   "n_criteria": 9,
+   "seconds": 1.36,
+   "prompt_tokens": 1024,
+   "output_tokens": 130,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 5,
+     "criterion_quote": "bilateral pleural effusions",
+     "patient_evidence": "Chest CT scan reveals a mild bilateral pleural effusion",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is ineligible because the trial explicitly excludes patients with bilateral pleural effusions, and his chest CT scan shows a mild bilateral pleural effusion.",
+   "evidence_check": [
+    {
+     "criterion_idx": 5,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT00600028": {
+   "n_criteria": 16,
+   "seconds": 1.31,
+   "prompt_tokens": 1048,
+   "output_tokens": 207,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 4,
+     "criterion_quote": "Age >50",
+     "patient_evidence": "A 47-year-old man comes to the office for routine checkup.",
+     "effect": "excludes"
+    },
+    {
+     "criterion_idx": 8,
+     "criterion_quote": "Known etiology of lung fibrosis other than IPF",
+     "patient_evidence": "The patient's documents show chronic exposure to asbestosis.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is 47 years old, which fails the age inclusion criterion of >50, and has a known etiology of lung fibrosis other than IPF due to asbestos exposure.",
+   "evidence_check": [
+    {
+     "criterion_idx": 4,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 8,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT04494334": {
+   "n_criteria": 41,
+   "seconds": 2.65,
+   "prompt_tokens": 1955,
+   "output_tokens": 137,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 24,
+     "criterion_quote": "Asbestosis or other asbestos related disease (pleural plaques, mesothelioma, asbestos pleural effusions)",
+     "patient_evidence": "The patient's documents show chronic exposure to asbestosis.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient meets the exclusion criterion for asbestosis as explicitly stated in the narrative.",
+   "evidence_check": [
+    {
+     "criterion_idx": 24,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT00347464": {
+   "n_criteria": 1,
+   "seconds": 1.15,
+   "prompt_tokens": 850,
+   "output_tokens": 144,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Any Klinefelter male with proven 49,XXXXY karyotype",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The trial requires a 49,XXXXY karyotype, but the patient's karyotype is 47, XXY.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT00523835": {
+   "n_criteria": 6,
+   "seconds": 1.24,
+   "prompt_tokens": 852,
+   "output_tokens": 191,
+   "valid": true,
+   "eligibility_score": 0.9,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "age above 18 years",
+     "patient_evidence": "A 24-year-old man",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "verified KS karyotype (KS patients)",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is an adult male with a verified Klinefelter syndrome karyotype who meets the age and condition requirements with no stated exclusions.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT02269761": {
+   "n_criteria": 7,
+   "seconds": 1.34,
+   "prompt_tokens": 908,
+   "output_tokens": 160,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Presenting to the Emergency Department with cough, wheezing and/or dyspnea (shortness of breath)",
+     "patient_evidence": "A 47-year-old man comes to the office for routine checkup.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient presents to the office rather than the Emergency Department, and much of the inclusion and exclusion criteria information is missing, resulting in insufficient information to fully determine eligibility.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT01918280": {
+   "n_criteria": 6,
+   "seconds": 1.35,
+   "prompt_tokens": 842,
+   "output_tokens": 144,
+   "valid": true,
+   "eligibility_score": 0.5,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Klinefelter Syndrome with 47,XXY non-mosaic",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has confirmed Klinefelter syndrome, but the narrative lacks information regarding prior treatments, androgen therapy history, and psychological status to fully determine eligibility.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT02414295": {
+   "n_criteria": 4,
+   "seconds": 1.39,
+   "prompt_tokens": 801,
+   "output_tokens": 183,
+   "valid": true,
+   "eligibility_score": 0.4,
+   "decision": "insufficient_information",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Kleinfelter syndrome",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Absent Testes",
+     "patient_evidence": "bilateral descended firm testes",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has Klinefelter syndrome and present testes, supporting inclusion. However, information regarding azoospermia and TESE status is missing.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT01585831": {
+   "n_criteria": 8,
+   "seconds": 1.58,
+   "prompt_tokens": 970,
+   "output_tokens": 218,
+   "valid": true,
+   "eligibility_score": 0.2,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "Age 8 - 18 will be considered",
+     "patient_evidence": "A 24-year-old man comes to the office complaining of infertility.",
+     "effect": "excludes"
+    },
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Males with 47,XXY",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the inclusion criterion for 47,XXY, but he is 24 years old, which directly violates the age range criterion of 8 to 18 years.",
+   "evidence_check": [
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_12|NCT02385812": {
+   "n_criteria": 10,
+   "seconds": 1.33,
+   "prompt_tokens": 1089,
+   "output_tokens": 148,
+   "valid": true,
+   "eligibility_score": 0.2,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Age 50 - 80 years (either gender, any ethnic group)",
+     "patient_evidence": "A 47-year-old man comes to the office for routine checkup.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is 47 years old, which fails the inclusion criterion requiring an age between 50 and 80 years.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT03325647": {
+   "n_criteria": 8,
+   "seconds": 2.75,
+   "prompt_tokens": 996,
+   "output_tokens": 170,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Male infants with 47,XXY karyotype identified prenatally who are 4-12 weeks old (31 to 90 days of age).",
+     "patient_evidence": "A 24-year-old man comes to the office complaining of infertility.",
+     "effect": "excludes"
+    }
+   ],
+   "rationale": "The patient is a 24-year-old adult man, whereas the trial strictly requires male infants who are 4-12 weeks old.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT02408445": {
+   "n_criteria": 5,
+   "seconds": 1.99,
+   "prompt_tokens": 846,
+   "output_tokens": 149,
+   "valid": true,
+   "eligibility_score": 0.8,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Male infants with 47,XXY karyotype",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is a male with a 47,XXY karyotype, supporting the inclusion criterion, and there is no stated information ruling him out based on the exclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT01206270": {
+   "n_criteria": 12,
+   "seconds": 1.57,
+   "prompt_tokens": 1104,
+   "output_tokens": 219,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 10,
+     "criterion_quote": "desire to conceive",
+     "patient_evidence": "He and his wife have been trying to conceive for the last 18 months.",
+     "effect": "excludes"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Infertility: Klinefelter Syndrome, Hypergonadotropic Hypogonadism, Hypergonadotropic Azospermia, Hypergonadotropic Cryptozoospermia",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the Klinefelter syndrome inclusion criterion, but he is explicitly excluded because he has a desire to conceive.",
+   "evidence_check": [
+    {
+     "criterion_idx": 10,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT00348946": {
+   "n_criteria": 6,
+   "seconds": 1.35,
+   "prompt_tokens": 860,
+   "output_tokens": 203,
+   "valid": true,
+   "eligibility_score": 0.0,
+   "decision": "likely_ineligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "Chronological age of 4-12 years",
+     "patient_evidence": "A 24-year-old man",
+     "effect": "excludes"
+    },
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Karyotype diagnosis of Klinefelter syndrome",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is 24 years old, which directly violates the inclusion criterion requiring a chronological age of 4-12 years, making him likely ineligible.",
+   "evidence_check": [
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT00999310": {
+   "n_criteria": 6,
+   "seconds": 1.61,
+   "prompt_tokens": 880,
+   "output_tokens": 270,
+   "valid": true,
+   "eligibility_score": 0.9,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "age between 18 and 60 years",
+     "patient_evidence": "A 24-year-old man",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 1,
+     "criterion_quote": "verified KS karyotype (KS patients)",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 5,
+     "criterion_quote": "extreme adiposity (BMI > 35 kg/m2)",
+     "patient_evidence": "Height is 185 cm and weight is 77 kg.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age criterion, has a verified Klinefelter syndrome karyotype, has a normal BMI well below the exclusion threshold, and no stated exclusion criteria.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 1,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 5,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT01661010": {
+   "n_criteria": 6,
+   "seconds": 1.69,
+   "prompt_tokens": 1052,
+   "output_tokens": 261,
+   "valid": true,
+   "eligibility_score": 0.9,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Patients previously identified through outside research or diagnostic labs as having sex-chromosome variants causing deletion/duplication of sex-linked genes or entire sex chromosomes, male and female.",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 5,
+     "criterion_quote": "We reserve the right to exclude cases that are clearly not related to Ychromosome variants, infertility or our direct research interests (e.g. infertility with clearly non-genetic etiology).",
+     "patient_evidence": "A 24-year-old man comes to the office complaining of infertility.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient is a male with Klinefelter syndrome (47, XXY), fulfilling the sex-chromosome variant inclusion criterion and presenting with infertility related to genetic etiology.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 5,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  },
+  "2022_13|NCT02788136": {
+   "n_criteria": 3,
+   "seconds": 1.24,
+   "prompt_tokens": 805,
+   "output_tokens": 188,
+   "valid": true,
+   "eligibility_score": 0.9,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Klinefelter syndrome diagnosis at kariotype evaluation for the study group",
+     "patient_evidence": "His karyotype evaluation shows 47, XXY consistent with Klinefelter syndrome.",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 2,
+     "criterion_quote": "previous or ongoing androgen therapy",
+     "patient_evidence": "takes no medications.",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient has a confirmed Klinefelter syndrome diagnosis via karyotype evaluation and takes no medications, supporting eligibility for the study group.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 2,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
+  }
+ }
+}

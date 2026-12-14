@@ -114,7 +114,8 @@ def build(YEAR: int, OUT: str) -> int:
 
     # ---------------------------------------------------------------- §7
     s4_valid = {tuple(key.split("|", 1)) for key, r in s4_recs.items() if r.get("valid")}
-    shared = sorted(set(s5_dec) & s4_valid)
+    window = {(t, d) for t, docs in base.items() for d in metrics._rank(docs)[:reason.TOP_N]}
+    shared = sorted(set(s5_dec) & s4_valid & window)
     def stratum(k):
         g = qrels.get(k[0], {}).get(k[1])
         lab = {data.ELIGIBLE: "E", data.EXCLUDED: "X"}.get(g, "other")
