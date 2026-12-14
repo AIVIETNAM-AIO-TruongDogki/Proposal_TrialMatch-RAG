@@ -1,6 +1,11 @@
-"""Phase 10 — FastAPI backend: /match/stream (SSE), /quota. No frontend here.
+"""Phase 10 — FastAPI backend: POST /match/stream (SSE), /quota, /meta. No frontend here.
 
-    uvicorn src.api.app:app --port 8000
+    uvicorn src.api.app:app --port 8000 --no-access-log
+
+Privacy: the narrative travels in a POST body, never in the URL — a query
+string lands in access logs, proxy logs and browser history. The uvicorn
+access log is also switched off in `lifespan` (DEMO_ACCESS_LOG=1 to re-enable
+for debugging); `--no-access-log` above does the same from the command line.
 
 The static UI lives in `frontend/` and is deployed separately (its own static
 host, or `python -m http.server` locally) — set `TRIALMATCH_API_BASE` in
@@ -14,30 +19,41 @@ See specs/10-end-to-end-system.md and docs/decisions/ for design context.
 from __future__ import annotations
 
 import json
+import logging
 import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
 
-from src.api.pipeline import LIVE_TOP_N, MAX_NARRATIVE_CHARS, run_match
+from src.api.pipeline import (CORPUS_SNAPSHOT_DATE, LIVE_TOP_N, MAX_NARRATIVE_CHARS,
+                              RECRUITING_ONLY, run_match)
 from src.api.state import AppState
 
 DAILY_CAP = int(os.environ.get("DEMO_GEMINI_DAILY_CAP", "150"))
 MATCH_CONCURRENCY = int(os.environ.get("DEMO_MATCH_CONCURRENCY", "2"))
 CORS_ORIGINS = [o.strip() for o in os.environ.get("DEMO_CORS_ORIGINS", "*").split(",") if o.strip()]
+ACCESS_LOG = os.environ.get("DEMO_ACCESS_LOG", "0") == "1"
+
+
+class MatchRequest(BaseModel):
+    narrative: str
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Runs after uvicorn has configured logging, so this sticks even when the
+    # server was started without --no-access-log.
+    logging.getLogger("uvicorn.access").disabled = not ACCESS_LOG
     app.state.trialmatch = AppState(daily_cap=DAILY_CAP, concurrency=MATCH_CONCURRENCY)
     yield
 
 
 app = FastAPI(lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS,
-                   allow_methods=["GET"], allow_headers=["*"])
+                   allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
 def _client_ip(request: Request) -> str:
@@ -54,9 +70,21 @@ async def quota_status(request: Request):
     return app.state.trialmatch.quota.status()
 
 
-@app.get("/match/stream")
-async def match_stream(request: Request, narrative: str):
-    """ALWAYS returns HTTP 200 + text/event-stream — every error (over budget,
+@app.get("/meta")
+async def meta():
+    """Static facts the UI must show next to any result."""
+    return {"corpus_snapshot": CORPUS_SNAPSHOT_DATE,
+            "corpus_source": "ClinicalTrials.gov snapshot (TREC Clinical Trials 2021/2022)",
+            "recruiting_filter": RECRUITING_ONLY,
+            "status_source": "ClinicalTrials.gov API v2, checked at query time"
+            if RECRUITING_ONLY else "corpus snapshot"}
+
+
+@app.post("/match/stream")
+async def match_stream(request: Request, body: MatchRequest):
+    """POST so the narrative never appears in a URL (see module docstring).
+
+    ALWAYS returns HTTP 200 + text/event-stream — every error (over budget,
     overloaded, empty narrative...) goes through an `error` EVENT inside the
     stream, never an HTTP status code.
 
@@ -64,13 +92,13 @@ async def match_stream(request: Request, narrative: str):
     a non-200 status or wrong content-type — it just sees a bare connection
     failure, `ev.data` is empty, and the user sees a generic "Connection
     lost." even though the server returned a proper reason (e.g. 429 with
-    JSON {"error": "over budget..."}). This is a real EventSource
-    limitation, not a client decoding bug — the fix is to never put an error
-    into the HTTP status for this endpoint.
+    JSON {"error": "over budget..."}). The frontend now reads the stream with
+    fetch() rather than EventSource (EventSource cannot POST), but keeping
+    every error in-band means it still has one code path for all failures.
     """
     state: AppState = app.state.trialmatch
     ip = _client_ip(request)
-    narrative = narrative.strip()
+    narrative = body.narrative.strip()
 
     async def event_gen():
         if not narrative:
@@ -79,7 +107,7 @@ async def match_stream(request: Request, narrative: str):
         if len(narrative) > MAX_NARRATIVE_CHARS:
             yield {"event": "error", "data": json.dumps(
                 {"message": f"benh an vuot {MAX_NARRATIVE_CHARS} ky tu — gioi han "
-                            f"co chu dich cua GET+EventSource"})}
+                            f"co chu dich cua demo"})}
             return
 
         ok, why = state.quota.reserve(ip, estimated_calls=1 + LIVE_TOP_N)

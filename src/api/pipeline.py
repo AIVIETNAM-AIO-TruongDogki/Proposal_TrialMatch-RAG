@@ -14,10 +14,12 @@ layer, no new algorithm.
 from __future__ import annotations
 
 import asyncio
+import os
 import time
 import uuid
 from typing import AsyncIterator
 
+from src.api import ctgov
 from src.corpus import store
 from src.extraction import extract, gemini, query
 from src.generation import render
@@ -25,10 +27,22 @@ from src.reasoning import aggregate, reason
 from src.retrieval import bm25, fusion
 
 LIVE_TOP_N = 5             # separate from reason.TOP_N=20 (research) — a UX/latency knob
-MAX_NARRATIVE_CHARS = 4000  # GET+EventSource limit, capped deliberately
+MAX_NARRATIVE_CHARS = 4000  # demo cap: bounds prompt size and quota per request
 RRF_K = 60                  # winning config from Phase 6
 RRF_WEIGHTS = [0.5, 0.5]    # w_lex — winning config from Phase 6
 AGG_RULE = "strict"         # winning rule, F1=0.6222 — Phase 8
+
+# The corpus is the TREC ClinicalTrials.gov snapshot; statuses in trials.db are
+# as of this date, not today. Shown in the UI (GET /meta) so nobody reads them
+# as current.
+CORPUS_SNAPSHOT_DATE = "2021-04-27"
+# Live demo only: keep trials that are open to patients TODAY per the
+# ClinicalTrials.gov API (src/api/ctgov.py). Set DEMO_RECRUITING_ONLY=0 to show
+# the raw top-N of the frozen snapshot instead (e.g. to mirror the research run).
+RECRUITING_ONLY = os.environ.get("DEMO_RECRUITING_ONLY", "1") != "0"
+# How deep into the fused ranking to look for open trials. Most 2021 trials have
+# closed since, so top-N alone would often leave nothing to show.
+STATUS_POOL = 300
 
 
 async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
@@ -63,8 +77,18 @@ async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
     )
     fused = fusion.rrf([lex_run, {request_id: dense_scores}], k=RRF_K,
                        weights=RRF_WEIGHTS)[request_id]
-    ranked = sorted(fused, key=lambda d: (-fused[d], d))[:LIVE_TOP_N]
-    yield "candidates", {"nct_ids": ranked}
+    fused_order = sorted(fused, key=lambda d: (-fused[d], d))
+    if RECRUITING_ONLY:
+        ranked, status_info = await asyncio.to_thread(
+            ctgov.select_open, fused_order[:STATUS_POOL], LIVE_TOP_N)
+    else:
+        ranked, status_info = fused_order[:LIVE_TOP_N], {"source": "snapshot",
+                                                         "checked": 0, "statuses": {}}
+    live_status = status_info.pop("statuses")
+    yield "candidates", {"nct_ids": ranked, "status_filter": {
+        **status_info, "applied": RECRUITING_ONLY and status_info["source"] != "snapshot",
+        "pool": min(STATUS_POOL, len(fused_order)),
+        "corpus_snapshot": CORPUS_SNAPSHOT_DATE}}
 
     async def reason_one(nct: str) -> tuple[str, list[dict], int]:
         crit = store.get_criteria(state.conn, nct)
@@ -90,7 +114,15 @@ async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
         if trial is None:
             continue
         score = aggregate.trial_score(kept, rule=AGG_RULE)
-        yield "trial_result", render.trial_card(trial, kept, score)
+        card = render.trial_card(trial, kept, score)
+        live = live_status.get(nct)
+        if live:
+            card["status"] = live["status"]
+            card["status_last_update"] = live["last_update"]
+            card["status_source"] = "clinicaltrials.gov"
+        else:
+            card["status_source"] = f"snapshot {CORPUS_SNAPSHOT_DATE}"
+        yield "trial_result", card
 
     final_order = sorted(decisions_by,
                          key=lambda n: -aggregate.trial_score(decisions_by[n], rule=AGG_RULE))

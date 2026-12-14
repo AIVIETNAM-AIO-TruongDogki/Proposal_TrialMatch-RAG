@@ -91,7 +91,7 @@ frontend is a plain static site that runs anywhere.
 
 ```bash
 # backend — needs the DB + both indexes built and GEMINI_API_KEY_* set
-PYTHONPATH=. .venv/bin/python -m uvicorn src.api.app:app --port 8000
+PYTHONPATH=. .venv/bin/python -m uvicorn src.api.app:app --port 8000 --no-access-log
 
 # frontend — any static file server; edit window.TRIALMATCH_API_BASE in
 # frontend/index.html first if the backend isn't on http://localhost:8000
@@ -101,6 +101,18 @@ python -m http.server 8080 --directory frontend
 Runs the real pipeline live for any typed-in narrative, streaming progress over SSE.
 Rate-limited/budget-capped (`src/api/quota.py`) — it's a real quota consumer. CORS is open by
 default (`DEMO_CORS_ORIGINS` env var to restrict it). Decision support only, never a bare "eligible".
+
+- **Privacy.** The narrative is sent as a `POST` body (`POST /match/stream`), never in the URL, and
+  the uvicorn access log is off (`DEMO_ACCESS_LOG=1` to re-enable for debugging). The UI warns
+  users not to enter real patient data, since the text goes to the Gemini API.
+- **Recruitment status.** The corpus is the 2021-04-27 snapshot; the demo looks up each
+  candidate's *current* status on the ClinicalTrials.gov API v2 (`src/api/ctgov.py`, only NCT ids
+  are sent) and keeps trials open to patients today (recruiting, not yet recruiting, enrolling by
+  invitation, expanded access available), scanning up to the top 300 fused candidates. If the
+  registry is unreachable the results are shown unfiltered and labelled as snapshot status.
+  `DEMO_RECRUITING_ONLY=0` disables the filter. This affects the demo only — the research ladder
+  still scores the frozen snapshot.
+- **Snapshot date** is shown on the page (`GET /meta`).
 
 `Dockerfile` (repo root) builds the backend for deployment elsewhere — see its header comment for
 the `docker build`/`docker run` commands and the volumes it expects (`data/`, `indexes/`).

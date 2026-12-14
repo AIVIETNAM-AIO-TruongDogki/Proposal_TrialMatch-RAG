@@ -1,6 +1,6 @@
 // Backend URL — set via window.TRIALMATCH_API_BASE in index.html before this
 // script loads. Empty string means same-origin (only works if something else
-// proxies /quota and /match/stream to the API on this same host).
+// proxies /quota, /meta and /match/stream to the API on this same host).
 const API_BASE = window.TRIALMATCH_API_BASE || "";
 
 const form = document.getElementById("match-form");
@@ -10,6 +10,7 @@ const submitBtn = document.getElementById("submit-btn");
 const progressEl = document.getElementById("progress");
 const resultsEl = document.getElementById("results");
 const quotaBar = document.getElementById("quota-bar");
+const dataNote = document.getElementById("data-note");
 
 const STAGE_LABELS = {
   extracting: "Extracting patient profile…",
@@ -33,6 +34,31 @@ async function refreshQuota() {
 }
 refreshQuota();
 setInterval(refreshQuota, 20000);
+
+// Corpus snapshot date + where the recruitment status comes from. Shown
+// permanently: every trial in the index is as of this date, not today.
+function snapshotLabel(iso) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return isNaN(d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+let corpusSnapshot = "2021-04-27";
+async function loadMeta() {
+  try {
+    const m = await (await fetch(`${API_BASE}/meta`)).json();
+    corpusSnapshot = m.corpus_snapshot || corpusSnapshot;
+    dataNote.innerHTML =
+      `<strong>Data:</strong> trials come from a ClinicalTrials.gov snapshot dated ` +
+      `<strong>${escapeHtml(snapshotLabel(corpusSnapshot))}</strong> (TREC Clinical Trials benchmark). ` +
+      (m.recruiting_filter
+        ? "Only trials that ClinicalTrials.gov lists as open to patients <em>today</em> are shown; " +
+          "status is checked live at query time. Criteria text is still the 2021 version — confirm on ClinicalTrials.gov."
+        : "Recruitment status shown is as of that snapshot and is likely out of date — confirm on ClinicalTrials.gov.");
+  } catch {
+    dataNote.innerHTML =
+      `<strong>Data:</strong> trials come from a ClinicalTrials.gov snapshot dated ` +
+      `<strong>${escapeHtml(snapshotLabel(corpusSnapshot))}</strong>; status and criteria may be out of date.`;
+  }
+}
 
 function escapeHtml(s) {
   const d = document.createElement("div");
@@ -83,7 +109,10 @@ function renderTrialCard(card) {
         <div>
           <span class="nct">${escapeHtml(card.nct_id)}</span>
           <h3>${escapeHtml(card.title)}</h3>
-          <div class="trial-meta">${escapeHtml(card.phase || "")} ${escapeHtml(card.status || "")}</div>
+          <div class="trial-meta">${escapeHtml(card.phase || "")} ·
+            <span class="status">${escapeHtml(card.status || "status unknown")}</span>
+            <span class="status-src">(${escapeHtml(card.status_source || "")}${card.status_last_update ? `, registry updated ${escapeHtml(card.status_last_update)}` : ""})</span>
+            · <a href="https://clinicaltrials.gov/study/${encodeURIComponent(card.nct_id)}" target="_blank" rel="noopener">view on ClinicalTrials.gov</a></div>
         </div>
       </div>
       <div class="headline">${escapeHtml(card.headline || "")}</div>
@@ -104,92 +133,145 @@ function renderTrialCard(card) {
   return el;
 }
 
-form.addEventListener("submit", (e) => {
+loadMeta();
+
+// Minimal Server-Sent Events reader over fetch(): EventSource can only GET,
+// and the narrative must not travel in a URL. Yields {event, data} per
+// message; handles \r\n (sse-starlette's default) and ": ping" comments.
+async function* readSSE(response) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  let pendingCR = false; // a chunk may end between the "\r" and "\n" of one "\r\n"
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    let chunk = decoder.decode(value, { stream: true });
+    if (pendingCR) { chunk = "\r" + chunk; pendingCR = false; }
+    if (chunk.endsWith("\r")) { pendingCR = true; chunk = chunk.slice(0, -1); }
+    buf += chunk.replace(/\r\n?/g, "\n");
+    let sep;
+    while ((sep = buf.indexOf("\n\n")) !== -1) {
+      const block = buf.slice(0, sep);
+      buf = buf.slice(sep + 2);
+      let event = "message";
+      const data = [];
+      for (const line of block.split("\n")) {
+        if (!line || line.startsWith(":")) continue;
+        const i = line.indexOf(":");
+        const field = i === -1 ? line : line.slice(0, i);
+        const val = i === -1 ? "" : line.slice(i + 1).replace(/^ /, "");
+        if (field === "event") event = val;
+        else if (field === "data") data.push(val);
+      }
+      if (data.length) yield { event, data: data.join("\n") };
+    }
+  }
+}
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const narrative = textarea.value.trim();
   if (!narrative) return;
 
   submitBtn.disabled = true;
   resultsEl.innerHTML = "";
-  const cardsByNct = {};
   setProgress([{ text: "Connecting…", active: true }]);
 
-  const url = `${API_BASE}/match/stream?narrative=${encodeURIComponent(narrative)}`;
-  const es = new EventSource(url);
-
-  es.addEventListener("stage", (ev) => {
-    const { stage } = JSON.parse(ev.data);
-    setProgress([{ text: STAGE_LABELS[stage] || stage, active: true }]);
-  });
-
-  es.addEventListener("profile", (ev) => {
-    const { profile, dropped } = JSON.parse(ev.data);
-    const note = profile
-      ? "Patient profile extracted."
-      : "Extraction failed — falling back to raw narrative for retrieval.";
-    setProgress([
-      { text: "Extracting patient profile… done", active: false },
-      { text: note, active: true },
-    ]);
-  });
-
-  es.addEventListener("candidates", (ev) => {
-    const { nct_ids } = JSON.parse(ev.data);
-    setProgress([
-      { text: "Retrieving candidate trials… done", active: false },
-      { text: `Reasoning over ${nct_ids.length} candidate trials — 0/${nct_ids.length} done`, active: true },
-    ]);
-    progressEl.dataset.total = nct_ids.length;
-    progressEl.dataset.done = "0";
-  });
-
-  es.addEventListener("trial_result", (ev) => {
-    const card = JSON.parse(ev.data);
-    cardsByNct[card.nct_id] = card;
-    resultsEl.appendChild(renderTrialCard(card));
-
-    const total = Number(progressEl.dataset.total || "0");
-    const done = Number(progressEl.dataset.done || "0") + 1;
-    progressEl.dataset.done = String(done);
-    setProgress([
-      { text: "Retrieving candidate trials… done", active: false },
-      { text: `Reasoning over ${total} candidate trials — ${done}/${total} done`, active: done < total },
-    ]);
-  });
-
-  es.addEventListener("trial_error", (ev) => {
-    const { message } = JSON.parse(ev.data);
-    const box = document.createElement("div");
-    box.className = "error-box";
-    box.textContent = `One trial failed and was skipped: ${message}`;
-    resultsEl.appendChild(box);
-  });
-
-  es.addEventListener("done", (ev) => {
-    const { ranked, elapsed_seconds } = JSON.parse(ev.data);
-    // Xep lai the theo dung thu tu cuoi cung — trial_result den khong theo thu tu.
-    ranked.forEach((nct) => {
-      const el = document.getElementById(`trial-${nct}`);
-      if (el) resultsEl.appendChild(el);
-    });
-    setProgress([{ text: `Done in ${elapsed_seconds}s.`, active: false }]);
-    es.close();
-    submitBtn.disabled = false;
-    refreshQuota();
-  });
-
-  es.addEventListener("error", (ev) => {
-    let message = "Connection lost.";
-    try {
-      message = JSON.parse(ev.data).message || message;
-    } catch {
-      /* server-side EventSource errors (e.g. network drop) carry no JSON payload */
-    }
+  const showError = (message) => {
     const box = document.createElement("div");
     box.className = "error-box";
     box.textContent = message;
     resultsEl.prepend(box);
-    es.close();
+  };
+
+  const handlers = {
+    stage({ stage }) {
+      setProgress([{ text: STAGE_LABELS[stage] || stage, active: true }]);
+    },
+
+    profile({ profile }) {
+      const note = profile
+        ? "Patient profile extracted."
+        : "Extraction failed — falling back to raw narrative for retrieval.";
+      setProgress([
+        { text: "Extracting patient profile… done", active: false },
+        { text: note, active: true },
+      ]);
+    },
+
+    candidates({ nct_ids, status_filter: sf }) {
+      const lines = [{ text: "Retrieving candidate trials… done", active: false }];
+      if (sf && sf.applied) {
+        lines.push({ text: `Checked current status of ${sf.checked} top-ranked trials on ClinicalTrials.gov — ${sf.open} open to patients today.`, active: false });
+      } else if (sf && sf.source === "snapshot" && sf.error) {
+        lines.push({ text: `Could not reach ClinicalTrials.gov (${sf.error}) — showing unfiltered results; status shown is from the ${sf.corpus_snapshot} snapshot.`, active: false });
+      }
+      if (!nct_ids.length) {
+        lines.push({ text: "No currently-open trial found among the top-ranked candidates.", active: false });
+      } else {
+        lines.push({ text: `Reasoning over ${nct_ids.length} candidate trials — 0/${nct_ids.length} done`, active: true });
+      }
+      setProgress(lines);
+      progressEl.dataset.lines = JSON.stringify(nct_ids.length ? lines.slice(0, -1) : lines);
+      progressEl.dataset.total = nct_ids.length;
+      progressEl.dataset.done = "0";
+    },
+
+    trial_result(card) {
+      resultsEl.appendChild(renderTrialCard(card));
+      const total = Number(progressEl.dataset.total || "0");
+      const done = Number(progressEl.dataset.done || "0") + 1;
+      progressEl.dataset.done = String(done);
+      const prev = JSON.parse(progressEl.dataset.lines || "[]");
+      setProgress([...prev,
+        { text: `Reasoning over ${total} candidate trials — ${done}/${total} done`, active: done < total }]);
+    },
+
+    trial_error({ message }) {
+      const box = document.createElement("div");
+      box.className = "error-box";
+      box.textContent = `One trial failed and was skipped: ${message}`;
+      resultsEl.appendChild(box);
+    },
+
+    done({ ranked, elapsed_seconds }) {
+      // Xep lai the theo dung thu tu cuoi cung — trial_result den khong theo thu tu.
+      ranked.forEach((nct) => {
+        const el = document.getElementById(`trial-${nct}`);
+        if (el) resultsEl.appendChild(el);
+      });
+      const prev = JSON.parse(progressEl.dataset.lines || "[]");
+      setProgress([...prev, { text: `Done in ${elapsed_seconds}s.`, active: false }]);
+      refreshQuota();
+    },
+
+    error({ message }) {
+      showError(message || "Request failed.");
+    },
+  };
+
+  try {
+    const resp = await fetch(`${API_BASE}/match/stream`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+      body: JSON.stringify({ narrative }),
+    });
+    if (!resp.ok || !resp.body) {
+      showError(`Request failed (HTTP ${resp.status}).`);
+      return;
+    }
+    for await (const { event, data } of readSSE(resp)) {
+      const h = handlers[event];
+      if (!h) continue;
+      let payload = {};
+      try { payload = JSON.parse(data); } catch { /* keep {} */ }
+      h(payload);
+      if (event === "done" || event === "error") break;
+    }
+  } catch {
+    showError("Connection lost.");
+  } finally {
     submitBtn.disabled = false;
-  });
+  }
 });

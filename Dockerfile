@@ -36,4 +36,6 @@ COPY src/ ./src/
 COPY prompts/ ./prompts/
 
 EXPOSE 8000
-CMD ["uv", "run", "uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+# --no-access-log: request lines are not logged (src/api/app.py also disables
+# them in lifespan; DEMO_ACCESS_LOG=1 re-enables for debugging).
+CMD ["uv", "run", "uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

@@ -12,9 +12,20 @@
   <p class="tagline">Eligibility-aware clinical trial matching — live, end-to-end.</p>
 </header>
 
+<div class="privacy-warning" role="alert">
+  <strong>Do not enter real patient data.</strong> Use synthetic or fully de-identified cases only —
+  the text you submit is sent to a third-party LLM API (Google Gemini) for processing.
+  <span lang="vi"><br><strong>Không nhập dữ liệu bệnh nhân thật.</strong> Chỉ dùng ca bệnh giả lập hoặc đã ẩn danh hoàn toàn.</span>
+</div>
+
 <div class="disclaimer">
   <strong>Decision support only — not a clinical eligibility determination.</strong>
   Review with a clinician or trial coordinator before acting on this output.
+</div>
+
+<div class="data-note" id="data-note">
+  <strong>Data:</strong> trials come from a ClinicalTrials.gov snapshot dated <strong>27 April 2021</strong>
+  (TREC Clinical Trials benchmark); status and criteria may be out of date.
 </div>
 
 <div class="quota-bar" id="quota-bar">checking demo budget…</div>
@@ -38,7 +49,7 @@
 <script>
   // Backend API URL — point this at your deployed backend. Defaults to a
   // backend run locally per the README's "Live demo" section. Leave as ""
-  // (empty string) only if something else proxies /quota and /match/stream
+  // (empty string) only if something else proxies /quota, /meta and /match/stream
   // to the API on this same origin.
   window.TRIALMATCH_API_BASE = "http://localhost:8000";
 </script>
