@@ -7,8 +7,14 @@ protocol frozen before any new number is seen, and claims scoped to what a retro
 support.
 
 **Status.** Plan agreed 2026-12-14 (review by Claude + GPT-6.3-Astra, decisions by the team). This file is
-the frozen hypothesis set; the configuration freeze happens later, at the end of step 2 below, and is
+the frozen hypothesis set; the configuration freeze happens later, at the end of week 2 (§10), and is
 recorded by commit hash in this file.
+
+**Amendment 1 — 2026-12-14, solo scope.** The project continues with **one person** (AI-assisted). The
+plan is cut to a 5-week, short-paper scope: RQ5 dropped, full paper dropped, nice-to-have experiments
+deferred, stability runs reduced, human annotation done by a single annotator validated against NIST
+controls. Week 1 also finishes the web demo and the report errata, and week 2 ends with an explicit
+off-ramp (§10). Changes are marked *(solo)* below.
 
 ---
 
@@ -18,8 +24,8 @@ recorded by commit hash in this file.
   NIST assessor qrels, no clinician is in the loop and every endpoint is a ranking metric. The paper
   claims nothing about clinical outcomes (screening time, enrolment). Introduction may motivate with
   screening burden; conclusions speak only about ranking utility and auditability.
-- **Target venue:** ECIR or SIGIR short paper (4 pages) by default; full paper (8–9 pages) only if the
-  supplementary-judgment study (§6) and evidence audit (§7) reach adequate quality.
+- **Target venue:** ECIR or SIGIR short paper (4 pages). *(solo)* The full-paper variant (8–9 pages) is
+  deferred; reopen it only with a second annotator and the deferred experiments in §5.
 - **Working title:** *Does Criterion-Level Reasoning Improve Clinical Trial Ranking? A Controlled
   Evaluation of Ranking Utility, Exclusion, and Evidence Support.*
 - **Novelty is the controlled comparison, not the pipeline.** TrialGPT (Jin et al., 2024) already does
@@ -35,7 +41,7 @@ recorded by commit hash in this file.
 | **RQ2** | Does it lower the share of relevant-but-excluded trials in the top k? | `X/(E+X)@10`, ratio of sums | confirmatory (H2) |
 | **RQ3** | Is the cited evidence actually supporting the decision (auditability)? | trial-level evidence-support rate, human audit | exploratory (H3) |
 | **RQ4** | How much of "relevance↑ ⇒ excluded↑" survives once unjudged top-10 documents are judged? | change in Dense→Hybrid excluded gap | exploratory (H5) |
-| RQ5 | Does a three-state label space reduce false exclusions? | selective accuracy, FN count | **only if** §4 fixes the forced-choice ablation and criterion-level labels exist; otherwise dropped from the paper |
+| RQ5 | Does a three-state label space reduce false exclusions? | selective accuracy, FN count | *(solo)* **dropped** — needs a fixed forced-choice ablation and criterion-level gold; the paper makes no claim that three states beat two |
 
 Exploratory non-inferiority (H4): `H0: D1 ≤ −0.02` vs `HA: D1 > −0.02`, concluded only if the lower bound
 of the two-sided 95% CI is above −0.02. With 50 topics and the observed paired SD (~0.16) power is ≈14%,
@@ -97,13 +103,12 @@ rate are logged per system.
 | M3 | S3 matched reranker ± criteria; S6 demographic baseline | < 1 GPU-hour |
 | M4 | Aggregation: strict / lenient / count / veto-only; disqualified policy (keep vs demote below tail); retrieval mixing {0, .25, .5, .75, 1}; depth N ∈ {10, 15, 20} — **dev only**, same tuning budget for S4 and S5 | 0 API (cache) |
 | M5 | Pool sensitivity: raw, `X/J`, `X/(E+X)`, condensed lists, fully-judged-topic subset, swap analysis | 0 API |
-| M6 | Stability: S4 and S5 re-run twice on 10 seeded dev topics; report variance, label agreement, top-10 overlap | ~820 calls |
-| M7 | Human audits (§6, §7) | 55–95 person-hours |
+| M6 | Stability: S4 and S5 re-run twice on *(solo)* **5** seeded dev topics; report variance, label agreement, top-10 overlap | ~400 calls |
+| M7 | Human audits (§6, §7), *(solo)* single annotator | ~35–40 person-hours |
 
-**Nice-to-have:** fixed forced-choice re-run on 20 dev topics (~440 calls; becomes must-have if RQ5 stays);
-controlled evidence deletion with negative controls (150–300 calls); TrialGPT-style adaptation on the
-same candidates (1,000–2,000 calls); listwise Gemini top-20 with order shuffling; depth 20→40 on 20 dev
-topics; a quantized 3–4B open model on a subset.
+**Deferred *(solo)*:** fixed forced-choice re-run (only needed for RQ5); controlled evidence deletion;
+TrialGPT-style adaptation on the same candidates; listwise Gemini (RankGPT-style); depth 20→40; a
+quantized open model. None of these is needed for RQ1–RQ4 at short-paper scope.
 
 **Dev selection rule.** Maximise eligible nDCG@10 on 2021; within 0.005, prefer lower Excluded@10, then
 lower cost. Commit the final configuration table and prompts before evaluating on 2022/2023.
@@ -112,12 +117,15 @@ lower cost. Commit the final configuration table and prompts before evaluating o
 
 - Pool: union of unjudged top-10 pairs on 2022 from S1, S2, S4, S5 (currently 139 + 44 + 55 before
   de-duplication and before S4) plus **90 judged controls** (30 per NIST label).
-- Pilot 30 pairs → freeze the guideline → two annotators, independent, blind to system, rank, prediction
-  and NIST label. Labels `E` / `X` / `not_relevant` + `uncertain` flag; adjudicate; keep both raw labels.
-- Report Cohen's κ, raw agreement, class-wise F1 and confusion matrix vs NIST on the controls, and the
-  unresolved rate. NIST qrels stay the primary evaluation; the new labels are published separately as
-  *supplementary judgments*, with sensitivity bounds for unresolved pairs. Non-expert annotators ⇒ the
-  study is called a *human audit*, not clinical adjudication.
+- Pilot 30 pairs → freeze the guideline → annotate blind to system, rank, prediction and NIST label
+  (shuffle pairs; controls mixed in unmarked). Labels `E` / `X` / `not_relevant` + `uncertain` flag.
+- *(solo)* **Single annotator.** Validity is measured against NIST on the 90 controls (raw agreement,
+  Cohen's κ vs NIST, class-wise F1, confusion matrix), not by inter-annotator κ. If a second person is
+  available for 1–2 days, double-annotate ~100 pairs (incl. 30 controls) and report κ between them.
+- **No LLM as annotator.** The systems under test are LLM-based, so LLM labels would be circular.
+- Report the `uncertain` rate. NIST qrels stay the primary evaluation; the new labels are published
+  separately as *supplementary judgments*, with sensitivity bounds (uncertain → E vs → X). Non-expert
+  annotation ⇒ the study is called a *human audit*, not clinical adjudication.
 
 ## 7. Evidence audit (RQ3)
 
@@ -160,30 +168,43 @@ criterion-level diagnostics are reported for S5 only.
   dated amendment in this file before continuing. Every post-hoc analysis is dated and labelled
   exploratory.
 
-## 10. Timeline (6 weeks, 2 people)
+## 10. Timeline *(solo)* — 5 weeks, 1 person, AI-assisted
 
-| Week | Person 1 — IR / evaluation | Person 2 — clinical NLP / LLM | Gate |
-|---|---|---|---|
-| 1 | M1 audit: metrics, ties, tails, candidate IDs | §4 fixes in reasoning/verifier/prompt; check 2023 ingest | Phase 11 tables reproduced, deviations explained |
-| 1–2 | M5 pool sensitivity, swap analysis | M2 pilot on dev; SD + power | **configuration freeze** (record commit hash here) |
-| 2–3 | M3 + S6; build 2023 corpus/indexes (5–8 GPU-h) | M2 on 2022 and 2023; S5 on 2023; M6 | fair comparison on identical top-20 |
-| 3–4 | Holm/bootstrap/effect sizes, cost analysis | §6 guideline + pilot, annotation with person 1 | 2023 confirmatory results; judgments done |
-| 4 | per-topic / per-template failure analysis | §7 evidence audit; forced-choice re-run if RQ5 kept | keep-or-drop decision on RQ5 |
-| 5 | evaluation + results sections, figures | methods, related work, limitations | full draft |
-| 6 | reproducibility check, artefact packaging | optional open-model or TrialGPT-style run | internal review, submission |
+AI assistance roughly doubles speed on code, analysis and writing only. It does not shorten API quota,
+GPU time or human annotation, and every AI-produced change still has to be checked (tests, re-derived
+numbers). The estimate below already accounts for that.
+
+| Week | Work | Gate |
+|---|---|---|
+| **1** | **Finish the demo:** end-to-end run on the full-data machine (POST/SSE, live status filter; raise `ctgov` pool to ~1000 if top-300 often yields < 5 open trials); show criteria rejected by the verifier instead of dropping them silently (the demo passes `rejections={}` and counts only kept decisions in "X of N verified"); show "not assessed" for a trial with no surviving decision instead of ranking it as disqualified; deploy (`DEMO_CORS_ORIGINS`). **Report errata** (see §11). **§4 fixes** in code (missing → `unverifiable`, official binary metrics at level 2, retrieval tail to 1,000, one tie-break). | demo runs live end to end; report and code agree |
+| **2** | M1 reproduce Phase 11 tables under v2; **M2 S4 on dev** (+ pilot SD/power); M3 S3-with-criteria + S6; M4 aggregation/demote ablations from cache; M5 pool sensitivity (0 API); ingest TREC 2023 (verify topic count) and build its indexes (5–8 GPU-h) | **configuration freeze** (record commit hash here) — and **off-ramp** |
+| **3** | S4 and S5 on 2022 and 2023; M6 stability (5 topics); randomization + Holm, bootstrap CIs, cost table | RQ1/RQ2 answered |
+| **4** | §7 evidence audit (100 pairs, ~10 h); §6 supplementary judgments (~240 pairs + 90 controls, ~25–30 h) | RQ3/RQ4 exploratory results |
+| **5** | Short paper (4 pages), figures, artefact packaging, reproducibility check | draft ready |
+
+**Off-ramp (end of week 2).** If time or energy runs out, stop here: the project is complete as a
+system with a working live demo, a corrected report, the v2 fixes, and the S4 whole-trial baseline on
+dev — enough to answer the question a reader asks first. Weeks 3–5 are the paper.
 
 ## 11. Deliverables
 
+- *(solo, week 1)* Working live demo, deployed.
+- *(solo, week 1)* **Errata** section in the report and README: "Macro F1" in README is binary F1 with
+  ELIGIBLE as positive class; §VII.9.3's "does not break recall" argument is void (rung-4 recall is a
+  truncation artefact); the forced-choice ablation is confounded by the shared prompt (27.4% vs 5.7%
+  verifier rejections; binary macro-F1 0.6831 vs 0.6855); rerankers never saw criteria text;
+  `official/P_10` counts EXCLUDED; related work corrected for TrialGPT's "not enough information"
+  label and sentence-level evidence.
 - `specs/12-paper-plan.md` (this file) with the configuration-freeze hash filled in.
 - TREC-format runs, per-topic scores, raw and verified decisions, prompt/config hashes, token usage.
 - Supplementary judgments + guideline + adjudication log; evidence-audit sheet.
-- Paper: Table 1 (S0–S6 on 2022 and 2023), Table 2 (S4 vs S5: paired effects, CIs, cost, evidence
-  support), Figure 1 (excluded-exposure gap before/after supplementary judgments); full-paper extras:
-  utility–cost figure, per-template effects, aggregation table, agreement-with-NIST table.
+- Paper (short): Table 1 (S0–S6 on 2022 and 2023), Table 2 (S4 vs S5: paired effects, CIs, cost,
+  evidence support), Figure 1 (excluded-exposure gap before/after supplementary judgments).
 
-**Exit criterion.** H1 and H2 have a confirmatory answer on 2023 (or are explicitly downgraded to
-retrospective per §3), every number in the paper traces to a committed run file, and every claim in the
-abstract maps to a row of the outcome table in §8.
+**Exit criterion.** *Project:* the off-ramp state of §10 holds (live demo, errata, v2 fixes, S4 on dev).
+*Paper:* H1 and H2 have a confirmatory answer on 2023 (or are explicitly downgraded to retrospective per
+§3), every number in the paper traces to a committed run file, and every claim in the abstract maps to a
+row of the outcome table in §8.
 
 **Reading.** Jin et al. 2024 (TrialGPT); Jullien et al. 2024; TREC CT 2022 and 2023 overviews; Buckley &
 Voorhees 2004 (incomplete judgments); Sakai 2007 (discriminative power); TREC Health Misinformation 2021
