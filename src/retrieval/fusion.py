@@ -118,7 +118,7 @@ def main() -> int:
     ap.add_argument("--rrf-k", type=int, default=RRF_K)
     ap.add_argument("--tune", action="store_true",
                     help="quet trong so tren dev, in bang")
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--depth", type=int, default=1000)
     ap.add_argument("--tag", default=None)
     args = ap.parse_args()

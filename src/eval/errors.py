@@ -152,7 +152,7 @@ BLURB = {
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--year", type=int, default=data.TEST_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.TEST_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--run", default="runs/elig_strict.test.txt")
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--model", default=None)

@@ -121,6 +121,10 @@ def main() -> int:
                     help="mac dinh: data/jsonl/base hoac data/jsonl/crit")
     ap.add_argument("--with-criteria", action="store_true",
                     help="them criteria_raw vao van ban index (ban de ablate)")
+    ap.add_argument("--boost", type=int, default=1,
+                    help="lap title+conditions N lan; index thang Phase 3 "
+                         "(indexes/bm25-critfields) = --with-criteria --boost 3, "
+                         "doi chieu byte-by-byte voi raw doc cua index")
     ap.add_argument("--skip-verify", action="store_true")
     args = ap.parse_args()
 
@@ -133,7 +137,7 @@ def main() -> int:
             return 1
 
     t0 = time.time()
-    n, empty = export(conn, out, args.with_criteria)
+    n, empty = export(conn, out, args.with_criteria, args.boost)
     size = sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out))
     print(f"Da ghi {n:,} doc vao {out}/  ({size/1e9:.2f} GB, {time.time()-t0:.0f}s)")
     if empty:

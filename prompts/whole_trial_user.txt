@@ -1,0 +1,8 @@
+PATIENT NARRATIVE:
+{narrative}
+
+TRIAL {nct_id} — all {n} eligibility criteria:
+
+{criteria}
+
+Give ONE trial-level judgement for this patient and this trial.

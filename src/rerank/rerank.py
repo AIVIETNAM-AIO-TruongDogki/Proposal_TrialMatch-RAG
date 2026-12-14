@@ -294,7 +294,7 @@ def main() -> int:
     ap.add_argument("--model", help=f"{'|'.join(MODELS)}, hoac HF id / duong dan "
                                      "local bat ky (nap nhu cross-encoder)")
     ap.add_argument("--out")
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--depth", type=int, default=DEPTH)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--with-criteria", action="store_true",

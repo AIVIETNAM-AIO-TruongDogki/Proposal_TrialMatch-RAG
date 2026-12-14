@@ -86,7 +86,7 @@ def main() -> int:
     ap.add_argument("--vecs", required=True)
     ap.add_argument("--model", required=True, choices=list(encode.MODELS))
     ap.add_argument("--out", required=True)
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--depth", type=int, default=1000)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--tag", default=None)

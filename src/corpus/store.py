@@ -8,20 +8,44 @@ nct_id -> path index are no longer touched at runtime.
 from __future__ import annotations
 
 import sqlite3
+import threading
 
 
 def open_db(path: str = "data/trials.db", check_same_thread: bool = True
            ) -> sqlite3.Connection:
-    """`check_same_thread=False` is for Phase 10: the live server calls
-    read-only functions from multiple asyncio.to_thread() calls on one
-    connection. SQLite's default "serialized" mode already locks internally,
-    so sharing a connection across threads is data-safe — it only loses true
-    parallelism (queries queue), negligible for point lookups by primary key.
-    Batch scripts (one process, one thread) keep the default.
+    """One connection, for single-threaded batch scripts.
+
+    Do NOT share it across threads, even with `check_same_thread=False`.
+    Measured 2026-12-14 on this machine's Python/SQLite build: 4 threads doing
+    point lookups through one connection raised 49 errors in 300 reads
+    (`InterfaceError: bad parameter or other API misuse`, `IndexError`). For
+    threaded callers (the live API, parallel LLM runs) use `ThreadLocalDB`.
     """
     conn = sqlite3.connect(path, check_same_thread=check_same_thread)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+class ThreadLocalDB:
+    """Connection-like object that gives every thread its own read connection.
+
+    Drop-in for the `conn` argument of every function in this module (and of
+    `verify.check`, `reason.run_batch_trial`): it only forwards `execute` and
+    friends to a connection opened lazily, once per thread.
+    """
+
+    def __init__(self, path: str = "data/trials.db"):
+        self.path = path
+        self._local = threading.local()
+
+    def _conn(self) -> sqlite3.Connection:
+        c = getattr(self._local, "conn", None)
+        if c is None:
+            c = self._local.conn = open_db(self.path)
+        return c
+
+    def __getattr__(self, name):
+        return getattr(self._conn(), name)
 
 
 def get_trial(conn: sqlite3.Connection, nct_id: str) -> dict | None:

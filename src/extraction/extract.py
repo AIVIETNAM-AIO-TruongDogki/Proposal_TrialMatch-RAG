@@ -164,7 +164,7 @@ def run(model: str, year: int, limit: int | None = None,
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=gemini.MODEL)
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--limit", type=int, default=None, help="chi chay N benh an dau")
     ap.add_argument("--profile-dir", default=PROFILE_DIR)
     ap.add_argument("--force", action="store_true", help="bo qua cache")

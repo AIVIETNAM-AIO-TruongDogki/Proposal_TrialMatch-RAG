@@ -39,6 +39,7 @@ load_dotenv()
 # exclusion criteria in Phase 8, a cost that must be measured, not forgotten.
 MODEL = "gemini-3.5-flash-lite"
 _RETRYABLE_CODES = {429, 500, 502, 503, 504}
+HTTP_TIMEOUT_MS = 90_000
 
 
 class GeminiError(RuntimeError):
@@ -109,7 +110,12 @@ def chat_json(model: str, system: str, user: str, schema: dict) -> tuple[dict | 
     last_err: Exception | None = None
     for _ in range(len(KEYS)):
         key = next(_cycle)
-        client = genai.Client(api_key=key)  # kept alive — GC mid-call raises "client has been closed"
+        # kept alive — GC mid-call raises "client has been closed". The SDK
+        # sets NO http timeout by default: one stalled connection blocked a
+        # 4-thread run for 7+ minutes (2026-12-14). A timeout surfaces as
+        # httpx.TimeoutException (a TransportError) and is retried below.
+        client = genai.Client(api_key=key,
+                              http_options=types.HttpOptions(timeout=HTTP_TIMEOUT_MS))
         t0 = time.time()
         try:
             resp = client.models.generate_content(

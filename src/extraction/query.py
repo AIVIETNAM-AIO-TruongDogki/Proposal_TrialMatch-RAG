@@ -201,7 +201,7 @@ def main() -> int:
     ap.add_argument("--hyde-model", default=None,
                     help="model sinh mo ta HyDE (mac dinh: giong --model)")
     ap.add_argument("--mode", default="prof", choices=["prof", "prof_narr", "hyde"])
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--index", default=BEST_INDEX)
     ap.add_argument("--k1", type=float, default=BEST_K1)
     ap.add_argument("--b", type=float, default=BEST_B)

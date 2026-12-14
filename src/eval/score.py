@@ -16,7 +16,7 @@ from src.eval import data, metrics, run_io, sig
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("run", help="run file dinh dang TREC")
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--rawdata", default=data.RAWDATA)
     ap.add_argument("--results", default="results")
     ap.add_argument("--tag", default=None, help="ten ban ghi (mac dinh: ten file run)")

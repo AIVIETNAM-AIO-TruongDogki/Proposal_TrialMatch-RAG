@@ -41,7 +41,22 @@ def load_topics(year: int, rawdata: str = RAWDATA) -> dict[str, str]:
         num = t.get("number")
         if num is None:
             continue
-        out[topic_id(year, num)] = " ".join((t.text or "").split())
+        fields = t.findall("field")
+        if fields:
+            # TREC 2023: a disease-specific questionnaire, not a narrative
+            # (specs/12 §3). Serialized as "field: value" in XML order; empty
+            # fields are DROPPED, never filled — an unanswered question is
+            # missing information, and the reasoner must see it as such.
+            lines = []
+            if t.get("template"):
+                lines.append(f"condition template: {t.get('template')}")
+            for f in fields:
+                val = " ".join((f.text or "").split())
+                if val:
+                    lines.append(f"{f.get('name')}: {val}")
+            out[topic_id(year, num)] = "\n".join(lines)
+        else:
+            out[topic_id(year, num)] = " ".join((t.text or "").split())
     return out
 
 

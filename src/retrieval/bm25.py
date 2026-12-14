@@ -62,7 +62,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", default="indexes/bm25-base")
     ap.add_argument("--out", default="runs/bm25.dev.txt")
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--k1", type=float, default=0.9, help="mac dinh Lucene")
     ap.add_argument("--b", type=float, default=0.4, help="mac dinh Lucene")
     ap.add_argument("--depth", type=int, default=1000)

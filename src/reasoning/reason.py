@@ -190,7 +190,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", default="runs/bm25_best.dev.txt")
     ap.add_argument("--model", default=gemini.MODEL)
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--top-n", type=int, default=TOP_N)
     ap.add_argument("--limit-topics", type=int, default=None,
                     help="chi N topic dau — dung cho smoke test")

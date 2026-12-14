@@ -24,9 +24,11 @@ QUOTA_PATH = "data/demo_quota.json"
 class AppState:
     def __init__(self, daily_cap: int = DEFAULT_DAILY_CAP,
                 concurrency: int = DEFAULT_CONCURRENCY, device: str | None = None):
-        # check_same_thread=False: pipeline steps run via asyncio.to_thread(),
-        # i.e. on multiple different threads — see open_db()'s docstring.
-        self.conn = store.open_db(DB_PATH, check_same_thread=False)
+        # Pipeline steps run via asyncio.to_thread() on several threads at once
+        # (up to LIVE_TOP_N trials reason in parallel). One shared sqlite
+        # connection fails under that load — see store.open_db() — so every
+        # thread gets its own.
+        self.conn = store.ThreadLocalDB(DB_PATH)
 
         # specs/10's "clean machine" exit criterion doesn't say "has a GPU" —
         # auto-detect rather than assume cuda, so cold start doesn't crash on

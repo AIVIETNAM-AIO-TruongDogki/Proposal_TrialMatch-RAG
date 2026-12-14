@@ -108,7 +108,7 @@ def trial_level_eval(decisions_by: dict, qrels: dict, rule: str,
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022])
+    ap.add_argument("--year", type=int, default=data.DEV_YEAR, choices=[2021, 2022, 2023])
     ap.add_argument("--model", default=None)
     ap.add_argument("--mode", default="trial", choices=["trial", "criterion"])
     ap.add_argument("--rule", default="strict", choices=list(aggregate.RULES))
