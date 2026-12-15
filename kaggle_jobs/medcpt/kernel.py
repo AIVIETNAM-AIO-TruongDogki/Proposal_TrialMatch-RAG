@@ -8,6 +8,7 @@ Outputs /kaggle/working/rerank_medcpt_crit.{test,2023}.txt and logs.
 """
 import glob
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -17,12 +18,17 @@ subprocess.run([sys.executable, "-m", "pip", "install", "-q",
 import torch  # noqa: E402
 
 assert torch.cuda.is_available(), "GPU not available"
-tars = glob.glob("/kaggle/input/**/bundle.tar.gz", recursive=True)
-assert len(tars) == 1, tars
 repo = "/tmp/repo"
-os.makedirs(repo, exist_ok=True)
-with tarfile.open(tars[0]) as t:
-    t.extractall(repo, filter="data")
+tars = glob.glob("/kaggle/input/**/bundle.tar.gz", recursive=True)
+if tars:
+    os.makedirs(repo, exist_ok=True)
+    with tarfile.open(tars[0]) as t:
+        t.extractall(repo, filter="data")
+else:  # Kaggle unpacks uploaded archives into the dataset directory
+    found = glob.glob("/kaggle/input/**/src/rerank/rerank.py", recursive=True)
+    assert len(found) == 1, found
+    shutil.copytree(os.path.dirname(os.path.dirname(os.path.dirname(found[0]))), repo)
+print("bundle:", sorted(os.listdir(repo)), flush=True)
 
 for year, split in (("2022", "test"), ("2023", "2023")):
     out = f"/kaggle/working/rerank_medcpt_crit.{split}.txt"
