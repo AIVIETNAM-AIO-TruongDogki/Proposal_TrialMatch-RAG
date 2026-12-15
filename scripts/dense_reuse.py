@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import os
 import sys
 import time
@@ -60,6 +61,8 @@ def main() -> int:
     ap.add_argument("--plan-only", action="store_true")
     ap.add_argument("--pool", default=None,
                     help="run file: only encode new/changed docs that appear in it")
+    ap.add_argument("--export-todo", default=None, metavar="DIR",
+                    help="write the shards still to encode as JSONL into DIR and exit")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -84,6 +87,25 @@ def main() -> int:
           f"({sum(reuse)/len(new_ids):.1%}); can encode {len(todo):,} doc / "
           f"{n_chunks_todo:,} chunk  ({time.time()-t0:.0f}s)", flush=True)
     if args.plan_only:
+        return 0
+    if args.export_todo:
+        # Offload encoding (e.g. to a Kaggle GPU): write each shard not yet in
+        # <out>.parts/ as todo_NNNNN.jsonl with the doc index k, so the remote
+        # job can save <NNNNN>.npz with owner=k exactly as the loop below does.
+        parts = args.out + ".parts"
+        os.makedirs(args.export_todo, exist_ok=True)
+        n = 0
+        for p0 in range(0, len(todo), args.shard_docs):
+            s = p0 // args.shard_docs
+            if os.path.exists(os.path.join(parts, f"{s:05d}.npz")):
+                continue
+            with open(os.path.join(args.export_todo, f"todo_{s:05d}.jsonl"), "w",
+                      encoding="utf-8") as fh:
+                for k in todo[p0:p0 + args.shard_docs]:
+                    fh.write(json.dumps({"k": k, "id": new_ids[k],
+                                         "contents": new_texts[k]}) + "\n")
+            n += 1
+        print(f"--export-todo: {n} phan -> {args.export_todo}")
         return 0
 
     z = np.load(args.old_vecs, allow_pickle=True)

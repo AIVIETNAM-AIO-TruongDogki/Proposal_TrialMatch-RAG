@@ -43,3 +43,6 @@ runs/
 .venv/
 __pycache__/
 *.pyc
+
+# Kaggle harness staging and run records (python -m tools.kaggle)
+.work/

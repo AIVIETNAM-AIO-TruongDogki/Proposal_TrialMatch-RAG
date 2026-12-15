@@ -1,0 +1,32 @@
+kernel:
+  id: dinhbaobao/trialmatch-dense2023-encode
+  title: trialmatch dense2023 encode
+  code_file: kernel.py
+  enable_gpu: true
+  enable_internet: true
+  dataset_sources:
+    - dinhbaobao/trialmatch-dense2023-todo
+  timeout_seconds: 5400
+  poll_interval_seconds: 60
+  required_outputs:
+    - 00002.npz
+    - 00003.npz
+    - 00004.npz
+    - 00005.npz
+    - 00006.npz
+    - 00007.npz
+    - 00008.npz
+    - 00009.npz
+    - 00010.npz
+    - summary.json
+  fetch_files:
+    - 00002.npz
+    - 00003.npz
+    - 00004.npz
+    - 00005.npz
+    - 00006.npz
+    - 00007.npz
+    - 00008.npz
+    - 00009.npz
+    - 00010.npz
+    - summary.json
