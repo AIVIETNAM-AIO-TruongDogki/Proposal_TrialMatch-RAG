@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fa">
+  <title>Guide to the trial matching demo · TrialMatch-RAG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="container masthead">
+    <a class="brand" href="./" translate="no">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <rect width="44" height="44" rx="12" fill="#007973"/>
+        <path fill="#fff" d="M17 7h10v10h10v10H27v10H17V27H7V17h10z"/>
+        <path fill="none" stroke="#007973" stroke-width="2.2" stroke-linejoin="round" d="M6 22h10l3-5 4 10 3-5h12"/>
+      </svg>
+      <span>TrialMatch<span>-RAG</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="./">About</a>
+      <a href="demo.html">Demo</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container manual" id="main">
+  <div class="guide-intro">
+    <h1>Demo guide</h1>
+    <p>For a first run, <a href="demo.html">open the demo</a>, pick a synthetic example and select <strong>Find matching trials</strong>. Wait for the final ranking before comparing results.</p>
+  </div>
+  <nav aria-label="On this page">
+    <a href="#narrative">Writing a case</a>
+    <a href="#stages">Matching stages</a>
+    <a href="#evidence">Reading a trial card</a>
+    <a href="#sources">Trial status and sources</a>
+    <a href="#budget">Budget and startup</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <article>
+    <section id="narrative">
+      <h2>Writing a synthetic case</h2>
+      <p>Use a fictional case. Write a short paragraph in plain English and stay within the character limit shown below the text box.</p>
+      <ul>
+        <li>Start with age, sex, diagnosis and stage, if applicable.</li>
+        <li>Include known biomarkers and prior treatments.</li>
+        <li>Give key lab results with units and list relevant comorbidities.</li>
+      </ul>
+      <p>State negatives explicitly. “No history of diabetes” tells the model something that leaving diabetes out cannot. Leave unknown details out.</p>
+    </section>
+
+    <section id="stages">
+      <h2>Matching stages</h2>
+      <ol>
+        <li><strong>Extract profile.</strong> Gemini identifies facts in the text. Open <strong>Extracted profile</strong> to check them. “Negated” means the narrative explicitly rules something out.</li>
+        <li><strong>Search trials.</strong> The hosted demo searches ClinicalTrials.gov using terms from the profile. It skips trials with unreadable criteria or an age or sex conflict.</li>
+        <li><strong>Check criteria.</strong> The model compares each requirement with the narrative. The verifier checks the quotes. Trial cards appear as the checks finish.</li>
+        <li><strong>Rank trials.</strong> Trials with a “Not met” result rank last. The others sort by the proportion of requirements met. The rank appears beside the trial ID when the order is final.</li>
+      </ol>
+    </section>
+
+    <section id="evidence">
+      <h2>Reading a trial card</h2>
+      <p>Read the assessment with its verified count. This counts criteria marked “Met” or “Not met” out of the total. Even a trial labelled “Potentially eligible” can have many unresolved criteria.</p>
+      <dl class="key">
+        <div><dt class="satisfied">Met</dt><dd>The narrative satisfies an inclusion requirement or shows that an exclusion does not apply.</dd></div>
+        <div><dt class="violated">Not met</dt><dd>An inclusion requirement fails or an exclusion applies.</dd></div>
+        <div><dt class="unverifiable">Unverifiable</dt><dd>The available information cannot settle the requirement. Missing information is never evidence of a conflict, so this label never disqualifies the patient.</dd></div>
+        <div><dt class="not_assessed">Not assessed</dt><dd>The model skipped the criterion or the verifier rejected the answer. It remains unresolved and cannot disqualify the patient.</dd></div>
+      </dl>
+      <p>Open <strong>Criterion evidence</strong> and compare the trial’s wording with the quoted passage from the patient narrative. Expand <strong>Unverifiable</strong> to see what’s missing. There may be no patient quote if the narrative says nothing about that requirement.</p>
+      <p>The verifier checks that each quote occurs in its source, ignoring case and differences in spacing. Read the passages yourself to judge whether they support the explanation.</p>
+    </section>
+
+    <section id="sources">
+      <h2>Trial status and sources</h2>
+      <p>Check the recruitment status and its source on each card. Select the trial ID to open the ClinicalTrials.gov record. Confirm current criteria and recruitment with the trial team.</p>
+      <p><strong>Live search.</strong> The free demo uses a lightweight ClinicalTrials.gov search for open trials. This can include trials that are still preparing to recruit or enrol by invitation. The study evaluates a different search method.</p>
+      <p><strong>Local search.</strong> The data note gives the date of the TREC snapshot used for trial criteria. Recruitment status can come from a live check. If that check fails or is disabled, the card shows the snapshot status, which may be outdated.</p>
+    </section>
+
+    <section id="budget">
+      <h2>Daily budget and startup</h2>
+      <p>The demo shows the shared daily budget in Gemini calls. One search can use several calls for extraction and trial checks. If too few remain to start a search, try again after the budget resets at midnight UTC. An hourly limit also applies per IP address.</p>
+      <p>On the free host, the first request after about 15 minutes of inactivity can take around 50 seconds while the server starts. These are hosting estimates. Give the page time to load before retrying.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <div class="privacy">
+        <div>
+          <p><strong>Do not enter real patient data.</strong> Use synthetic or fully de-identified cases only. Google Gemini, a third-party AI service, processes your text.</p>
+          <p lang="vi"><strong>Không nhập dữ liệu bệnh nhân thật.</strong> Chỉ dùng ca bệnh giả lập hoặc đã ẩn danh hoàn toàn. Google Gemini, dịch vụ AI bên thứ ba, sẽ xử lý văn bản của bạn.</p>
+        </div>
+      </div>
+      <p>Keep names and identifying details out of the narrative. The demo sends the text in the request body and keeps it out of the URL. ClinicalTrials.gov receives only extracted search terms in live search mode or trial IDs for local status checks.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Does the top result mean the patient qualifies?</summary>
+        <p>No. This research prototype provides decision support only. Review the evidence and unresolved criteria with a clinician or trial coordinator.</p>
+      </details>
+      <details>
+        <summary>Why are there no matches?</summary>
+        <p>Check the diagnosis in the extracted profile and read the search note. The registry may have returned no suitable candidates, or the search may have failed. An empty list cannot rule out other trials.</p>
+      </details>
+      <details>
+        <summary>Can I change the case and run it again?</summary>
+        <p>Yes. Editing the narrative or choosing an example clears the previous results. Select <strong>Find matching trials</strong> to run a new search against the shared budget.</p>
+      </details>
+    </section>
+    <a class="primary" href="demo.html">Open the demo</a>
+  </article>
+</main>
+</body>
+</html>

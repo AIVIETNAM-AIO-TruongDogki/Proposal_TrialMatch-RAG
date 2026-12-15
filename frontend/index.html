@@ -4,174 +4,91 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7fa">
-  <title>TrialMatch-RAG · Clinical trial matching</title>
+  <title>About TrialMatch-RAG · Clinical trial matching</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to trial matching</a>
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
-  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v2"/></symbol>
-  <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3.2"/><path d="M3.5 5v14a8.5 3.2 0 0 0 17 0V5m-17 7a8.5 3.2 0 0 0 17 0"/></symbol>
-  <symbol id="criteria" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M7.5 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 10l1.5 1.5L12 9m2.5 2H16m-8 5 1.5 1.5L12 15m2.5 2H16"/></symbol>
-  <symbol id="rank" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" stroke-width="3.4"/></symbol>
-  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
-  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></symbol>
-  <symbol id="external" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L10 14m-1-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
-</svg>
-<template id="link-icon"><svg class="icon" aria-hidden="true"><use href="#external"/></svg></template>
+<body class="about">
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="container masthead">
-    <div class="brand">
+    <a class="brand" href="./" translate="no">
       <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
         <rect width="44" height="44" rx="12" fill="#007973"/>
         <path fill="#fff" d="M17 7h10v10h10v10H27v10H17V27H7V17h10z"/>
         <path fill="none" stroke="#007973" stroke-width="2.2" stroke-linejoin="round" d="M6 22h10l3-5 4 10 3-5h12"/>
       </svg>
-      <div>
-        <h1 translate="no">TrialMatch<span>-RAG</span></h1>
-        <p>Clinical trial matching with criterion-level evidence</p>
-      </div>
-    </div>
-    <div class="budget">
-      <div class="meter" aria-hidden="true"></div>
-      <div>
-        <strong>Live demo budget</strong>
-        <p id="quota-bar">Checking today’s Gemini calls…</p>
-      </div>
-    </div>
-    <button id="help" type="button" aria-label="How it works" aria-haspopup="dialog">
-      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1.1-2 2.3m0 3v.2"/></svg>
-      <span>How it works</span>
-    </button>
+      <span>TrialMatch<span>-RAG</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page">About</a>
+      <a href="demo.html">Demo</a>
+      <a href="guide.html">Guide</a>
+    </nav>
   </div>
 </header>
 
-<main class="container" id="main">
-  <div class="privacy" role="alert">
-    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 5v6c0 5.6 3.6 8.5 8.5 11 4.9-2.5 8.5-5.4 8.5-11V5zM12 7v5m0 3v.2"/></svg>
+<main id="main">
+  <div class="container intro">
     <div>
-      <p><strong>Do not enter real patient data.</strong> Use synthetic or fully de-identified cases only. Google Gemini, a third-party AI service, processes your text.</p>
-      <p lang="vi"><strong>Không nhập dữ liệu bệnh nhân thật.</strong> Chỉ dùng ca bệnh giả lập hoặc đã ẩn danh hoàn toàn. Google Gemini, dịch vụ AI bên thứ ba, sẽ xử lý văn bản của bạn.</p>
+      <h1>Clinical trial matching, criterion by criterion</h1>
+      <p>A keyword search can find a trial for the right diagnosis even when a prior treatment rules the patient out. Checking long lists of free-text eligibility criteria by hand takes time.</p>
+      <p>TrialMatch-RAG compares a patient narrative with each requirement and shows the passages behind its assessment.</p>
+      <div class="actions">
+        <a class="primary" href="demo.html">Try the demo</a>
+        <a href="guide.html">Read the guide</a>
+      </div>
     </div>
-  </div>
-
-  <div class="workspace">
-    <form class="panel" id="match-form" method="post" autocomplete="off">
-      <div class="panel-head">
-        <h2>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v7h7M8 9h1m-1 5h8m-8 4h6"/></svg>
-          <label for="narrative">Patient narrative</label>
-        </h2>
-        <button type="button" id="clear" disabled>
-          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/></svg>Clear
-        </button>
-      </div>
-      <div class="entry">
-        <fieldset>
-          <legend>Try a synthetic example</legend>
-          <div class="examples">
-            <button type="button" data-case="breast" aria-pressed="false">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6c1-5 9-5 10 0l-1-1a8 8 0 0 0-8 0L7 6Zm0 0C6 9 9 12 19 22l1-4C13 11 9 7 9 4m8 2c.6 2-.6 4-3 6m-2-2c2-2 3-4 3-6m-5 9-6 5 1 4 7-7"/></svg>Breast cancer
-            </button>
-            <button type="button" data-case="diabetes" aria-pressed="false">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C9 7 5 10 5 14a7 7 0 1 0 14 0c0-4-4-7-7-12Zm-3 12a3 3 0 0 0 3 3"/></svg>Diabetes
-            </button>
-            <button type="button" data-case="asthma" aria-pressed="false">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v8l-5 5m5-5 5 5M9 8c0-2-1-3-3-1-2 2-4 7-4 12 0 2 2 2 4 1l3-1q1-.5 1-2v-5m5-4c0-2 1-3 3-1 2 2 4 7 4 12 0 2-2 2-4 1l-3-1q-1-.5-1-2v-5"/></svg>Asthma
-            </button>
-          </div>
-        </fieldset>
-        <div class="editor">
-          <textarea id="narrative" maxlength="4000" rows="7" required spellcheck="false" autocomplete="off"
-            aria-describedby="char-count validation" placeholder="Describe the patient’s age, diagnosis, prior treatments, and relevant clinical findings…"></textarea>
-          <span id="char-count">0 / 4,000</span>
-        </div>
-        <p role="alert" id="validation"></p>
-        <button type="submit" id="submit-btn">
-          <svg class="icon" aria-hidden="true"><use href="#search"/></svg>
-          <span>Find matching trials</span>
-        </button>
-        <p id="limit" role="status" hidden>There aren’t enough Gemini calls left for another search today. Please try again tomorrow.</p>
-      </div>
-    </form>
-
-    <aside class="notes" aria-label="Clinical and data limitations">
-      <section>
-        <svg class="icon" aria-hidden="true"><use href="#info"/></svg>
+    <!-- Excerpts from the illustrative decision in specs/08-eligibility-reasoning.md. -->
+    <figure class="comparison">
+      <figcaption>Example criterion check</figcaption>
+      <dl>
         <div>
-          <h3>Decision support only</h3>
-          <p>This is not a clinical eligibility determination. Review results with a clinician or trial coordinator before acting.</p>
+          <dt>Trial criterion</dt>
+          <dd>“No prior platinum-based chemotherapy”</dd>
         </div>
-      </section>
-      <section>
-        <svg class="icon" aria-hidden="true"><use href="#database"/></svg>
         <div>
-          <h3>Data source <span id="mode"></span></h3>
-          <p id="data-note">Checking trial data source…</p>
+          <dt>Patient narrative</dt>
+          <dd>“received cisplatin”</dd>
         </div>
-      </section>
-    </aside>
-
-    <details class="panel" id="profile" hidden>
-      <summary class="panel-head">
-        <h2><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Extracted profile</h2>
-      </summary>
-      <div id="facts"></div>
-    </details>
-
-    <section class="panel" id="matches" aria-labelledby="match-heading" tabindex="-1">
-      <div class="panel-head">
-        <h2 id="match-heading"><svg class="icon" aria-hidden="true"><use href="#criteria"/></svg>Trial matches <span id="count" hidden></span></h2>
-        <span id="state">Awaiting input</span>
-      </div>
-      <ol id="steps" aria-label="Matching stages">
-        <li><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Extract profile</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#database"/></svg>Search trials</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#criteria"/></svg>Check criteria</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#rank"/></svg>Rank trials</li>
-      </ol>
-      <p id="progress" role="status" aria-live="polite" aria-atomic="true"></p>
-      <p id="search-note" hidden></p>
-      <div id="errors" role="alert"></div>
-      <div id="empty">
-        <img src="trial-files.svg" width="202" height="144" alt="">
-        <h3>Ready to match trials</h3>
-        <p>Enter a narrative or try a synthetic example to see ranked trials and the evidence for each criterion.</p>
-      </div>
-      <div id="results"></div>
-    </section>
+      </dl>
+      <p><strong>Not met</strong> The prior treatment conflicts with this criterion.</p>
+    </figure>
   </div>
-</main>
-<dialog aria-labelledby="help-title">
-  <div class="panel-head">
-    <h2 id="help-title">How it works</h2>
-    <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
-  </div>
-  <div class="guide">
-    <p>Use a synthetic or fully de-identified narrative. Google Gemini processes the text you submit. Each search can use several Gemini calls from the shared daily budget.</p>
+
+  <section class="container method">
+    <h2>How matching works</h2>
     <ol>
-      <li><strong>Extract profile.</strong> Review the facts and explicit negations extracted from the text.</li>
-      <li><strong>Search trials.</strong> The data source note explains which registry search and status checks apply.</li>
-      <li><strong>Check criteria.</strong> Expand a trial’s evidence to compare the criterion with the narrative. A met exclusion requirement means the exclusion does not apply.</li>
-      <li><strong>Rank trials.</strong> Results arrive individually. Wait for the final order before comparing trials.</li>
+      <li>
+        <h3>Extract a patient profile</h3>
+        <p>Gemini, a large language model, extracts facts such as diagnoses, biomarkers and prior treatments. It distinguishes an explicit denial from a detail the narrative leaves out.</p>
+      </li>
+      <li>
+        <h3>Find candidate trials</h3>
+        <p><strong>In the study,</strong> the system searches the TREC Clinical Trials snapshot using BM25 keyword search and dense embeddings. Reciprocal rank fusion (RRF) combines the two ranked lists.</p>
+        <p><strong>The free demo</strong> searches ClinicalTrials.gov live for open trials using terms from the profile. This lightweight version differs from the system evaluated in the study.</p>
+      </li>
+      <li>
+        <h3>Check each requirement</h3>
+        <p>The model compares inclusion and exclusion criteria with the narrative. For a “Met” or “Not met” decision, it must quote both texts verbatim. Missing information leaves the criterion unresolved.</p>
+      </li>
+      <li>
+        <h3>Verify the quotes</h3>
+        <p>A verifier rejects an assessment if it can’t find a quote in its source. A genuine quote can still be irrelevant, so check whether the passage supports the decision.</p>
+      </li>
+      <li>
+        <h3>Rank the trials</h3>
+        <p>Trials with a requirement marked “Not met” rank last. The rest rank by the share of requirements met. Missing evidence alone never disqualifies a patient.</p>
+      </li>
     </ol>
-    <p><strong>Unverifiable</strong> means the available information cannot settle the criterion. <strong>Not assessed</strong> means there is no verified assessment. Neither disqualifies a patient.</p>
-    <p>Confirm recruitment and eligibility with the trial team.</p>
-  </div>
-</dialog>
+  </section>
 
-<script>
-  // Backend API URL. "" = same origin: the backend serves this page itself
-  // (DEMO_FRONTEND_DIR, as on the Hugging Face Space). A page opened from a
-  // file or a separate local server (README's "Live demo") talks to a
-  // backend on localhost:8000. Hosting the page elsewhere (e.g. GitHub Pages):
-  // set this to the backend's URL.
-  window.TRIALMATCH_API_BASE =
-    (location.protocol === "file:" ||
-     (["localhost", "127.0.0.1"].includes(location.hostname) && location.port !== "8000"))
-      ? "http://localhost:8000" : "";
-</script>
-<script src="app.js"></script>
+  <section class="container limits">
+    <h2>Research status</h2>
+    <div>
+      <p>The controlled study is in progress. It compares ranking trials by individual criteria with scoring each trial as a whole.</p>
+      <p><strong>This research prototype is for decision support only.</strong> A ranking cannot establish eligibility. Review the evidence with a clinician or trial coordinator.</p>
+    </div>
+  </section>
+</main>
 </body>
 </html>

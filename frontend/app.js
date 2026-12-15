@@ -14,6 +14,7 @@ const steps = [...byId("steps").children];
 const stepIcons = steps.map(step => step.querySelector("use").getAttribute("href"));
 let busy = false;
 let overBudget = false;
+let submittedText = null;
 
 const cases = {
   breast: "A 52-year-old woman has HER2-positive metastatic breast cancer with liver metastases. She previously received trastuzumab and paclitaxel. Imaging shows disease progression. ECOG performance status is 1. No known brain metastases.",
@@ -27,8 +28,6 @@ function element(tag, className, text) {
   if (text != null) el.textContent = text;
   return el;
 }
-
-byId("help").addEventListener("click", () => document.querySelector("dialog").showModal());
 
 function updateControls() {
   textarea.readOnly = busy;
@@ -83,7 +82,7 @@ async function loadMeta() {
     const meta = await getJSON("/meta");
     if (meta.retrieval === "ctgov") {
       mode.textContent = "ClinicalTrials.gov live search";
-      note.textContent = "This lightweight demo searches open trials using only extracted profile terms. ClinicalTrials.gov never receives your narrative. This is not the evaluated BM25 + dense retrieval pipeline over the TREC snapshot. Criterion checks are unchanged.";
+      note.textContent = "This lightweight search sends only profile terms to ClinicalTrials.gov. Your narrative stays out of the registry query. This is not the evaluated BM25 + dense retrieval pipeline over the TREC snapshot. Criterion checks are unchanged.";
     } else if (meta.retrieval === "local" && meta.corpus_snapshot) {
       mode.textContent = "TREC snapshot · " + snapshotLabel(meta.corpus_snapshot);
       note.textContent = "Trial criteria come from the ClinicalTrials.gov snapshot. " +
@@ -159,9 +158,8 @@ function criterionRow(row) {
   }
   item.append(quotes);
   if (key === "unverifiable") {
-    item.append(element("p", "explanation", row.label_display || "Cannot be determined from the available information."));
-  }
-  if (row.reasoning) item.append(element("p", "reasoning", row.reasoning));
+    item.append(element("p", "explanation", row.reasoning || "The available information cannot settle this criterion."));
+  } else if (row.reasoning) item.append(element("p", "reasoning", row.reasoning));
   return item;
 }
 
@@ -213,7 +211,17 @@ function renderTrialCard(card) {
     (card.status_last_update ? " · Registry updated " + card.status_last_update : "");
   article.append(top, element("h3", "", card.title || "Untitled trial"), element("p", "source", source));
   const headline = card.n_criteria ? card.headline : "No criteria available for assessment. Clinician review required.";
-  article.append(element("p", "headline", headline));
+  // Separate the assessment, verified fraction and review notice for scanning.
+  const summary = element("p", "headline");
+  const parts = headline.split(" — ");
+  if (parts.length === 3) {
+    const [assessment, fraction, review] = parts;
+    summary.append(element("strong", "", assessment), element("span", "",
+      ` (${fraction}). ${review.charAt(0).toUpperCase()}${review.slice(1)}`));
+  } else {
+    summary.textContent = headline;
+  }
+  article.append(summary);
 
   const bar = element("div", "bar");
   bar.setAttribute("aria-hidden", "true");
@@ -230,7 +238,7 @@ function renderTrialCard(card) {
   article.append(bar, legend);
   if (card.n_not_assessed) {
     const note = element("div", "not-assessed",
-      `The system could not verify an answer against the source text for ${card.n_not_assessed} of ${card.n_criteria} criteria. Unassessed criteria remain undetermined and never disqualify a patient.`);
+      `No verified answer for ${card.n_not_assessed} of ${card.n_criteria} criteria. These remain unresolved and never disqualify a patient.`);
     for (const [key, count] of Object.entries(card.not_assessed_reasons || {})) {
       note.append(element("p", "", `${reasons.get(key) || key} (${count})`));
     }
@@ -298,21 +306,29 @@ function resetResults() {
   byId("profile").hidden = true;
   byId("search-note").hidden = true;
   byId("search-note").textContent = "";
-  byId("count").hidden = true;
-  setState("", "Awaiting input");
+  byId("unknown-note").hidden = true;
+  submittedText = null;
+  setState("", "");
   setStep(-1, "");
 }
 
-function edit() {
-  // Never present earlier evidence alongside an edited case.
-  if (matches.dataset.state) resetResults();
-  byId("validation").textContent = "";
-  textarea.removeAttribute("aria-invalid");
+function syncNarrative() {
+  // A restored form value can change without firing an input event.
+  if (submittedText !== null && textarea.value !== submittedText) resetResults();
   updateControls();
 }
 
+function edit() {
+  byId("validation").textContent = "";
+  textarea.removeAttribute("aria-invalid");
+  syncNarrative();
+}
+
 textarea.addEventListener("input", edit);
+textarea.addEventListener("change", syncNarrative);
+window.addEventListener("pageshow", syncNarrative);
 function fill(text) {
+  resetResults();
   textarea.value = text;
   edit();
   textarea.focus();
@@ -330,7 +346,7 @@ function showSearch(info) {
   if (info.source === "ctgov_search") {
     note.textContent = info.error
       ? `ClinicalTrials.gov search failed (${info.error}).`
-      : `ClinicalTrials.gov${info.query ? " · “" + info.query + "”" : ""} · ${info.found} open trials screened, ${info.demographic_excluded} excluded by age or sex, ${info.no_criteria} without readable criteria.`;
+      : `ClinicalTrials.gov${info.query ? " · “" + info.query + "”" : ""} · ${info.found} open trials found, ${info.checked ?? info.found} checked, ${info.demographic_excluded} excluded by age or sex, ${info.no_criteria} without readable criteria.`;
   } else if (info.applied) {
     note.textContent = `ClinicalTrials.gov listed ${info.open} of ${info.checked} trials checked as open to patients.`;
   } else {
@@ -375,6 +391,7 @@ async function runMatch(narrative) {
       if (total) updateProgress();
     },
     trial_result(card) {
+      byId("unknown-note").hidden = false;
       const article = renderTrialCard(card);
       cards.set(card.nct_id, article);
       results.append(article);
@@ -410,8 +427,6 @@ async function runMatch(narrative) {
         results.append(article);
       });
       if (focused) focused.focus();
-      byId("count").textContent = cards.size;
-      byId("count").hidden = false;
       setState("done", skipped ? "With errors" : "Complete");
       setStep(4, `${cards.size} ${cards.size === 1 ? "trial" : "trials"} ranked in ${elapsed_seconds}s${skipped ? " · " + skipped + " skipped" : ""}`);
     },
@@ -433,6 +448,10 @@ async function runMatch(narrative) {
     return;
   }
   for await (const { event, data } of readSSE(response)) {
+    if (textarea.value !== submittedText) {
+      resetResults();
+      return;
+    }
     if (!Object.hasOwn(handlers, event)) continue;
     handlers[event](JSON.parse(data));
     if (event === "done" || event === "error") return;
@@ -453,6 +472,7 @@ form.addEventListener("submit", async event => {
   busy = true;
   updateControls();
   resetResults();
+  submittedText = textarea.value;
   setState("busy", "In progress");
   setStep(0, "Connecting…");
   if (narrow.matches) {
