@@ -1,170 +1,244 @@
-// Backend URL — set via window.TRIALMATCH_API_BASE in index.html before this
-// script loads. Empty string means same-origin (only works if something else
-// proxies /quota, /meta and /match/stream to the API on this same host).
+"use strict";
+
 const API_BASE = window.TRIALMATCH_API_BASE || "";
+const byId = id => document.getElementById(id);
+const form = byId("match-form");
+const textarea = byId("narrative");
+const submitBtn = byId("submit-btn");
+const examples = form.querySelectorAll("[data-case]");
+const matches = byId("matches");
+const progress = byId("progress");
+const results = byId("results");
+const narrow = window.matchMedia("(max-width: 850px)");
+const steps = [...byId("steps").children];
+const stepIcons = steps.map(step => step.querySelector("use").getAttribute("href"));
+let busy = false;
+let overBudget = false;
 
-const form = document.getElementById("match-form");
-const textarea = document.getElementById("narrative");
-const charCount = document.getElementById("char-count");
-const submitBtn = document.getElementById("submit-btn");
-const progressEl = document.getElementById("progress");
-const resultsEl = document.getElementById("results");
-const quotaBar = document.getElementById("quota-bar");
-const dataNote = document.getElementById("data-note");
-
-const STAGE_LABELS = {
-  extracting: "Extracting patient profile…",
-  retrieving: "Retrieving candidate trials (lexical + dense)…",
+const cases = {
+  breast: "A 52-year-old woman has HER2-positive metastatic breast cancer with liver metastases. She previously received trastuzumab and paclitaxel. Imaging shows disease progression. ECOG performance status is 1. No known brain metastases.",
+  diabetes: "A 58-year-old man has had type 2 diabetes for eight years. His latest HbA1c is 8.4% on metformin. He also has hypertension controlled with lisinopril. He has never used insulin and has no history of heart failure.",
+  asthma: "A 34-year-old woman has persistent asthma despite daily inhaled corticosteroid therapy. She needed two courses of oral steroids in the past year. Blood eosinophil count is 420 cells/µL. She has never smoked.",
 };
 
-textarea.addEventListener("input", () => {
-  charCount.textContent = `${textarea.value.length} / 4000`;
-});
-
-async function refreshQuota() {
-  try {
-    const r = await fetch(`${API_BASE}/quota`);
-    const q = await r.json();
-    quotaBar.textContent =
-      `Live demo budget today: ${q.calls_used_today}/${q.daily_cap} Gemini calls used ` +
-      `(${q.remaining} remaining).`;
-  } catch {
-    quotaBar.textContent = "Demo budget: unavailable.";
-  }
-}
-refreshQuota();
-setInterval(refreshQuota, 20000);
-
-// Corpus snapshot date + where the recruitment status comes from. Shown
-// permanently: every trial in the index is as of this date, not today.
-function snapshotLabel(iso) {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return isNaN(d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-}
-let corpusSnapshot = "2021-04-27";
-async function loadMeta() {
-  try {
-    const m = await (await fetch(`${API_BASE}/meta`)).json();
-    if (m.retrieval === "ctgov") {
-      dataNote.innerHTML =
-        "<strong>Data:</strong> trials are searched live on ClinicalTrials.gov at query time, " +
-        "open to patients only; only the extracted condition names are sent there, never your text. " +
-        "<strong>Lightweight deployment:</strong> retrieval here is the registry's own search, not the " +
-        "evaluated BM25 + dense pipeline over the TREC snapshot; criterion checking is the same. " +
-        "Always confirm eligibility with the trial team.";
-      return;
-    }
-    corpusSnapshot = m.corpus_snapshot || corpusSnapshot;
-    dataNote.innerHTML =
-      `<strong>Data:</strong> trials come from a ClinicalTrials.gov snapshot dated ` +
-      `<strong>${escapeHtml(snapshotLabel(corpusSnapshot))}</strong> (TREC Clinical Trials benchmark). ` +
-      (m.recruiting_filter
-        ? "Only trials that ClinicalTrials.gov lists as open to patients <em>today</em> are shown; " +
-          "status is checked live at query time. Criteria text is still the 2021 version — confirm on ClinicalTrials.gov."
-        : "Recruitment status shown is as of that snapshot and is likely out of date — confirm on ClinicalTrials.gov.");
-  } catch {
-    dataNote.innerHTML =
-      `<strong>Data:</strong> trials come from a ClinicalTrials.gov snapshot dated ` +
-      `<strong>${escapeHtml(snapshotLabel(corpusSnapshot))}</strong>; status and criteria may be out of date.`;
-  }
-}
-
-function escapeHtml(s) {
-  const d = document.createElement("div");
-  d.textContent = s ?? "";
-  return d.innerHTML;
-}
-
-function badgeClass(label) {
-  if (label === "satisfied") return "sat";
-  if (label === "violated") return "vio";
-  return "unv";
-}
-
-function setProgress(lines) {
-  progressEl.hidden = false;
-  progressEl.innerHTML = lines
-    .map((l) => `<div class="line ${l.active ? "active" : ""}">${escapeHtml(l.text)}</div>`)
-    .join("");
-}
-
-function renderCriterionRow(row) {
-  const evidenceLine =
-    row.label === "unverifiable"
-      ? `<div class="unv-note">${escapeHtml(row.label_display)}</div>`
-      : `<div class="crit-evidence"><span class="tag">patient narrative:</span> "${escapeHtml(row.patient_evidence)}"</div>`;
-  return `
-    <div class="crit-row">
-      <span class="crit-label ${row.label}">${escapeHtml(row.label)}</span>
-      <span class="crit-section">(${escapeHtml(row.section)})</span>
-      <div class="crit-quote"><span class="tag">criterion:</span> "${escapeHtml(row.criterion_quote)}"</div>
-      ${evidenceLine}
-      ${row.reasoning ? `<div class="crit-reasoning">${escapeHtml(row.reasoning)}</div>` : ""}
-    </div>`;
-}
-
-// Why a criterion has no decision — keys are verify.check()'s rejection reasons.
-const NOT_ASSESSED_COPY = {
-  criterion_quote_not_in_criterion: "quoted criterion text not found in the trial",
-  patient_evidence_empty: "no supporting text cited from the narrative",
-  patient_evidence_not_in_narrative: "cited text not found in the narrative",
-  criterion_idx_bad: "model answer could not be matched to a criterion",
-  label_invalid: "invalid label returned",
-};
-
-function notAssessedNote(card) {
-  const n = card.n_not_assessed || 0;
-  if (!n) return "";
-  const reasons = Object.entries(card.not_assessed_reasons || {})
-    .map(([k, v]) => `${NOT_ASSESSED_COPY[k] || k} (${v})`)
-    .join("; ");
-  return `<div class="not-assessed-note">${n} of ${card.n_criteria} criteria were not assessed — ` +
-    `the model's answer could not be verified against the source text` +
-    `${reasons ? `: ${escapeHtml(reasons)}` : ""}. They count as undetermined, never as disqualifying.</div>`;
-}
-
-function renderTrialCard(card) {
-  const el = document.createElement("details");
-  el.className = "trial-card";
-  el.id = `trial-${card.nct_id}`;
-  // Unverifiable rows are collapsed, not hidden: on the dev sample they are 60%
-  // of all decisions, and one trial had 62 of them — listing each one buries the
-  // handful of criteria that actually decided anything.
-  const decisive = card.criteria.filter((r) => r.label !== "unverifiable");
-  const unknown = card.criteria.filter((r) => r.label === "unverifiable");
-  el.innerHTML = `
-    <summary>
-      <div class="trial-head">
-        <div>
-          <span class="nct">${escapeHtml(card.nct_id)}</span>
-          <h3>${escapeHtml(card.title)}</h3>
-          <div class="trial-meta">${escapeHtml(card.phase || "")} ·
-            <span class="status">${escapeHtml(card.status || "status unknown")}</span>
-            <span class="status-src">(${escapeHtml(card.status_source || "")}${card.status_last_update ? `, registry updated ${escapeHtml(card.status_last_update)}` : ""})</span>
-            · <a href="https://clinicaltrials.gov/study/${encodeURIComponent(card.nct_id)}" target="_blank" rel="noopener">view on ClinicalTrials.gov</a></div>
-        </div>
-      </div>
-      <div class="headline">${escapeHtml(card.headline || "")}</div>
-      <div class="badge-row">
-        <span class="badge sat">${card.n_satisfied} satisfied</span>
-        <span class="badge vio">${card.n_violated} violated</span>
-        <span class="badge unv">${card.n_unverifiable} unverifiable</span>
-        ${card.n_not_assessed ? `<span class="badge na">${card.n_not_assessed} not assessed</span>` : ""}
-      </div>
-    </summary>
-    <div class="criteria-table">
-      ${notAssessedNote(card)}
-      ${decisive.map(renderCriterionRow).join("")}
-      ${unknown.length ? `
-        <details class="unknown-group">
-          <summary>${unknown.length} criteria could not be determined from the available information</summary>
-          ${unknown.map(renderCriterionRow).join("")}
-        </details>` : ""}
-    </div>`;
+function element(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text != null) el.textContent = text;
   return el;
 }
 
-loadMeta();
+byId("help").addEventListener("click", () => document.querySelector("dialog").showModal());
+
+function updateControls() {
+  textarea.readOnly = busy;
+  byId("clear").disabled = busy || !textarea.value;
+  for (const button of examples) {
+    button.disabled = busy;
+    button.setAttribute("aria-pressed", String(textarea.value === cases[button.dataset.case]));
+  }
+  byId("char-count").textContent = textarea.value.length.toLocaleString("en-US") + " / 4,000";
+  submitBtn.disabled = busy || overBudget;
+  submitBtn.querySelector("span").textContent = busy ? "Matching trials…" :
+    overBudget ? "Daily budget reached" : "Find matching trials";
+  byId("limit").hidden = !overBudget || busy;
+}
+
+async function getJSON(path) {
+  const response = await fetch(API_BASE + path, { cache: "no-store" });
+  if (!response.ok) throw new Error();
+  return response.json();
+}
+
+async function refreshQuota() {
+  const budget = byId("quota-bar");
+  const meter = document.querySelector(".meter");
+  try {
+    const { calls_used_today: used, daily_cap: cap, remaining } = await getJSON("/quota");
+    if (![used, cap, remaining].every(Number.isFinite)) throw new Error();
+    budget.textContent = `${used}/${cap} Gemini calls used today · ${remaining} left`;
+    meter.style.setProperty("--used", Math.min(100, cap ? used / cap * 100 : 100) + "%");
+    // /match/stream reserves one extraction call plus LIVE_TOP_N (5).
+    overBudget = remaining < 6;
+  } catch {
+    budget.textContent = "Today’s Gemini usage is unavailable.";
+    meter.style.removeProperty("--used");
+    overBudget = false;
+  }
+  budget.closest(".budget").classList.toggle("low", overBudget);
+  updateControls();
+}
+
+function snapshotLabel(iso) {
+  const date = new Date(iso + "T00:00:00Z");
+  return isNaN(date) ? iso : date.toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+}
+
+async function loadMeta() {
+  const mode = byId("mode");
+  const note = byId("data-note");
+  try {
+    const meta = await getJSON("/meta");
+    if (meta.retrieval === "ctgov") {
+      mode.textContent = "ClinicalTrials.gov live search";
+      note.textContent = "This lightweight demo searches open trials using only extracted profile terms. ClinicalTrials.gov never receives your narrative. This is not the evaluated BM25 + dense retrieval pipeline over the TREC snapshot. Criterion checks are unchanged.";
+    } else if (meta.retrieval === "local" && meta.corpus_snapshot) {
+      mode.textContent = "TREC snapshot · " + snapshotLabel(meta.corpus_snapshot);
+      note.textContent = "Trial criteria come from the ClinicalTrials.gov snapshot. " +
+        (meta.recruiting_filter
+          ? "We check recruitment live on ClinicalTrials.gov for trials open to patients. If that check fails, results show snapshot status."
+          : "Recruitment status also comes from the snapshot. There is no live check.") +
+        " Confirm current criteria and status with the trial team.";
+    } else {
+      throw new Error();
+    }
+  } catch {
+    mode.textContent = "Unavailable";
+    note.textContent = "We could not verify the trial data source. Status and criteria may be outdated. Confirm both on ClinicalTrials.gov.";
+  }
+}
+
+function showProfile({ profile, dropped }) {
+  const facts = byId("facts");
+  byId("profile").hidden = false;
+  const list = element("dl");
+  const fields = {
+    conditions: "Conditions", biomarkers: "Biomarkers", prior_treatments: "Prior treatments",
+    labs: "Lab results", comorbidities: "Comorbidities",
+  };
+  function add(label, value) {
+    const row = element("div");
+    const description = element("dd");
+    description.append(value);
+    row.append(element("dt", "", label), description);
+    list.append(row);
+  }
+  if (profile?.age) add("Age", element("span", "", `${profile.age.value} ${profile.age.unit}`));
+  if (profile?.sex) add("Sex", element("span", "", profile.sex.value));
+  for (const [key, label] of Object.entries(fields)) {
+    if (!profile?.[key]?.length) continue;
+    const items = element("ul");
+    for (const item of profile[key]) {
+      const entry = element("li", "", item.name);
+      if (item.status === "negated") entry.prepend(element("span", "negated", "Negated · "));
+      items.append(entry);
+    }
+    add(label, items);
+  }
+  facts.replaceChildren(list.children.length ? list : element("p", "",
+    profile ? "No profile facts could be verified." : "Profile extraction failed. Review any results with extra care."));
+  byId("profile").open = !narrow.matches || !list.children.length;
+  if (dropped?.length) facts.append(element("p", "", `Unverified profile entries omitted: ${dropped.length}.`));
+}
+
+const outcomes = [
+  ["satisfied", "Met"], ["violated", "Not met"],
+  ["unverifiable", "Unverifiable"], ["not_assessed", "Not assessed"],
+];
+const reasons = new Map([
+  ["criterion_quote_not_in_criterion", "Criterion quote missing from trial text"],
+  ["patient_evidence_empty", "No narrative evidence cited"],
+  ["patient_evidence_not_in_narrative", "Quote missing from narrative"],
+  ["criterion_idx_bad", "Could not match answer to criterion"],
+  ["label_invalid", "Invalid assessment label"],
+]);
+
+function criterionRow(row) {
+  const item = element("li", "criterion");
+  const [key, label] = outcomes.find(([key]) => key === row.label) || outcomes[2];
+  item.append(element("strong", "outcome " + key, label));
+  const quotes = element("div", "quotes");
+  for (const [title, quote] of [["Trial criterion", row.criterion_quote], ["Patient narrative", row.patient_evidence]]) {
+    const block = element("div");
+    block.append(element("h5", "", title), quote
+      ? element("blockquote", "", quote)
+      : element("p", "missing", "No quote provided."));
+    quotes.append(block);
+  }
+  item.append(quotes);
+  if (key === "unverifiable") {
+    item.append(element("p", "explanation", row.label_display || "Cannot be determined from the available information."));
+  }
+  if (row.reasoning) item.append(element("p", "reasoning", row.reasoning));
+  return item;
+}
+
+function evidence(card) {
+  const details = element("details", "evidence");
+  details.append(element("summary", "", "Criterion evidence"));
+  for (const [key, label] of [["inclusion", "Inclusion"], ["exclusion", "Exclusion"], ["unknown", "Unspecified section"]]) {
+    const rows = card.criteria.filter(row => (row.section || "unknown") === key);
+    if (!rows.length) continue;
+    details.append(element("h4", "", `${label} (${rows.length})`));
+    if (key === "exclusion") {
+      details.append(element("p", "reasoning",
+        "For exclusions, “Met” means the exclusion does not apply. “Not met” means it applies."));
+    }
+    const decided = element("ul");
+    const unknown = element("ul");
+    for (const row of rows) {
+      (row.label === "unverifiable" ? unknown : decided).append(criterionRow(row));
+    }
+    if (decided.children.length) details.append(decided);
+    if (unknown.children.length) {
+      const group = element("details", "undetermined");
+      group.append(element("summary", "",
+        `Unverifiable (${unknown.children.length}) · Insufficient information`), unknown);
+      details.append(group);
+    }
+  }
+  return details;
+}
+
+function renderTrialCard(card) {
+  const article = element("article", "trial-card");
+  const top = element("div", "trial-top");
+  const rank = element("span", "rank");
+  const id = card.nct_id;
+  const valid = /^NCT\d{8}$/.test(id);
+  const identifier = element(valid ? "a" : "span", "nct", id);
+  if (valid) {
+    identifier.href = "https://clinicaltrials.gov/study/" + encodeURIComponent(id);
+    identifier.target = "_blank";
+    identifier.rel = "noopener noreferrer";
+    identifier.title = "Open on ClinicalTrials.gov in a new tab";
+    identifier.append(byId("link-icon").content.cloneNode(true));
+  }
+  top.append(rank, identifier);
+  if (card.phase) top.append(element("span", "phase", card.phase));
+  top.append(element("strong", "status", card.status || "Status unknown"));
+  const source = "Status source: " + (card.status_source || "unknown") +
+    (card.status_last_update ? " · Registry updated " + card.status_last_update : "");
+  article.append(top, element("h3", "", card.title || "Untitled trial"), element("p", "source", source));
+  const headline = card.n_criteria ? card.headline : "No criteria available for assessment. Clinician review required.";
+  article.append(element("p", "headline", headline));
+
+  const bar = element("div", "bar");
+  bar.setAttribute("aria-hidden", "true");
+  const legend = element("ul", "legend");
+  for (const [key, label] of outcomes) {
+    const count = Number(card["n_" + key]) || 0;
+    if (count > 0) {
+      const segment = element("span", key);
+      segment.style.flexGrow = count;
+      bar.append(segment);
+    }
+    legend.append(element("li", key, count + " " + label));
+  }
+  article.append(bar, legend);
+  if (card.n_not_assessed) {
+    const note = element("div", "not-assessed",
+      `The system could not verify an answer against the source text for ${card.n_not_assessed} of ${card.n_criteria} criteria. Unassessed criteria remain undetermined and never disqualify a patient.`);
+    for (const [key, count] of Object.entries(card.not_assessed_reasons || {})) {
+      note.append(element("p", "", `${reasons.get(key) || key} (${count})`));
+    }
+    article.append(note);
+  }
+  if (card.criteria.length) article.append(evidence(card));
+  return article;
+}
 
 // Minimal Server-Sent Events reader over fetch(): EventSource can only GET,
 // and the narrative must not travel in a URL. Yields {event, data} per
@@ -200,115 +274,203 @@ async function* readSSE(response) {
   }
 }
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const narrative = textarea.value.trim();
-  if (!narrative) return;
+function setStep(index, message) {
+  steps.forEach((step, i) => {
+    step.classList.toggle("complete", i < index);
+    if (i === index) step.setAttribute("aria-current", "step");
+    else step.removeAttribute("aria-current");
+    step.querySelector("use").setAttribute("href", i < index ? "#check" : stepIcons[i]);
+  });
+  progress.textContent = message;
+}
 
-  submitBtn.disabled = true;
-  resultsEl.innerHTML = "";
-  setProgress([{ text: "Connecting…", active: true }]);
+function setState(state, label) {
+  byId("state").textContent = label;
+  matches.dataset.state = state;
+  document.querySelector(".workspace").classList.toggle("active", Boolean(state));
+  byId("empty").hidden = Boolean(state);
+}
 
-  const showError = (message) => {
-    const box = document.createElement("div");
-    box.className = "error-box";
-    box.textContent = message;
-    resultsEl.prepend(box);
-  };
+function resetResults() {
+  results.replaceChildren();
+  byId("errors").replaceChildren();
+  byId("facts").replaceChildren();
+  byId("profile").hidden = true;
+  byId("search-note").hidden = true;
+  byId("search-note").textContent = "";
+  byId("count").hidden = true;
+  setState("", "Awaiting input");
+  setStep(-1, "");
+}
+
+function edit() {
+  // Never present earlier evidence alongside an edited case.
+  if (matches.dataset.state) resetResults();
+  byId("validation").textContent = "";
+  textarea.removeAttribute("aria-invalid");
+  updateControls();
+}
+
+textarea.addEventListener("input", edit);
+function fill(text) {
+  textarea.value = text;
+  edit();
+  textarea.focus();
+}
+byId("clear").addEventListener("click", () => fill(""));
+for (const button of examples) {
+  button.addEventListener("click", () => fill(cases[button.dataset.case]));
+}
+
+function showSearch(info) {
+  if (!info) return;
+  const note = byId("search-note");
+  note.hidden = false;
+  note.classList.toggle("warning", Boolean(info.error));
+  if (info.source === "ctgov_search") {
+    note.textContent = info.error
+      ? `ClinicalTrials.gov search failed (${info.error}).`
+      : `ClinicalTrials.gov${info.query ? " · “" + info.query + "”" : ""} · ${info.found} open trials screened, ${info.demographic_excluded} excluded by age or sex, ${info.no_criteria} without readable criteria.`;
+  } else if (info.applied) {
+    note.textContent = `ClinicalTrials.gov listed ${info.open} of ${info.checked} trials checked as open to patients.`;
+  } else {
+    note.textContent = (info.error ? `Live status check failed (${info.error}). ` : "") +
+      `Unfiltered trials. Recruitment status is from the ${info.corpus_snapshot} snapshot and may be outdated.`;
+  }
+}
+
+function reportError(message) {
+  byId("errors").append(element("p", "", message));
+}
+
+function fail(message) {
+  setState("failed", "Interrupted");
+  steps.forEach(step => step.removeAttribute("aria-current"));
+  progress.textContent = results.childElementCount ? "Partial results only. Ranking is incomplete." : "";
+  reportError(message || "Search failed. Please try again.");
+}
+
+async function runMatch(narrative) {
+  const cards = new Map();
+  let total = 0;
+  let skipped = 0;
+  let searchError;
+
+  function updateProgress() {
+    const processed = cards.size + skipped;
+    if (processed >= total && cards.size) setStep(3, "Ranking trials…");
+    else setStep(2, `Checking criteria · ${processed} of ${total} trials processed`);
+  }
 
   const handlers = {
     stage({ stage }) {
-      setProgress([{ text: STAGE_LABELS[stage] || stage, active: true }]);
+      if (stage === "extracting") setStep(0, "Extracting patient profile…");
+      if (stage === "retrieving") setStep(1, "Searching for candidate trials…");
     },
-
-    profile({ profile }) {
-      const note = profile
-        ? "Patient profile extracted."
-        : "Extraction failed — falling back to raw narrative for retrieval.";
-      setProgress([
-        { text: "Extracting patient profile… done", active: false },
-        { text: note, active: true },
-      ]);
+    profile: showProfile,
+    candidates({ nct_ids, status_filter }) {
+      total = nct_ids.length;
+      showSearch(status_filter);
+      if (status_filter?.source === "ctgov_search") searchError = status_filter.error;
+      if (total) updateProgress();
     },
-
-    candidates({ nct_ids, status_filter: sf }) {
-      const lines = [{ text: "Retrieving candidate trials… done", active: false }];
-      if (sf && sf.source === "ctgov_search") {
-        lines.push({ text: sf.error
-          ? `ClinicalTrials.gov search failed (${sf.error}).`
-          : `Searched ClinicalTrials.gov for "${sf.query}": ${sf.found} open trials screened, ` +
-            `${sf.demographic_excluded} excluded by age/sex, ${sf.no_criteria} without parseable criteria.`,
-          active: false });
-      } else if (sf && sf.applied) {
-        lines.push({ text: `Checked current status of ${sf.checked} top-ranked trials on ClinicalTrials.gov — ${sf.open} open to patients today.`, active: false });
-      } else if (sf && sf.source === "snapshot" && sf.error) {
-        lines.push({ text: `Could not reach ClinicalTrials.gov (${sf.error}) — showing unfiltered results; status shown is from the ${sf.corpus_snapshot} snapshot.`, active: false });
-      }
-      if (!nct_ids.length) {
-        lines.push({ text: "No currently-open trial found among the top-ranked candidates.", active: false });
-      } else {
-        lines.push({ text: `Reasoning over ${nct_ids.length} candidate trials — 0/${nct_ids.length} done`, active: true });
-      }
-      setProgress(lines);
-      progressEl.dataset.lines = JSON.stringify(nct_ids.length ? lines.slice(0, -1) : lines);
-      progressEl.dataset.total = nct_ids.length;
-      progressEl.dataset.done = "0";
-    },
-
     trial_result(card) {
-      resultsEl.appendChild(renderTrialCard(card));
-      const total = Number(progressEl.dataset.total || "0");
-      const done = Number(progressEl.dataset.done || "0") + 1;
-      progressEl.dataset.done = String(done);
-      const prev = JSON.parse(progressEl.dataset.lines || "[]");
-      setProgress([...prev,
-        { text: `Reasoning over ${total} candidate trials — ${done}/${total} done`, active: done < total }]);
+      const article = renderTrialCard(card);
+      cards.set(card.nct_id, article);
+      results.append(article);
+      updateProgress();
     },
-
     trial_error({ message }) {
-      const box = document.createElement("div");
-      box.className = "error-box";
-      box.textContent = `One trial failed and was skipped: ${message}`;
-      resultsEl.appendChild(box);
+      skipped++;
+      reportError("One trial was skipped. " + message);
+      updateProgress();
     },
-
     done({ ranked, elapsed_seconds }) {
-      // Xep lai the theo dung thu tu cuoi cung — trial_result den khong theo thu tu.
-      ranked.forEach((nct) => {
-        const el = document.getElementById(`trial-${nct}`);
-        if (el) resultsEl.appendChild(el);
+      if (searchError) {
+        fail(searchError === "no condition extracted from the narrative"
+          ? "Check that the narrative includes a condition, then try again."
+          : "The registry search could not finish. Please try again later.");
+        return;
+      }
+      if (!cards.size) {
+        if (total) fail("No trial assessments were returned. Please try again.");
+        else {
+          setState("done", "No matches");
+          setStep(2, "No candidate trials found. Try another case or add condition details.");
+          steps[2].removeAttribute("aria-current");
+        }
+        return;
+      }
+      // The stream arrives in completion order. Only done.ranked supplies ranks.
+      const focused = results.contains(document.activeElement) && document.activeElement;
+      ranked.forEach((id, index) => {
+        const article = cards.get(id);
+        if (!article) return;
+        article.querySelector(".rank").textContent = "#" + (index + 1);
+        results.append(article);
       });
-      const prev = JSON.parse(progressEl.dataset.lines || "[]");
-      setProgress([...prev, { text: `Done in ${elapsed_seconds}s.`, active: false }]);
-      refreshQuota();
+      if (focused) focused.focus();
+      byId("count").textContent = cards.size;
+      byId("count").hidden = false;
+      setState("done", skipped ? "With errors" : "Complete");
+      setStep(4, `${cards.size} ${cards.size === 1 ? "trial" : "trials"} ranked in ${elapsed_seconds}s${skipped ? " · " + skipped + " skipped" : ""}`);
     },
-
     error({ message }) {
-      showError(message || "Request failed.");
+      if (message?.includes("het ngan sach")) fail("The daily Gemini budget is exhausted. Try again tomorrow.");
+      else if (message?.includes("vuot gioi han request")) fail("Hourly search limit reached. Please try again later.");
+      else if (message?.includes("demo dang ban")) fail("The demo is busy. Please try again in a few seconds.");
+      else fail(message);
     },
   };
 
+  const response = await fetch(API_BASE + "/match/stream", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+    body: JSON.stringify({ narrative }),
+  });
+  if (!response.ok || !response.body) {
+    fail(`Request failed (HTTP ${response.status}). Please try again.`);
+    return;
+  }
+  for await (const { event, data } of readSSE(response)) {
+    if (!Object.hasOwn(handlers, event)) continue;
+    handlers[event](JSON.parse(data));
+    if (event === "done" || event === "error") return;
+  }
+  fail("The stream ended unexpectedly. Please try again.");
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (busy || overBudget) return;
+  const narrative = textarea.value.trim();
+  if (!narrative || textarea.value.length > 4000) {
+    byId("validation").textContent = "Enter a narrative of up to 4,000 characters.";
+    textarea.setAttribute("aria-invalid", "true");
+    textarea.focus();
+    return;
+  }
+  busy = true;
+  updateControls();
+  resetResults();
+  setState("busy", "In progress");
+  setStep(0, "Connecting…");
+  if (narrow.matches) {
+    matches.focus({ preventScroll: true });
+    matches.scrollIntoView({ block: "start" });
+  }
   try {
-    const resp = await fetch(`${API_BASE}/match/stream`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
-      body: JSON.stringify({ narrative }),
-    });
-    if (!resp.ok || !resp.body) {
-      showError(`Request failed (HTTP ${resp.status}).`);
-      return;
-    }
-    for await (const { event, data } of readSSE(resp)) {
-      const h = handlers[event];
-      if (!h) continue;
-      let payload = {};
-      try { payload = JSON.parse(data); } catch { /* keep {} */ }
-      h(payload);
-      if (event === "done" || event === "error") break;
-    }
+    await runMatch(narrative);
   } catch {
-    showError("Connection lost.");
+    fail("Could not read the trial search response. Check your connection and try again.");
   } finally {
-    submitBtn.disabled = false;
+    busy = false;
+    updateControls();
+    refreshQuota();
   }
 });
+
+updateControls();
+loadMeta();
+refreshQuota();
+setInterval(refreshQuota, 20000);

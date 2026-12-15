@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 144" fill="none">
+  <defs>
+    <linearGradient id="paper" x2="0.4" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#eff9fc"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0.8" y2="1">
+      <stop stop-color="#faffff"/><stop offset="1" stop-color="#c3f2e9"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="72" rx="83" ry="56" fill="#edf8f7"/>
+  <ellipse cx="100" cy="129" rx="70" ry="5" fill="#dceeed"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M19 39h10m-5-5v10m135-23h8m-4-4v8M27 98h6m-3-3v6" stroke="#6cc7ba" stroke-width="2.6"/>
+    <path d="M183 72h8m-4-4v8M47 15h5m-2.5-2.5v5" stroke="#a5c8dc" stroke-width="2"/>
+    <circle cx="173" cy="49" r="3" fill="#9bded6"/>
+    <circle cx="13" cy="77" r="2.5" fill="#aac7d8"/>
+    <g transform="rotate(-12 85 74)">
+      <rect x="49" y="28" width="72" height="91" rx="7" fill="#dceef4" stroke="#94b7c8" stroke-width="1.8"/>
+      <path d="M61 48h25m-25 10h32m-32 10h26m-26 10h26" stroke="#abcbd6" stroke-width="4"/>
+    </g>
+    <path d="M78 17h46l18 18v75q0 8-8 8H78q-8 0-8-8V25q0-8 8-8Z" fill="#c5dfdf" transform="translate(-3 4)"/>
+    <path d="M78 17h46l18 18v75q0 8-8 8H78q-8 0-8-8V25q0-8 8-8Z" fill="url(#paper)" stroke="#719ab0" stroke-width="2"/>
+    <path d="M124 17v13q0 5 5 5h13" fill="#dbedf4" stroke="#719ab0" stroke-width="2"/>
+    <path d="M91 33v16m-8-8h16" stroke="#159c90" stroke-width="6"/>
+    <path d="M84 63h41m-41 11h27M84 85h19M84 96h14" stroke="#b2cedb" stroke-width="4.5"/>
+    <path d="m148 103 22 22" stroke="#175569" stroke-width="12"/>
+    <path d="m151 104 20 20" stroke="#35788b" stroke-width="5"/>
+    <path d="m154 108-5 5" stroke="#93d5cf" stroke-width="4"/>
+    <circle cx="131" cy="86" r="27" fill="#40b6a9" stroke="#096764" stroke-width="2"/>
+    <circle cx="131" cy="86" r="21.5" fill="url(#glass)" stroke="#117c76" stroke-width="1.5"/>
+    <path d="M117 81q3-8 12-9" stroke="white" stroke-width="4"/>
+    <path d="m121 86 7 7 13-14" stroke="#078779" stroke-width="4.5"/>
+  </g>
+</svg>
