@@ -1,0 +1,18 @@
+kernel:
+  id: boinhbo/trialmatch-medcpt-crit
+  title: trialmatch medcpt crit
+  code_file: kernel.py
+  enable_gpu: true
+  enable_internet: true
+  dataset_sources:
+    - boinhbo/trialmatch-medcpt-bundle
+  timeout_seconds: 7200
+  poll_interval_seconds: 60
+  required_outputs:
+    - rerank_medcpt_crit.test.txt
+    - rerank_medcpt_crit.2023.txt
+  fetch_files:
+    - rerank_medcpt_crit.test.txt
+    - rerank_medcpt_crit.2023.txt
+    - rerank.test.log
+    - rerank.2023.log
