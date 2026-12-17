@@ -1,0 +1,2885 @@
+[
+ {
+  "id": "J0001",
+  "topic_id": "2022_30",
+  "nct_id": "NCT02091830",
+  "kind": "pool",
+  "systems": [
+   "S2",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0002",
+  "topic_id": "2022_12",
+  "nct_id": "NCT03646851",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0003",
+  "topic_id": "2022_10",
+  "nct_id": "NCT00735462",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0004",
+  "topic_id": "2022_15",
+  "nct_id": "NCT03648827",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0005",
+  "topic_id": "2022_2",
+  "nct_id": "NCT00907725",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0006",
+  "topic_id": "2022_48",
+  "nct_id": "NCT00284193",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0007",
+  "topic_id": "2022_44",
+  "nct_id": "NCT02397616",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0008",
+  "topic_id": "2022_8",
+  "nct_id": "NCT01566409",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0009",
+  "topic_id": "2022_49",
+  "nct_id": "NCT04582292",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0010",
+  "topic_id": "2022_12",
+  "nct_id": "NCT02076672",
+  "kind": "control",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0011",
+  "topic_id": "2022_2",
+  "nct_id": "NCT03140800",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0012",
+  "topic_id": "2022_36",
+  "nct_id": "NCT03904264",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0013",
+  "topic_id": "2022_48",
+  "nct_id": "NCT03157154",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0014",
+  "topic_id": "2022_20",
+  "nct_id": "NCT02297711",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0015",
+  "topic_id": "2022_21",
+  "nct_id": "NCT03597451",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0016",
+  "topic_id": "2022_15",
+  "nct_id": "NCT00313677",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0017",
+  "topic_id": "2022_28",
+  "nct_id": "NCT03347591",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0018",
+  "topic_id": "2022_25",
+  "nct_id": "NCT04152551",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0019",
+  "topic_id": "2022_16",
+  "nct_id": "NCT00510432",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0020",
+  "topic_id": "2022_2",
+  "nct_id": "NCT01570413",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0021",
+  "topic_id": "2022_38",
+  "nct_id": "NCT00001986",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0022",
+  "topic_id": "2022_14",
+  "nct_id": "NCT04734093",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0023",
+  "topic_id": "2022_24",
+  "nct_id": "NCT01404247",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0024",
+  "topic_id": "2022_21",
+  "nct_id": "NCT03272802",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0025",
+  "topic_id": "2022_8",
+  "nct_id": "NCT01985646",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0026",
+  "topic_id": "2022_29",
+  "nct_id": "NCT01145105",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0027",
+  "topic_id": "2022_40",
+  "nct_id": "NCT01382134",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0028",
+  "topic_id": "2022_28",
+  "nct_id": "NCT02300519",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0029",
+  "topic_id": "2022_21",
+  "nct_id": "NCT02424669",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0030",
+  "topic_id": "2022_10",
+  "nct_id": "NCT03477448",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0031",
+  "topic_id": "2022_47",
+  "nct_id": "NCT03626298",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0032",
+  "topic_id": "2022_32",
+  "nct_id": "NCT04696874",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0033",
+  "topic_id": "2022_11",
+  "nct_id": "NCT01398579",
+  "kind": "control",
+  "systems": [
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0034",
+  "topic_id": "2022_50",
+  "nct_id": "NCT00951197",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0035",
+  "topic_id": "2022_31",
+  "nct_id": "NCT02532608",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0036",
+  "topic_id": "2022_37",
+  "nct_id": "NCT00569582",
+  "kind": "control",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0037",
+  "topic_id": "2022_34",
+  "nct_id": "NCT00130949",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0038",
+  "topic_id": "2022_1",
+  "nct_id": "NCT01500447",
+  "kind": "control",
+  "systems": [
+   "S4"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0039",
+  "topic_id": "2022_4",
+  "nct_id": "NCT01425827",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0040",
+  "topic_id": "2022_29",
+  "nct_id": "NCT00942227",
+  "kind": "control",
+  "systems": [
+   "S4"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0041",
+  "topic_id": "2022_6",
+  "nct_id": "NCT00042770",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0042",
+  "topic_id": "2022_9",
+  "nct_id": "NCT01256203",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0043",
+  "topic_id": "2022_43",
+  "nct_id": "NCT03632733",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0044",
+  "topic_id": "2022_26",
+  "nct_id": "NCT02152553",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0045",
+  "topic_id": "2022_11",
+  "nct_id": "NCT01727908",
+  "kind": "pool",
+  "systems": [
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0046",
+  "topic_id": "2022_50",
+  "nct_id": "NCT00001480",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0047",
+  "topic_id": "2022_7",
+  "nct_id": "NCT03875534",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0048",
+  "topic_id": "2022_31",
+  "nct_id": "NCT01700959",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0049",
+  "topic_id": "2022_17",
+  "nct_id": "NCT02292381",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0050",
+  "topic_id": "2022_47",
+  "nct_id": "NCT03475524",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0051",
+  "topic_id": "2022_16",
+  "nct_id": "NCT01769937",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0052",
+  "topic_id": "2022_19",
+  "nct_id": "NCT02673385",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0053",
+  "topic_id": "2022_1",
+  "nct_id": "NCT02203318",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0054",
+  "topic_id": "2022_32",
+  "nct_id": "NCT02329275",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0055",
+  "topic_id": "2022_10",
+  "nct_id": "NCT01101750",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0056",
+  "topic_id": "2022_43",
+  "nct_id": "NCT00005660",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0057",
+  "topic_id": "2022_42",
+  "nct_id": "NCT04754516",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0058",
+  "topic_id": "2022_14",
+  "nct_id": "NCT01994226",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0059",
+  "topic_id": "2022_42",
+  "nct_id": "NCT03396562",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0060",
+  "topic_id": "2022_14",
+  "nct_id": "NCT00855920",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0061",
+  "topic_id": "2022_10",
+  "nct_id": "NCT03153566",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0062",
+  "topic_id": "2022_28",
+  "nct_id": "NCT00230659",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0063",
+  "topic_id": "2022_11",
+  "nct_id": "NCT03030404",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0064",
+  "topic_id": "2022_47",
+  "nct_id": "NCT01882712",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0065",
+  "topic_id": "2022_18",
+  "nct_id": "NCT01234909",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0066",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04565392",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0067",
+  "topic_id": "2022_29",
+  "nct_id": "NCT03368638",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0068",
+  "topic_id": "2022_42",
+  "nct_id": "NCT02311322",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0069",
+  "topic_id": "2022_47",
+  "nct_id": "NCT02120924",
+  "kind": "control",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0070",
+  "topic_id": "2022_21",
+  "nct_id": "NCT00542412",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0071",
+  "topic_id": "2022_6",
+  "nct_id": "NCT02407912",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0072",
+  "topic_id": "2022_28",
+  "nct_id": "NCT01506791",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0073",
+  "topic_id": "2022_4",
+  "nct_id": "NCT01771952",
+  "kind": "pool",
+  "systems": [
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0074",
+  "topic_id": "2022_7",
+  "nct_id": "NCT00001536",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0075",
+  "topic_id": "2022_39",
+  "nct_id": "NCT02066480",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0076",
+  "topic_id": "2022_11",
+  "nct_id": "NCT03596411",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0077",
+  "topic_id": "2022_2",
+  "nct_id": "NCT01786798",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0078",
+  "topic_id": "2022_36",
+  "nct_id": "NCT00394056",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0079",
+  "topic_id": "2022_36",
+  "nct_id": "NCT01950260",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0080",
+  "topic_id": "2022_12",
+  "nct_id": "NCT00188890",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0081",
+  "topic_id": "2022_11",
+  "nct_id": "NCT01659632",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0082",
+  "topic_id": "2022_40",
+  "nct_id": "NCT02918045",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0083",
+  "topic_id": "2022_44",
+  "nct_id": "NCT03516188",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0084",
+  "topic_id": "2022_49",
+  "nct_id": "NCT03543488",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0085",
+  "topic_id": "2022_50",
+  "nct_id": "NCT01554202",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0086",
+  "topic_id": "2022_17",
+  "nct_id": "NCT03225131",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0087",
+  "topic_id": "2022_29",
+  "nct_id": "NCT01697358",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0088",
+  "topic_id": "2022_17",
+  "nct_id": "NCT03166202",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0089",
+  "topic_id": "2022_31",
+  "nct_id": "NCT00594087",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0090",
+  "topic_id": "2022_12",
+  "nct_id": "NCT03207997",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0091",
+  "topic_id": "2022_10",
+  "nct_id": "NCT04076891",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0092",
+  "topic_id": "2022_18",
+  "nct_id": "NCT00723489",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0093",
+  "topic_id": "2022_22",
+  "nct_id": "NCT01616589",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0094",
+  "topic_id": "2022_23",
+  "nct_id": "NCT00001852",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0095",
+  "topic_id": "2022_44",
+  "nct_id": "NCT00576992",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0096",
+  "topic_id": "2022_50",
+  "nct_id": "NCT01638949",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0097",
+  "topic_id": "2022_29",
+  "nct_id": "NCT02116075",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0098",
+  "topic_id": "2022_5",
+  "nct_id": "NCT00753233",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0099",
+  "topic_id": "2022_28",
+  "nct_id": "NCT01506037",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0100",
+  "topic_id": "2022_28",
+  "nct_id": "NCT01506050",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0101",
+  "topic_id": "2022_39",
+  "nct_id": "NCT00388908",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0102",
+  "topic_id": "2022_19",
+  "nct_id": "NCT00176956",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0103",
+  "topic_id": "2022_18",
+  "nct_id": "NCT02299206",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0104",
+  "topic_id": "2022_40",
+  "nct_id": "NCT00885924",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0105",
+  "topic_id": "2022_10",
+  "nct_id": "NCT00173251",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0106",
+  "topic_id": "2022_5",
+  "nct_id": "NCT02188147",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0107",
+  "topic_id": "2022_49",
+  "nct_id": "NCT01600352",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0108",
+  "topic_id": "2022_3",
+  "nct_id": "NCT00658164",
+  "kind": "control",
+  "systems": [
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0109",
+  "topic_id": "2022_3",
+  "nct_id": "NCT01949467",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0110",
+  "topic_id": "2022_8",
+  "nct_id": "NCT02098915",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0111",
+  "topic_id": "2022_29",
+  "nct_id": "NCT02361450",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0112",
+  "topic_id": "2022_6",
+  "nct_id": "NCT04233359",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0113",
+  "topic_id": "2022_17",
+  "nct_id": "NCT00013377",
+  "kind": "control",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0114",
+  "topic_id": "2022_2",
+  "nct_id": "NCT02674178",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0115",
+  "topic_id": "2022_49",
+  "nct_id": "NCT03224377",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0116",
+  "topic_id": "2022_47",
+  "nct_id": "NCT03076320",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0117",
+  "topic_id": "2022_45",
+  "nct_id": "NCT01597063",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0118",
+  "topic_id": "2022_43",
+  "nct_id": "NCT04224597",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0119",
+  "topic_id": "2022_20",
+  "nct_id": "NCT00293995",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0120",
+  "topic_id": "2022_30",
+  "nct_id": "NCT01945749",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0121",
+  "topic_id": "2022_43",
+  "nct_id": "NCT03623191",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0122",
+  "topic_id": "2022_15",
+  "nct_id": "NCT01826487",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0123",
+  "topic_id": "2022_19",
+  "nct_id": "NCT02574988",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0124",
+  "topic_id": "2022_2",
+  "nct_id": "NCT01735331",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0125",
+  "topic_id": "2022_50",
+  "nct_id": "NCT02800395",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0126",
+  "topic_id": "2022_18",
+  "nct_id": "NCT00406081",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0127",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04372004",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0128",
+  "topic_id": "2022_5",
+  "nct_id": "NCT03487237",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0129",
+  "topic_id": "2022_18",
+  "nct_id": "NCT00353288",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0130",
+  "topic_id": "2022_22",
+  "nct_id": "NCT01053156",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0131",
+  "topic_id": "2022_18",
+  "nct_id": "NCT00820820",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0132",
+  "topic_id": "2022_15",
+  "nct_id": "NCT03340675",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0133",
+  "topic_id": "2022_12",
+  "nct_id": "NCT04813575",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0134",
+  "topic_id": "2022_31",
+  "nct_id": "NCT00000171",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0135",
+  "topic_id": "2022_14",
+  "nct_id": "NCT04587544",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0136",
+  "topic_id": "2022_29",
+  "nct_id": "NCT01053273",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0137",
+  "topic_id": "2022_16",
+  "nct_id": "NCT00416312",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0138",
+  "topic_id": "2022_34",
+  "nct_id": "NCT04773249",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0139",
+  "topic_id": "2022_31",
+  "nct_id": "NCT02282241",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0140",
+  "topic_id": "2022_3",
+  "nct_id": "NCT01631708",
+  "kind": "control",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0141",
+  "topic_id": "2022_34",
+  "nct_id": "NCT00975442",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0142",
+  "topic_id": "2022_16",
+  "nct_id": "NCT01979471",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0143",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04854486",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0144",
+  "topic_id": "2022_2",
+  "nct_id": "NCT04501003",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0145",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04602000",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0146",
+  "topic_id": "2022_19",
+  "nct_id": "NCT02169115",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0147",
+  "topic_id": "2022_36",
+  "nct_id": "NCT01739972",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0148",
+  "topic_id": "2022_4",
+  "nct_id": "NCT00685542",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0149",
+  "topic_id": "2022_33",
+  "nct_id": "NCT01361087",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0150",
+  "topic_id": "2022_19",
+  "nct_id": "NCT04023084",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0151",
+  "topic_id": "2022_11",
+  "nct_id": "NCT00004178",
+  "kind": "pool",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0152",
+  "topic_id": "2022_31",
+  "nct_id": "NCT02608840",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0153",
+  "topic_id": "2022_8",
+  "nct_id": "NCT03981510",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0154",
+  "topic_id": "2022_5",
+  "nct_id": "NCT01161979",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0155",
+  "topic_id": "2022_29",
+  "nct_id": "NCT01407913",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0156",
+  "topic_id": "2022_4",
+  "nct_id": "NCT03570554",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0157",
+  "topic_id": "2022_26",
+  "nct_id": "NCT03575247",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0158",
+  "topic_id": "2022_9",
+  "nct_id": "NCT02027948",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0159",
+  "topic_id": "2022_11",
+  "nct_id": "NCT04296513",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0160",
+  "topic_id": "2022_18",
+  "nct_id": "NCT01737710",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0161",
+  "topic_id": "2022_50",
+  "nct_id": "NCT03851523",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0162",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04360980",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0163",
+  "topic_id": "2022_30",
+  "nct_id": "NCT04665804",
+  "kind": "pool",
+  "systems": [
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0164",
+  "topic_id": "2022_50",
+  "nct_id": "NCT03299062",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0165",
+  "topic_id": "2022_30",
+  "nct_id": "NCT03459365",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0166",
+  "topic_id": "2022_18",
+  "nct_id": "NCT00496327",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0167",
+  "topic_id": "2022_11",
+  "nct_id": "NCT04328324",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0168",
+  "topic_id": "2022_44",
+  "nct_id": "NCT00237367",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0169",
+  "topic_id": "2022_43",
+  "nct_id": "NCT03508856",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0170",
+  "topic_id": "2022_10",
+  "nct_id": "NCT00749294",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0171",
+  "topic_id": "2022_17",
+  "nct_id": "NCT02090751",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0172",
+  "topic_id": "2022_49",
+  "nct_id": "NCT03046381",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0173",
+  "topic_id": "2022_16",
+  "nct_id": "NCT02226341",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0174",
+  "topic_id": "2022_39",
+  "nct_id": "NCT02157753",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0175",
+  "topic_id": "2022_10",
+  "nct_id": "NCT01974115",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0176",
+  "topic_id": "2022_7",
+  "nct_id": "NCT00443144",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0177",
+  "topic_id": "2022_13",
+  "nct_id": "NCT02526628",
+  "kind": "control",
+  "systems": [
+   "S4"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0178",
+  "topic_id": "2022_9",
+  "nct_id": "NCT00422760",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0179",
+  "topic_id": "2022_43",
+  "nct_id": "NCT03076320",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0180",
+  "topic_id": "2022_38",
+  "nct_id": "NCT01864525",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0181",
+  "topic_id": "2022_8",
+  "nct_id": "NCT01684319",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0182",
+  "topic_id": "2022_10",
+  "nct_id": "NCT03199781",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0183",
+  "topic_id": "2022_2",
+  "nct_id": "NCT02973230",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0184",
+  "topic_id": "2022_42",
+  "nct_id": "NCT01916018",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0185",
+  "topic_id": "2022_14",
+  "nct_id": "NCT01431638",
+  "kind": "control",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0186",
+  "topic_id": "2022_24",
+  "nct_id": "NCT04785690",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0187",
+  "topic_id": "2022_44",
+  "nct_id": "NCT02199002",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0188",
+  "topic_id": "2022_6",
+  "nct_id": "NCT04844827",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0189",
+  "topic_id": "2022_39",
+  "nct_id": "NCT04255173",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0190",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04394793",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0191",
+  "topic_id": "2022_43",
+  "nct_id": "NCT00342706",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0192",
+  "topic_id": "2022_29",
+  "nct_id": "NCT03924791",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0193",
+  "topic_id": "2022_36",
+  "nct_id": "NCT02951715",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0194",
+  "topic_id": "2022_39",
+  "nct_id": "NCT03402958",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0195",
+  "topic_id": "2022_28",
+  "nct_id": "NCT00480545",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0196",
+  "topic_id": "2022_2",
+  "nct_id": "NCT01594476",
+  "kind": "pool",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0197",
+  "topic_id": "2022_23",
+  "nct_id": "NCT00001731",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0198",
+  "topic_id": "2022_9",
+  "nct_id": "NCT00695227",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0199",
+  "topic_id": "2022_20",
+  "nct_id": "NCT00614419",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0200",
+  "topic_id": "2022_43",
+  "nct_id": "NCT01931150",
+  "kind": "pool",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0201",
+  "topic_id": "2022_2",
+  "nct_id": "NCT02963012",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0202",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04327180",
+  "kind": "pool",
+  "systems": [
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0203",
+  "topic_id": "2022_47",
+  "nct_id": "NCT03122457",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0204",
+  "topic_id": "2022_23",
+  "nct_id": "NCT00001599",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0205",
+  "topic_id": "2022_24",
+  "nct_id": "NCT02200263",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0206",
+  "topic_id": "2022_24",
+  "nct_id": "NCT02117323",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0207",
+  "topic_id": "2022_34",
+  "nct_id": "NCT02425982",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0208",
+  "topic_id": "2022_11",
+  "nct_id": "NCT01717924",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0209",
+  "topic_id": "2022_9",
+  "nct_id": "NCT04001478",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0210",
+  "topic_id": "2022_6",
+  "nct_id": "NCT03661801",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0211",
+  "topic_id": "2022_9",
+  "nct_id": "NCT04054713",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0212",
+  "topic_id": "2022_10",
+  "nct_id": "NCT01993290",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0213",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04418206",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0214",
+  "topic_id": "2022_25",
+  "nct_id": "NCT03437135",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0215",
+  "topic_id": "2022_19",
+  "nct_id": "NCT04755881",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0216",
+  "topic_id": "2022_23",
+  "nct_id": "NCT01807689",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0217",
+  "topic_id": "2022_19",
+  "nct_id": "NCT02565680",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0218",
+  "topic_id": "2022_46",
+  "nct_id": "NCT04424355",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0219",
+  "topic_id": "2022_35",
+  "nct_id": "NCT00272714",
+  "kind": "control",
+  "systems": [
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0220",
+  "topic_id": "2022_27",
+  "nct_id": "NCT04719962",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0221",
+  "topic_id": "2022_25",
+  "nct_id": "NCT03837665",
+  "kind": "pool",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0222",
+  "topic_id": "2022_36",
+  "nct_id": "NCT03973658",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0223",
+  "topic_id": "2022_30",
+  "nct_id": "NCT02596451",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0224",
+  "topic_id": "2022_17",
+  "nct_id": "NCT04671550",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0225",
+  "topic_id": "2022_4",
+  "nct_id": "NCT01094262",
+  "kind": "pool",
+  "systems": [
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0226",
+  "topic_id": "2022_31",
+  "nct_id": "NCT02597231",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0227",
+  "topic_id": "2022_40",
+  "nct_id": "NCT00337766",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0228",
+  "topic_id": "2022_31",
+  "nct_id": "NCT01370486",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0229",
+  "topic_id": "2022_25",
+  "nct_id": "NCT02064478",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0230",
+  "topic_id": "2022_40",
+  "nct_id": "NCT01982760",
+  "kind": "control",
+  "systems": [
+   "S2",
+   "S4"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0231",
+  "topic_id": "2022_3",
+  "nct_id": "NCT03356548",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0232",
+  "topic_id": "2022_5",
+  "nct_id": "NCT01506050",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0233",
+  "topic_id": "2022_44",
+  "nct_id": "NCT01587859",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0234",
+  "topic_id": "2022_28",
+  "nct_id": "NCT00456547",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0235",
+  "topic_id": "2022_5",
+  "nct_id": "NCT01314339",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0236",
+  "topic_id": "2022_49",
+  "nct_id": "NCT00172445",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0237",
+  "topic_id": "2022_49",
+  "nct_id": "NCT04544332",
+  "kind": "pool",
+  "systems": [
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0238",
+  "topic_id": "2022_4",
+  "nct_id": "NCT01619163",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0239",
+  "topic_id": "2022_36",
+  "nct_id": "NCT02903355",
+  "kind": "pool",
+  "systems": [
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0240",
+  "topic_id": "2022_41",
+  "nct_id": "NCT02485054",
+  "kind": "pool",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0241",
+  "topic_id": "2022_8",
+  "nct_id": "NCT00922805",
+  "kind": "control",
+  "systems": [
+   "S1"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0242",
+  "topic_id": "2022_28",
+  "nct_id": "NCT00775905",
+  "kind": "pool",
+  "systems": [
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0243",
+  "topic_id": "2022_19",
+  "nct_id": "NCT00459576",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0244",
+  "topic_id": "2022_19",
+  "nct_id": "NCT00429546",
+  "kind": "pool",
+  "systems": [
+   "S2",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0245",
+  "topic_id": "2022_31",
+  "nct_id": "NCT04035889",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0246",
+  "topic_id": "2022_2",
+  "nct_id": "NCT01261026",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0247",
+  "topic_id": "2022_29",
+  "nct_id": "NCT00370799",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0248",
+  "topic_id": "2022_45",
+  "nct_id": "NCT01118507",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0249",
+  "topic_id": "2022_28",
+  "nct_id": "NCT02448680",
+  "kind": "pool",
+  "systems": [
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0250",
+  "topic_id": "2022_10",
+  "nct_id": "NCT04796090",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0251",
+  "topic_id": "2022_22",
+  "nct_id": "NCT00515021",
+  "kind": "pool",
+  "systems": [
+   "S2"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0252",
+  "topic_id": "2022_39",
+  "nct_id": "NCT04129671",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0253",
+  "topic_id": "2022_42",
+  "nct_id": "NCT02525328",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0254",
+  "topic_id": "2022_17",
+  "nct_id": "NCT01084902",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0255",
+  "topic_id": "2022_43",
+  "nct_id": "NCT00720980",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0256",
+  "topic_id": "2022_30",
+  "nct_id": "NCT04351594",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0257",
+  "topic_id": "2022_30",
+  "nct_id": "NCT01314820",
+  "kind": "control",
+  "systems": [
+   "S2"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0258",
+  "topic_id": "2022_12",
+  "nct_id": "NCT02280343",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "J0259",
+  "topic_id": "2022_18",
+  "nct_id": "NCT04294186",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "J0260",
+  "topic_id": "2022_44",
+  "nct_id": "NCT00786695",
+  "kind": "pool",
+  "systems": [
+   "S1"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0261",
+  "topic_id": "2022_44",
+  "nct_id": "NCT02923362",
+  "kind": "pool",
+  "systems": [
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0262",
+  "topic_id": "2022_15",
+  "nct_id": "NCT00592553",
+  "kind": "control",
+  "systems": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "J0263",
+  "topic_id": "2022_19",
+  "nct_id": "NCT03918772",
+  "kind": "pool",
+  "systems": [
+   "S1",
+   "S4"
+  ],
+  "nist": null
+ },
+ {
+  "id": "J0264",
+  "topic_id": "2022_43",
+  "nct_id": "NCT00922233",
+  "kind": "pool",
+  "systems": [
+   "S2",
+   "S4",
+   "S5"
+  ],
+  "nist": null
+ }
+]

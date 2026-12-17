@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "E001",
+  "topic_id": "2022_43",
+  "nct_id": "NCT00218868",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E002",
+  "topic_id": "2022_22",
+  "nct_id": "NCT00732524",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E003",
+  "topic_id": "2022_37",
+  "nct_id": "NCT00936741",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E004",
+  "topic_id": "2022_1",
+  "nct_id": "NCT01894308",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E005",
+  "topic_id": "2022_37",
+  "nct_id": "NCT02889224",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E006",
+  "topic_id": "2022_49",
+  "nct_id": "NCT00001220",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E007",
+  "topic_id": "2022_28",
+  "nct_id": "NCT03272568",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E008",
+  "topic_id": "2022_40",
+  "nct_id": "NCT03136003",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E009",
+  "topic_id": "2022_13",
+  "nct_id": "NCT01585831",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E010",
+  "topic_id": "2022_12",
+  "nct_id": "NCT02523833",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E011",
+  "topic_id": "2022_14",
+  "nct_id": "NCT02471261",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E012",
+  "topic_id": "2022_35",
+  "nct_id": "NCT01601366",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E013",
+  "topic_id": "2022_34",
+  "nct_id": "NCT00257634",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E014",
+  "topic_id": "2022_32",
+  "nct_id": "NCT03615547",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E015",
+  "topic_id": "2022_41",
+  "nct_id": "NCT04010097",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E016",
+  "topic_id": "2022_15",
+  "nct_id": "NCT04287582",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E017",
+  "topic_id": "2022_14",
+  "nct_id": "NCT03038386",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E018",
+  "topic_id": "2022_24",
+  "nct_id": "NCT02117323",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E019",
+  "topic_id": "2022_1",
+  "nct_id": "NCT01500447",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E020",
+  "topic_id": "2022_8",
+  "nct_id": "NCT01566409",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E021",
+  "topic_id": "2022_28",
+  "nct_id": "NCT04548791",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E022",
+  "topic_id": "2022_29",
+  "nct_id": "NCT01145105",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E023",
+  "topic_id": "2022_45",
+  "nct_id": "NCT02201862",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E024",
+  "topic_id": "2022_26",
+  "nct_id": "NCT01450930",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E025",
+  "topic_id": "2022_23",
+  "nct_id": "NCT03143413",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E026",
+  "topic_id": "2022_29",
+  "nct_id": "NCT01697358",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E027",
+  "topic_id": "2022_39",
+  "nct_id": "NCT01760798",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E028",
+  "topic_id": "2022_23",
+  "nct_id": "NCT00001852",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E029",
+  "topic_id": "2022_15",
+  "nct_id": "NCT03796637",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E030",
+  "topic_id": "2022_22",
+  "nct_id": "NCT01053156",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E031",
+  "topic_id": "2022_38",
+  "nct_id": "NCT00848172",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E032",
+  "topic_id": "2022_36",
+  "nct_id": "NCT04826237",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E033",
+  "topic_id": "2022_45",
+  "nct_id": "NCT01118507",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E034",
+  "topic_id": "2022_34",
+  "nct_id": "NCT00975442",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E035",
+  "topic_id": "2022_39",
+  "nct_id": "NCT01703403",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E036",
+  "topic_id": "2022_27",
+  "nct_id": "NCT04719962",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E037",
+  "topic_id": "2022_47",
+  "nct_id": "NCT02749786",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E038",
+  "topic_id": "2022_26",
+  "nct_id": "NCT01840189",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E039",
+  "topic_id": "2022_19",
+  "nct_id": "NCT00717496",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E040",
+  "topic_id": "2022_4",
+  "nct_id": "NCT03271203",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E041",
+  "topic_id": "2022_39",
+  "nct_id": "NCT02791516",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E042",
+  "topic_id": "2022_2",
+  "nct_id": "NCT01261026",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E043",
+  "topic_id": "2022_18",
+  "nct_id": "NCT03640897",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E044",
+  "topic_id": "2022_7",
+  "nct_id": "NCT04265651",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E045",
+  "topic_id": "2022_23",
+  "nct_id": "NCT02123147",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E046",
+  "topic_id": "2022_24",
+  "nct_id": "NCT00140413",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E047",
+  "topic_id": "2022_16",
+  "nct_id": "NCT02226341",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E048",
+  "topic_id": "2022_14",
+  "nct_id": "NCT00997581",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E049",
+  "topic_id": "2022_17",
+  "nct_id": "NCT04268836",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E050",
+  "topic_id": "2022_22",
+  "nct_id": "NCT04308954",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E051",
+  "topic_id": "2022_17",
+  "nct_id": "NCT04434521",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E052",
+  "topic_id": "2022_27",
+  "nct_id": "NCT03505879",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E053",
+  "topic_id": "2022_35",
+  "nct_id": "NCT01821001",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E054",
+  "topic_id": "2022_6",
+  "nct_id": "NCT04233359",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E055",
+  "topic_id": "2022_34",
+  "nct_id": "NCT02861183",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E056",
+  "topic_id": "2022_23",
+  "nct_id": "NCT00001599",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E057",
+  "topic_id": "2022_26",
+  "nct_id": "NCT01271296",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E058",
+  "topic_id": "2022_5",
+  "nct_id": "NCT01161979",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E059",
+  "topic_id": "2022_37",
+  "nct_id": "NCT03974789",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E060",
+  "topic_id": "2022_48",
+  "nct_id": "NCT02093065",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E061",
+  "topic_id": "2022_30",
+  "nct_id": "NCT01018680",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E062",
+  "topic_id": "2022_37",
+  "nct_id": "NCT01688349",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E063",
+  "topic_id": "2022_4",
+  "nct_id": "NCT02485145",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E064",
+  "topic_id": "2022_11",
+  "nct_id": "NCT04328324",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E065",
+  "topic_id": "2022_39",
+  "nct_id": "NCT04646863",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E066",
+  "topic_id": "2022_1",
+  "nct_id": "NCT01689896",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E067",
+  "topic_id": "2022_41",
+  "nct_id": "NCT03896230",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E068",
+  "topic_id": "2022_48",
+  "nct_id": "NCT01625390",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E069",
+  "topic_id": "2022_10",
+  "nct_id": "NCT03193996",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E070",
+  "topic_id": "2022_3",
+  "nct_id": "NCT04779593",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E071",
+  "topic_id": "2022_4",
+  "nct_id": "NCT01510457",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E072",
+  "topic_id": "2022_2",
+  "nct_id": "NCT04026789",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E073",
+  "topic_id": "2022_26",
+  "nct_id": "NCT04374721",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E074",
+  "topic_id": "2022_35",
+  "nct_id": "NCT04830085",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E075",
+  "topic_id": "2022_23",
+  "nct_id": "NCT01425892",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E076",
+  "topic_id": "2022_41",
+  "nct_id": "NCT02485054",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E077",
+  "topic_id": "2022_10",
+  "nct_id": "NCT04648527",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E078",
+  "topic_id": "2022_38",
+  "nct_id": "NCT04509349",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E079",
+  "topic_id": "2022_50",
+  "nct_id": "NCT00001480",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E080",
+  "topic_id": "2022_13",
+  "nct_id": "NCT03325647",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E081",
+  "topic_id": "2022_18",
+  "nct_id": "NCT00723489",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E082",
+  "topic_id": "2022_7",
+  "nct_id": "NCT04219007",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E083",
+  "topic_id": "2022_6",
+  "nct_id": "NCT03272087",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E084",
+  "topic_id": "2022_50",
+  "nct_id": "NCT00413621",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E085",
+  "topic_id": "2022_20",
+  "nct_id": "NCT02065219",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E086",
+  "topic_id": "2022_44",
+  "nct_id": "NCT01493089",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E087",
+  "topic_id": "2022_35",
+  "nct_id": "NCT03749109",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E088",
+  "topic_id": "2022_6",
+  "nct_id": "NCT04236037",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E089",
+  "topic_id": "2022_22",
+  "nct_id": "NCT01300923",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E090",
+  "topic_id": "2022_37",
+  "nct_id": "NCT00422201",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "disagree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E091",
+  "topic_id": "2022_44",
+  "nct_id": "NCT00579410",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E092",
+  "topic_id": "2022_8",
+  "nct_id": "NCT02559817",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E093",
+  "topic_id": "2022_26",
+  "nct_id": "NCT02277587",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E094",
+  "topic_id": "2022_6",
+  "nct_id": "NCT04792970",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E095",
+  "topic_id": "2022_45",
+  "nct_id": "NCT02381457",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "agree"
+  ],
+  "nist": 0
+ },
+ {
+  "id": "E096",
+  "topic_id": "2022_40",
+  "nct_id": "NCT02943655",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "disagree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E097",
+  "topic_id": "2022_3",
+  "nct_id": "NCT01524757",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ },
+ {
+  "id": "E098",
+  "topic_id": "2022_19",
+  "nct_id": "NCT02673385",
+  "A": "S4",
+  "B": "S5",
+  "stratum": [
+   "other",
+   "disagree"
+  ],
+  "nist": null
+ },
+ {
+  "id": "E099",
+  "topic_id": "2022_11",
+  "nct_id": "NCT03027427",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "E",
+   "agree"
+  ],
+  "nist": 2
+ },
+ {
+  "id": "E100",
+  "topic_id": "2022_5",
+  "nct_id": "NCT02009982",
+  "A": "S5",
+  "B": "S4",
+  "stratum": [
+   "X",
+   "agree"
+  ],
+  "nist": 1
+ }
+]

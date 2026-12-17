@@ -1,0 +1,4 @@
+# Local dependencies for python -m tools.kaggle (not needed inside Kaggle kernels).
+kaggle>=2.2
+six  # kaggle 2.2.x imports it without declaring it
+PyYAML>=6.0
