@@ -4,6 +4,9 @@ Eligibility-aware retrieval and reasoning for patient-to-clinical-trial matching
 TREC Clinical Trials 2021/2022 benchmark. Core idea: medical relevance does not imply eligibility —
 a trial can be a near-perfect topical match and still exclude the patient on one criterion.
 
+**Live demo:** https://trialmatch-rag.onrender.com (free tier: the first load can take ~40 s, and
+Gemini calls are capped per day). Synthetic or de-identified cases only.
+
 Full design, invariants, and phase-by-phase build log: [`specs/`](specs/README.md).
 
 ## Method
@@ -147,6 +150,8 @@ PYTHONPATH=. .venv/bin/python -m src.dense.encode --model qwen3 --out indexes/de
 Smoke test: `PYTHONPATH=. .venv/bin/python -m src.retrieval.bm25 --index indexes/bm25-base --year 2021 --out runs/bm25.dev.txt && PYTHONPATH=. .venv/bin/python -m src.eval.score runs/bm25.dev.txt --year 2021`
 
 ## Live demo
+
+Hosted at https://trialmatch-rag.onrender.com.
 
 Backend (`src/api/`) and frontend (`frontend/`) are separate deployables — split for independent
 hosting, since the backend needs a GPU-capable host with `data/`/`indexes/` on disk while the
