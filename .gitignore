@@ -45,3 +45,6 @@ __pycache__/
 
 # Kaggle harness staging and run records (python -m tools.kaggle)
 .work/
+paper/*.aux
+paper/*.log
+paper/*.out

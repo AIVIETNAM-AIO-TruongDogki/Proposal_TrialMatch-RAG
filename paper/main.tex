@@ -1,0 +1,516 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\definecolor{cS4}{HTML}{1F6F8B}
+\definecolor{cS5}{HTML}{C8553D}
+\definecolor{cS2}{HTML}{9A9A9A}
+\definecolor{cS6}{HTML}{6A994E}
+
+\newcommand{\XE}{X/(E{+}X)@10}
+
+\title{\bfseries Does Decomposing Eligibility Help? A Controlled Comparison of
+Criterion-Level and Whole-Trial LLM Reasoning for Clinical Trial Retrieval}
+\author{Dinh Bao\\[2pt]\small TrialMatch-RAG project\quad
+\small\url{https://trialmatch-rag.onrender.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) are increasingly used to re-rank clinical trials for a patient by
+judging eligibility one criterion at a time. Decomposition is attractive because each decision can
+cite the criterion and the patient text it rests on, but whether it ranks better than asking the
+same model for one judgement over the whole trial has not been tested with everything else held
+fixed. We compare the two on TREC Clinical Trials 2021 to 2023 with the same model
+(gemini-3.5-flash-lite), patient text, criteria text, candidate set and evidence rules. On the 75
+development topics, whole-trial scoring outperformed criterion-level scoring on eligible nDCG@10
+(0.4758 against 0.4209; difference $-0.055$, 95\% CI $-0.082$ to $-0.028$) and placed fewer
+relevant-but-excluded trials in the top 10, while producing 7 times fewer output tokens. The
+criterion-level system did not differ significantly from a rule that only checks age and sex.
+The same ordering held on the 50 TREC 2022 topics ($-0.035$, 95\% CI $-0.067$ to $-0.003$). On the
+preregistered 2023 test, 37 topics in 8 condition templates, whole-trial scoring again ranked
+higher (0.4852 against 0.4455; difference $-0.040$, 95\% CI $-0.087$ to $0.005$), so neither
+hypothesis in favour of decomposition was confirmed (Holm-adjusted $p = 0.31$ for both). Both forms
+of LLM reading improved on the hybrid retriever in every year. An LLM-assisted audit of unjudged
+pairs and of the cited evidence on 2022 left the ordering unchanged. We release runs, decisions,
+prompts and a resumable pipeline.
+\end{abstract}
+
+\section{Introduction}
+
+Matching a patient to clinical trials is a retrieval problem with an unusual relevance condition.
+A trial can address exactly the patient's disease and still be the wrong answer, because one
+exclusion criterion rules the patient out. The TREC Clinical Trials track encodes this distinction
+in its judgments: a trial is \emph{eligible}, \emph{excluded} (relevant, but the patient fails a
+criterion) or \emph{not relevant}~\cite{trec21,trec22,trec23}. Standard relevance rankers do not
+see the distinction, and in our own system every gain in topical retrieval quality also raised the
+share of excluded trials in the top 10.
+
+The prevailing remedy is to let an LLM read the eligibility criteria. TrialGPT~\cite{trialgpt}
+labels each criterion for a patient and then aggregates the labels into a trial score; our earlier
+pipeline did the same with three labels (satisfied, violated, unverifiable), verbatim evidence
+quotes and a strict aggregation rule. Reported gains of such systems are measured against retrieval
+baselines that do not read criteria at all. They therefore confound two changes: reading the
+criteria, and decomposing the judgement into per-criterion decisions. A reader who wants to know
+whether the decomposition is what helps needs a baseline that reads the same criteria with the same
+model and returns one judgement per trial.
+
+This paper provides that comparison. We make three contributions:
+\begin{itemize}\setlength\itemsep{1pt}
+\item a controlled comparison of criterion-level (S5) and whole-trial (S4) LLM eligibility scoring
+  on identical candidates, with a configuration frozen before the held-out years were scored and a
+  pre-specified confirmatory test on TREC 2023;
+\item two inexpensive reference points, a structured age-and-sex filter (S6) and a cross-encoder
+  given the criteria text (S3), which bound how much of any gain requires an LLM at all;
+\item an excluded-exposure measure, \XE, that conditions on judged documents, and an audit of
+  unjudged pairs and of the cited evidence, labelled with LLM assistance and disclosed as such.
+\end{itemize}
+Section~\ref{sec:related} places the work against prior trial-matching systems.
+Section~\ref{sec:systems} defines the systems, Section~\ref{sec:eval} the data and the evaluation
+protocol, and Section~\ref{sec:results} reports the results.
+
+\section{Related work}\label{sec:related}
+
+The TREC Clinical Trials track ran from 2021 to 2023 with synthetic patient descriptions, free-text
+admission notes in 2021 and 2022~\cite{trec21,trec22} and disease-specific questionnaires in
+2023~\cite{trec23}. Most participating systems combined lexical retrieval with neural re-ranking;
+several used trial criteria as part of the indexed text.
+
+Jin et al.~\cite{trialgpt} introduce TrialGPT, which predicts a label for every criterion,
+including a ``not enough information'' label, together with sentence-level evidence, and then asks
+the LLM to aggregate the criterion predictions into relevance and eligibility scores. Our
+criterion-level system follows the same decomposition with verbatim quotes checked by string
+matching. Neither TrialGPT nor our earlier report compared the decomposition against a whole-trial
+judgement by the same model on the same candidates, which is the comparison we add.
+
+Retrieval components follow established practice: BM25~\cite{bm25} through Pyserini~\cite{pyserini},
+a general-purpose dense embedder (Qwen3-Embedding-0.6B~\cite{qwen3emb}), reciprocal rank
+fusion~\cite{rrf}, and the MedCPT cross-encoder~\cite{medcpt}. For evaluation under incomplete
+judgments we use bpref~\cite{bpref} and condensed lists~\cite{condensed}, and paired randomization
+tests~\cite{smucker} with Holm's correction~\cite{holm}.
+
+\section{Systems}\label{sec:systems}
+
+All systems re-rank one candidate list per patient. Systems that call an LLM re-rank only the top
+20 candidates of that list and keep the remaining order unchanged; ties keep the retrieval order.
+
+\paragraph{Retrieval (S0 to S2).} S0 is BM25 ($k_1 = 1.8$, $b = 1.0$) over an index of title,
+conditions, summary, interventions, MeSH terms, keywords and criteria, with title and conditions
+repeated three times. Its query is the patient text together with a structured profile extracted
+by the LLM. S1 encodes each trial in 320-word chunks with a 40-word overlap and scores a trial by
+its best chunk. S2 fuses S0 and S1 by reciprocal rank fusion ($k = 60$). S2 is the candidate list
+for every system below.
+
+\paragraph{Cross-encoder with criteria (S3).} MedCPT re-scores the top 100 candidates of S2 from
+the patient text and the trial text with its criteria appended, truncated to 512 tokens; ranks 101
+to 1000 keep the order of S2.
+
+\paragraph{Whole-trial LLM (S4).} One call per patient and trial. The prompt contains the patient
+text and the full numbered criteria list and asks for an eligibility score in $[0, 1]$, a decision
+(likely eligible, likely ineligible, insufficient information), up to five decisive criteria, each
+with a verbatim criterion quote and a verbatim patient quote, and a short rationale. The evidence
+rules are copied from S5: missing information is not a violation, and quotes must be verbatim. The
+top 20 are ordered by score. An output that cannot be parsed scores 0.5.
+
+\paragraph{Criterion-level LLM (S5).} One call per trial and batch of up to 30 criteria. The model
+labels every criterion satisfied, violated or unverifiable and quotes the criterion and the
+patient text. A verifier drops any decision whose criterion quote is not a substring of that
+criterion or whose patient quote is not a substring of the patient text, after whitespace
+normalisation and lower-casing; an unverifiable label may omit the patient quote. The strict rule
+scores a trial 0 if any surviving decision is a violation and otherwise ranks it by the fraction
+of satisfied criteria. In version 2, which we use throughout, a criterion whose decision was
+dropped counts as unverifiable rather than disappearing from the denominator, and a trial whose
+decisions were all dropped is no longer disqualified. Version 1 is the configuration published in
+our earlier report and is shown for reference.
+
+\paragraph{Structured filter (S6).} Among the top 20, a trial is moved below all candidates if the
+patient's extracted age falls outside the trial's registered age limits or the trial is restricted
+to the other sex. Unknown values never trigger the rule. S6 makes no LLM call at query time beyond
+the profile extraction already used by S0.
+
+\paragraph{Demote variants.} For S4 and S5 we also report a variant that moves disqualified trials
+(S5: any violation; S4: likely ineligible) below the whole candidate list rather than to the
+bottom of the reasoned window.
+
+\section{Data and evaluation}\label{sec:eval}
+
+\paragraph{Data roles.} TREC 2021 (75 topics) is the development set; every choice in
+Section~\ref{sec:systems} was made on it. TREC 2022 (50 topics) is retrospective: our earlier
+report had scored a previous configuration on it once. TREC 2023 is confirmatory. Its corpus is a
+separate snapshot of 451,538 trials; its 40 questionnaire topics come from 8 condition templates
+of 5 topics each, and 37 have judgments. We serialise each questionnaire as \texttt{field: value}
+lines in document order and drop empty fields. The questionnaires state neither age nor sex, so S6
+is not applicable in 2023.
+
+\paragraph{Freeze.} Systems, prompts and scoring were frozen at commit \texttt{6720e9b} after the
+development comparison and before any S4 or S5 output existed for 2022 or 2023. Later changes
+touch analysis code only.
+
+\paragraph{Metrics.} The primary endpoint is nDCG@10 with only ELIGIBLE counted as relevant
+(eligible nDCG@10). The secondary endpoint is the share of EXCLUDED among judged-relevant trials in
+the top 10, \XE, computed as a ratio of sums over topics; it does not reward a system for surfacing
+unjudged trials. We also report the official graded nDCG@10, judged@10, nDCG@10 on condensed
+lists and bpref.
+
+\paragraph{Hypotheses and tests.} H1 states that S5 exceeds S4 on eligible nDCG@10; H2 that S5 has
+a lower \XE. The unit of analysis is the topic in 2021 and 2022 and the template group in 2023,
+because the five questionnaires of one template share their candidate trials. We use two-sided
+paired randomization tests that swap the two systems' outputs within whole units, exact over all
+$2^8$ swaps in 2023 and with 100,000 Monte Carlo draws otherwise, and Holm's correction over H1 and
+H2. A hypothesis is confirmed only in the predicted direction at adjusted $p < 0.05$. Confidence
+intervals come from a paired bootstrap with 20,000 resamples of units. Results on 2021 and 2022
+are exploratory and retrospective respectively.
+
+\paragraph{Deviations.} Two deviations follow from a CPU-only machine. The 2022 S1 and S2 runs were
+regenerated with queries encoded on CPU; they differ from the published runs by at most 0.004
+eligible nDCG@10, and every 2022 system in this paper uses the regenerated runs. The 2023 dense
+index reuses the 2021 vectors of 328,123 trials whose text is unchanged and of 45,011 edited
+trials, encodes the 5,081 new or edited trials that appear in the BM25 top 1000, and omits 73,323
+new trials outside it. This affects S1 to S3 in 2023 only; S4 and S5 are compared on the same
+candidates.
+
+\begin{table*}[t]
+\centering\small
+\caption{Systems on identical candidates (base: S2 hybrid). Elig.\ = eligible nDCG@10; Off.\ =
+official graded nDCG@10; Cond.\ = eligible nDCG@10 on condensed lists. S6 is not applicable in
+2023 (no age or sex in the questionnaires); S0, S1 and S3 were not run on the development set.}
+\label{tab:main}
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{l cccc c cccc c cccc}
+\toprule
+& \multicolumn{4}{c}{2021 (dev, 75 topics)} && \multicolumn{4}{c}{2022 (retro., 50 topics)}
+&& \multicolumn{4}{c}{2023 (confirm., 37 topics)}\\
+\cmidrule{2-5}\cmidrule{7-10}\cmidrule{12-15}
+System & Elig. & Off. & \XE$\downarrow$ & Cond. && Elig. & Off. & \XE$\downarrow$ & Cond. && Elig.
+& Off. & \XE$\downarrow$ & Cond.\\
+\midrule
+S0 BM25            & -- & -- & -- & -- && .3191 & .4276 & .4183 & .3340 && .3273 & .5956 & .6215 & .3670\\
+S1 dense           & -- & -- & -- & -- && .3615 & .4579 & .3447 & .4504 && .2869 & .4431 & .5023 & .4303\\
+S2 hybrid (base)   & .3506 & .5303 & .5184 & .3867 && .4031 & .5304 & .3912 & .4206 && .3846 & .6164 & .5523 & .4329\\
+S3 MedCPT+criteria & -- & -- & -- & -- && .4317 & .5398 & .3355 & .4584 && .3682 & .6166 & .5683 & .4012\\
+S6 age/sex filter  & .3872 & .5513 & .4721 & .4262 && .4501 & .5506 & .3079 & .4697 && -- & -- & -- & --\\
+\midrule
+S5 v1 (published)  & .4182 & .5472 & .4178 & .4719 && .4641 & .5394 & .2673 & .5001 && .4451 & .6076 & .4710 & .5444\\
+S5 v2 criterion-level & .4209 & .5500 & .4178 & .4726 && .4705 & .5449 & .2673 & .5082 && .4455 & .6087 & .4710 & .5440\\
+S4 whole-trial     & \textbf{.4758} & \textbf{.5958} & .3724 & .5165 && \textbf{.5054} & \textbf{.5746} & .2222 & \textbf{.5343} && \textbf{.4852} & \textbf{.6292} & .4406 & .5649\\
+\midrule
+S5 v2 + demote     & .4033 & .5137 & .3808 & .4749 && .4736 & .5372 & .2276 & .5101 && .4612 & .5860 & \textbf{.3902} & .5739\\
+S4 + demote        & .4602 & .5686 & \textbf{.3534} & \textbf{.5171} && .5033 & .5711 & \textbf{.2152} & .5325 && .4760 & .6018 & .4030 & \textbf{.5741}\\
+S5 v2 lenient      & .4067 & .5349 & .4115 & .4685 && .4291 & .5144 & .3058 & .4689 && .3840 & .5526 & .4839 & .4875\\
+S5 v2 count        & .3839 & .5289 & .4668 & .4410 && .4334 & .5297 & .3234 & .4637 && .3561 & .5413 & .5236 & .4489\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{S5 v2 minus S4 (criterion-level minus whole-trial). 95\% CI: paired bootstrap, 20,000
+resamples of units. $p$: two-sided paired randomization at the unit of analysis, Holm-adjusted over
+H1 and H2. H1 predicts a positive $\Delta$ in eligible nDCG@10, H2 a negative $\Delta$ in \XE.}
+\label{tab:delta}
+\resizebox{\textwidth}{!}{\begin{tabular}{l ccccc l}
+\toprule
+Year & $\Delta$ elig.\ nDCG@10 [95\% CI] & $p_\text{Holm}$ & $\Delta$ \XE\ [95\% CI] & $p_\text{Holm}$
+& $\Delta$ cond.\ nDCG@10 [95\% CI] & Test\\
+\midrule
+2021 & $-0.0549$ [$-0.0824$, $-0.0279$] & 0.0005 & $+0.0455$ [$+0.0196$, $+0.0720$] & 0.0009 & $-0.0438$ [$-0.0692$, $-0.0191$] & MC, 75 topics\\
+2022 & $-0.0349$ [$-0.0671$, $-0.0026$] & 0.0787 & $+0.0451$ [$-0.0060$, $+0.0946$] & 0.0965 & $-0.0262$ [$-0.0584$, $+0.0065$] & MC, 50 topics\\
+2023 & $-0.0397$ [$-0.0872$, $+0.0052$] & 0.3125 & $+0.0304$ [$-0.0175$, $+0.0764$] & 0.3125 & $-0.0210$ [$-0.0476$, $+0.0050$] & exact, 8 templates\\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Results}\label{sec:results}
+
+\subsection{Development set (exploratory)}
+
+Table~\ref{tab:main} lists every system on the same candidates. Reading the criteria with an LLM
+helped in both forms: S4 raised eligible nDCG@10 from 0.3506 to 0.4758 and S5 to 0.4209. The
+whole-trial judgement, however, outperformed the criterion-level one on every measure we report.
+The difference in eligible nDCG@10 was $-0.055$ (95\% CI $-0.082$ to $-0.028$, Holm-adjusted
+$p = 0.0005$), and S5 left more excluded trials in the top 10 (\XE\ 0.418 against 0.372, adjusted
+$p = 0.0009$; Table~\ref{tab:delta}). Both point against the predicted direction of H1 and H2.
+
+The gap is not an artefact of unjudged documents. Both systems had a similar judged@10 (0.825 and
+0.831), and on condensed lists the difference remained $-0.044$ (95\% CI $-0.069$ to $-0.019$).
+
+S5 also classified trials worse. Taking ELIGIBLE as the positive class over the 1,183 judged
+patient--trial pairs, S4 reached an F1 of 0.682 against 0.622, and its raw scores separated
+eligible from excluded trials with an AUROC of 0.772 against 0.719 (Table~\ref{tab:cost}). The
+aggregation rule does not explain the gap: the strict rule was the best of the three we tried for
+S5, and moving disqualified trials below the candidate list lowered eligible nDCG@10 for both
+systems.
+
+The criterion-level system did little better than the structured filter. S6 raised eligible
+nDCG@10 from 0.3506 to 0.3872 by moving 280 trials, of which 126 were judged excluded and 11
+eligible. Against S6, S5 gained 0.034 (95\% CI $-0.005$ to 0.074, $p = 0.100$), while S4 gained
+0.089 (95\% CI 0.053 to 0.125).
+
+Cost favoured S4 by a wide margin. S5 needed 1,633 calls and produced 2.03 million output tokens
+for 1,499 pairs; S4 needed 1,498 calls and 0.29 million output tokens. In S5, 59.7\% of all
+criterion decisions were unverifiable and 5.7\% of decisions failed verification. S4 cited 1.6
+decisive criteria per trial on average, and 99.8\% of its criterion quotes and 98.6\% of its
+patient quotes passed the same string checks.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=5.2cm,
+  ybar, bar width=5pt,
+  ymin=0.25, ymax=0.53,
+  ylabel={eligible nDCG@10}, ylabel style={font=\small},
+  symbolic x coords={2021,2022,2023},
+  xtick=data, tick label style={font=\small},
+  enlarge x limits=0.25,
+  legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, legend columns=5, draw=none},
+  legend image code/.code={\draw[#1] (0cm,-0.1cm) rectangle (0.2cm,0.1cm);},
+  ymajorgrids, grid style={gray!25},
+]
+\addplot[fill=cS2,draw=none] coordinates {(2021,0.3506) (2022,0.4031) (2023,0.3846)};
+\addplot[fill=cS2!45,draw=none] coordinates {(2021,0.25) (2022,0.4317) (2023,0.3682)};
+\addplot[fill=cS6,draw=none] coordinates {(2021,0.3872) (2022,0.4501) (2023,0.25)};
+\addplot[fill=cS5,draw=none] coordinates {(2021,0.4209) (2022,0.4705) (2023,0.4455)};
+\addplot[fill=cS4,draw=none] coordinates {(2021,0.4758) (2022,0.5054) (2023,0.4852)};
+\legend{S2 hybrid, S3 MedCPT, S6 age/sex, S5 criterion, S4 whole}
+\end{axis}
+\end{tikzpicture}
+\caption{Eligible nDCG@10 by year on identical candidates. Missing bars: S3 was not run on 2021,
+and S6 is not applicable to the 2023 questionnaires.}
+\label{fig:bars}
+\end{figure}
+
+\subsection{TREC 2022 (retrospective)}
+
+The 2022 topics reproduced the development ordering (Table~\ref{tab:main}, Figure~\ref{fig:bars}).
+Both LLM systems improved on the hybrid base, S4 by 0.102 eligible nDCG@10 (95\% CI 0.057 to
+0.149) and S5 by 0.067 (95\% CI 0.023 to 0.113), and both lowered \XE, from 0.391 to 0.222 and
+0.267 respectively. S5 ranked below S4 by 0.035 (95\% CI $-0.067$ to $-0.003$). After Holm
+adjustment over the two hypothesis measures the difference was not significant ($p = 0.079$), nor
+was the higher share of excluded trials in S5's top 10 ($+0.045$, 95\% CI $-0.006$ to 0.095,
+$p = 0.097$).
+
+The retrieval baselines behaved as on the development set. MedCPT re-ranking with the criteria
+appended (S3) raised eligible nDCG@10 from 0.4031 to 0.4317, and the age and sex filter (S6) to
+0.4501. S5 did not differ significantly from S6 ($+0.020$, 95\% CI $-0.022$ to 0.064, $p = 0.36$).
+S4 again classified judged pairs better, with an F1 of 0.718 against 0.650 and an AUROC between
+eligible and excluded trials of 0.791 against 0.739, at 171,208 output tokens against 1.12 million
+(Table~\ref{tab:cost}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\columnwidth, height=4.0cm,
+  xmin=-0.10, xmax=0.03, xtick={-0.10,-0.08,-0.06,-0.04,-0.02,0,0.02}, scaled x ticks=false, xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  ymin=0.5, ymax=3.5,
+  ytick={1,2,3}, yticklabels={2023 (confirm.),2022 (retro.),2021 (dev)},
+  tick label style={font=\small},
+  xlabel={$\Delta$ eligible nDCG@10, S5 $-$ S4}, xlabel style={font=\small},
+  xmajorgrids, grid style={gray!25},
+]
+\addplot[only marks, mark=*, color=cS5,
+  error bars/.cd, x dir=both, x explicit]
+  coordinates {
+    (-0.0549,3) -= (0.0275,0) += (0.0270,0)
+    (-0.0349,2) -= (0.0322,0) += (0.0323,0)
+    (-0.0397,1) -= (0.0475,0) += (0.0449,0)
+  };
+\draw[black, dashed] (axis cs:0,0.5) -- (axis cs:0,3.5);
+\end{axis}
+\end{tikzpicture}
+\caption{Difference between criterion-level (S5) and whole-trial (S4) scoring with 95\% bootstrap
+CIs. H1 predicted a difference to the right of zero.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{TREC 2023 (confirmatory)}
+
+On the 37 judged 2023 topics, S4 reached an eligible nDCG@10 of 0.4852 and S5 of 0.4455. The
+difference, $-0.040$ (95\% CI $-0.087$ to 0.005), lies opposite to the direction H1 predicted, as
+does the difference in \XE\ ($+0.030$, 95\% CI $-0.018$ to 0.076) for H2 (Figure~\ref{fig:forest}).
+With 8 template groups the exact randomization test has 256 arrangements; the unadjusted $p$-values
+were 0.156 and 0.297 and the Holm-adjusted values 0.31 for both. Neither hypothesis is confirmed.
+
+The direction did not depend on the unit of analysis or on any single template. With the topic as
+unit the difference in eligible nDCG@10 had a 95\% CI of $-0.084$ to 0.003 ($p = 0.089$), and
+leaving out one template at a time gave differences from $-0.054$ (without anxiety) to $-0.022$
+(without sickle cell anaemia), all favouring S4.
+
+Unlike 2021 and 2022, the two systems classified judged pairs about equally on 2023. S5 had the
+higher F1 (0.657 against 0.625), and the AUROC was 0.756 for both. Both improved on the hybrid
+base, S4 by 0.101 eligible nDCG@10 (95\% CI 0.028 to 0.181) and S5 by 0.061 (95\% CI $-0.022$ to
+0.150). MedCPT with criteria lowered eligible nDCG@10 slightly, from 0.3846 to 0.3682. S5 again
+produced about 7 times as many output tokens as S4 (922,428 against 131,847). In S5, 98.4\% of
+decisions survived verification; 99.6\% of S4's criterion quotes and 99.9\% of its patient quotes
+passed the string checks.
+
+\begin{table}[t]
+\centering\small
+\caption{Trial-level classification on judged pairs (positive = ELIGIBLE), AUROC of the raw
+scores between eligible and excluded trials, and cost.}
+\label{tab:cost}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{ll cccrr}
+\toprule
+Year & Sys. & F1(E) & macro-F1 & AUROC & calls & out.\ tokens\\
+\midrule
+2021 & S5 & .622 & .685 & .719 & 1,633 & 2,028,547\\
+     & S4 & .682 & .737 & .772 & 1,498 & 286,710\\
+2022 & S5 & .650 & .665 & .739 & 1,055 & 1,118,560\\
+     & S4 & .718 & .736 & .791 & 1,000 & 171,208\\
+2023 & S5 & .657 & .736 & .756 & 857 & 922,428\\
+     & S4 & .625 & .713 & .756 & 800 & 131,847\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Audit of unjudged pairs and cited evidence}
+
+\paragraph{Supplementary judgments.} One annotator labelled 263 of 264 top-10 pairs of S1, S2, S4
+and S5 on 2022 (one pair was left unlabelled), 90 of them NIST-judged controls mixed in blind.
+Before labelling, two LLMs outside the systems under test (GPT-6.2-sol through the Codex CLI and
+Claude Opus 5.5 through the Claude Code CLI) each pre-labelled every pair, and the annotator saw
+both suggestions. On the controls the annotator agreed with NIST on 77.8\% of pairs (Cohen's
+$\kappa = 0.667$); most disagreements were pairs the annotator called eligible that NIST judged not
+relevant (7) or excluded (4). The labels follow the suggestions closely: the annotator matched
+Codex on 92.4\% of pairs and Claude on 98.5\%, chose the shared label on all 239 pairs where the
+two models agreed, and sided with Claude on 20 of the 24 pairs where they disagreed. We therefore
+treat these labels as a human-checked LLM consensus, not as independent human judgments. Adding
+them to the NIST qrels raises judged coverage of the top 10 to at least 99.8\% for every system and
+leaves the ordering unchanged (Table~\ref{tab:audit}).
+
+\paragraph{Evidence audit.} The audit of the evidence cited by S4 and S5 on 100 shared pairs, with
+system identity hidden, was labelled mainly by LLMs. The annotator labelled 4 pairs. For the
+remaining 96 pairs, each of the ten yes/no checks took the shared answer of Codex and Claude where
+they agreed (826 checks) and otherwise the answer of a third model, Gemini 4 Neon at high thinking
+level, shown only the disputed checks (134 checks). On the 99 pairs with a complete key, quotes
+existed verbatim in every case for both systems. S4's quotes bore on the attached criterion more
+often and were more often sufficient for the verdict, and S4 missed a decisive criterion less
+often; S4 relied more often on a fact the patient description does not state
+(Table~\ref{tab:audit}). These rates describe LLM judgments of the evidence.
+
+\begin{table}[t]
+\centering\small
+\caption{Audit on TREC 2022. Top: eligible nDCG@10 and \XE\ with NIST qrels alone and with the
+supplementary judgments added. Bottom: share of ``yes'' per evidence check on 99 shared pairs
+(labels mostly from LLMs; see text).}
+\label{tab:audit}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l cccc}
+\toprule
+& S1 & S2 & S5 & S4\\
+\midrule
+Elig.\ nDCG@10, NIST        & .362 & .403 & .471 & .505\\
+Elig.\ nDCG@10, NIST+supp.  & .429 & .423 & .520 & .546\\
+\XE, NIST+supp.             & .365 & .392 & .264 & .229\\
+judged@10, NIST+supp.       & .998 & .998 & .998 & 1.000\\
+\midrule
+\multicolumn{5}{l}{\emph{Evidence checks (share yes)}} \\
+Quote exists verbatim       & & & 1.000 & 1.000\\
+Quote relevant to criterion & & & .737 & .949\\
+Quotes sufficient for verdict & & & .434 & .636\\
+Unstated inference $\downarrow$ & & & .091 & .232\\
+Decisive criterion missed $\downarrow$ & & & .374 & .162\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+Across three collections the decomposition did not pay for itself. The development result was
+significant, the 2022 and 2023 differences were not after adjustment, and all three point the same
+way. On the development set, a single judgement over the whole criteria list ranked better,
+classified better and cost less, under the same model, inputs and evidence rules. One reading
+consistent with the per-criterion output is that most criteria cannot be decided from a short
+patient description: 59.7\% were unverifiable, so the satisfied fraction that orders S5's top 20
+rests on a minority of criteria and treats them as interchangeable. A whole-trial judgement can
+weight the few criteria that matter, such as the target condition or a prior treatment, and S4's
+higher official nDCG@10 in every year (0.596 against 0.550 on 2021, 0.629 against 0.609 on 2023)
+suggests that it also judges topical fit better. We did not test this mechanism directly.
+
+The 2023 test was underpowered for a difference of this size. With 8 template groups the smallest
+attainable two-sided $p$-value is 1/128, and after Holm adjustment the observed differences could
+not have reached significance unless nearly every template favoured the same system by a wide
+margin. The confirmatory result therefore rules out a large advantage for decomposition rather than
+establishing an advantage for whole-trial scoring. The pooled evidence, one significant and two
+non-significant differences of similar size in the same direction, favours the simpler system.
+
+The value usually claimed for decomposition is auditability. S4 already returns verbatim evidence
+for its decisive criteria, and its quotes passed the string checks at a higher rate than S5's
+decisions. In the evidence audit, S4's quotes were also more often relevant and sufficient, and S4
+missed decisive criteria less often, at the cost of more inferences from facts the patient
+description does not state.
+
+Our earlier report attributed the drop in excluded trials to criterion-level reasoning. The
+comparison here locates that gain in reading the criteria with an LLM, not in decomposing the
+judgement.
+
+\paragraph{Limitations.} All LLM results use one model at temperature 0 and one prompt per system;
+S4 had no prompt iteration beyond mirroring the S5 rules, which, if anything, disadvantages it.
+Patient descriptions are synthetic, and the audit is not clinical adjudication: the supplementary
+judgments come from one non-expert annotator whose labels track the LLM pre-labels almost exactly,
+and the evidence audit was labelled almost entirely by LLMs. The 2023 dense index omits trials
+outside the BM25 top 1000, which affects the shared candidate set but not the S4 and S5
+comparison.
+
+\section{Conclusion}
+
+Holding the model, inputs, candidates and evidence rules fixed, we found no case in which judging
+eligibility criterion by criterion ranked clinical trials better than one judgement over the whole
+criteria list. The preregistered 2023 test did not confirm either hypothesis in favour of
+decomposition, and the whole-trial system was ahead in all three collections while producing about
+one seventh of the output tokens and citing evidence that passed the same verbatim checks. Reading
+the eligibility criteria with an LLM, rather than decomposing the judgement, accounts for the gain
+over topical retrieval. Systems that adopt criterion-level reasoning for its auditability should
+weigh that benefit against its cost in ranking quality and computation.
+
+\paragraph{Availability.} Code, runs, LLM decisions, prompts and audit labels are in the project
+repository; a demonstration that matches a synthetic patient description against live
+ClinicalTrials.gov records runs at \url{https://trialmatch-rag.onrender.com}.
+
+\begin{thebibliography}{99}\small
+\setlength\itemsep{1pt}
+\bibitem{trec21} K.~Roberts, D.~Demner-Fushman, E.~M. Voorhees, S.~Bedrick, W.~R. Hersh. Overview
+of the TREC 2021 Clinical Trials Track. In \emph{Proc.\ TREC 2021}.
+\bibitem{trec22} K.~Roberts, D.~Demner-Fushman, E.~M. Voorhees, S.~Bedrick, W.~R. Hersh. Overview
+of the TREC 2022 Clinical Trials Track. In \emph{Proc.\ TREC 2022}.
+\bibitem{trec23} K.~Roberts et al. Overview of the TREC 2023 Clinical Trials Track. In
+\emph{Proc.\ TREC 2023}.
+\bibitem{trialgpt} Q.~Jin, Z.~Wang, C.~S. Floudas, et al. Matching patients to clinical trials with
+large language models. \emph{Nature Communications}, 2024.
+\bibitem{bm25} S.~Robertson, H.~Zaragoza. The probabilistic relevance framework: BM25 and beyond.
+\emph{Foundations and Trends in Information Retrieval}, 2009.
+\bibitem{pyserini} J.~Lin, X.~Ma, S.-C. Lin, J.-H. Yang, R.~Pradeep, R.~Nogueira. Pyserini: A
+Python toolkit for reproducible information retrieval research with sparse and dense
+representations. In \emph{Proc.\ SIGIR}, 2021.
+\bibitem{qwen3emb} Y.~Zhang et al. Qwen3 Embedding: Advancing text embedding and reranking through
+foundation models. arXiv:2506.05176, 2025.
+\bibitem{rrf} G.~V. Cormack, C.~L.~A. Clarke, S.~Buettcher. Reciprocal rank fusion outperforms
+Condorcet and individual rank learning methods. In \emph{Proc.\ SIGIR}, 2009.
+\bibitem{medcpt} Q.~Jin, W.~Kim, Q.~Chen, et al. MedCPT: Contrastive pre-trained transformers with
+large-scale PubMed search logs for zero-shot biomedical information retrieval.
+\emph{Bioinformatics}, 2023.
+\bibitem{bpref} C.~Buckley, E.~M. Voorhees. Retrieval evaluation with incomplete information. In
+\emph{Proc.\ SIGIR}, 2004.
+\bibitem{condensed} T.~Sakai. Alternatives to bpref. In \emph{Proc.\ SIGIR}, 2007.
+\bibitem{smucker} M.~D. Smucker, J.~Allan, B.~Carterette. A comparison of statistical significance
+tests for information retrieval evaluation. In \emph{Proc.\ CIKM}, 2007.
+\bibitem{holm} S.~Holm. A simple sequentially rejective multiple test procedure.
+\emph{Scandinavian Journal of Statistics}, 1979.
+\end{thebibliography}
+
+\end{document}
