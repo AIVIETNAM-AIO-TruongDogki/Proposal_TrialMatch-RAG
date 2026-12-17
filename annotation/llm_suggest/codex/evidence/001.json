@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E011",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Age and gout support both verdicts. Palpable tophus status is unknown. A overstates what the medication and medical histories establish, but its verdict does not require those exclusions to be definitively cleared."
+ },
+ {
+  "id": "E012",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Age, painful menstruation, and the adenomyosis diagnosis support both verdicts. B cites absence of pain during intercourse for postcoital bleeding. That quote does not address bleeding, whose status can remain unknown."
+ },
+ {
+  "id": "E013",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Lateral epicondyle tenderness supports both verdicts. A overstates confirmation of Mill's sign and clearance of systemic steroid use. Those uncertainties do not change the trial-level verdict."
+ },
+ {
+  "id": "E014",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A misses the non-obstructive requirement [2] and uses general medical history to address medication use. B links azoospermia and bilateral absence of the vas deferens to an obstructive cause. The findings support that inference, though the patient text does not name the cause."
+ },
+ {
+  "id": "E015",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A assumes the control group's GCA-free requirement applies and treats the Group 1 heading as an exclusion. B uses the biopsy and age to support the suspected-GCA route, with neither corticosteroid therapy nor temporomandibular pathology stated."
+ },
+ {
+  "id": "E016",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "A cites age and DMD for the DMD cohort. B applies the healthy group's illness criterion and labels [10] violated using the DMD diagnosis alone. The text gives no other systemic disease, and difficulty standing leaves stair function unresolved."
+ },
+ {
+  "id": "E017",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite allopurinol, which independently triggers exclusion [5]. The historical gout diagnosis does not establish prior crystal confirmation under [4], but neither verdict depends on that additional claim."
+ },
+ {
+  "id": "E018",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A uses iris and fundus findings to infer absence of corneal opacity from silence. B cites the child's age and leaves opacity unresolved, which supports the not-ruled-out verdict."
+ },
+ {
+  "id": "E019",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "A's cited pubertal findings and hormone results support possible eligibility, though prepubertal status under [3] is unconfirmed. B treats inferred failures of two alternative routes as disqualifying and overlooks the delayed-puberty route [0]."
+ },
+ {
+  "id": "E020",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A infers Hirschsprung disease from biopsy-proven aganglionosis and misses the independent age cutoff. B cites both grounds. Age alone supports B's verdict, regardless of the disease inference or the cited healthy-control criterion."
+ }
+]

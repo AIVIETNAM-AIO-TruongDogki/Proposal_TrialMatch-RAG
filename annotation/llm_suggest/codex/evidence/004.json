@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E041",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites the mother's fracture for a criterion about the patient's own fracture history. The lumbar T-score supports the osteoporosis inclusion criterion and leaves the lower exclusion threshold unresolved. B assumes that being described as white establishes that the patient is ineligible for the Korean cohort."
+ },
+ {
+  "id": "E042",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A gives no citations. B cites the ultrasound, but the absence of an intrauterine gestational sac leaves the presence of an extraovarian adnexal mass unresolved."
+ },
+ {
+  "id": "E043",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A infers diaper habits from a clear diaper area and treats a rash elsewhere as diaper rash, missing the cutaneous pathology exclusion [6]. B cites the documented recurrent rash under [6], which supports ineligibility. Its medication quote does not address phototherapy."
+ },
+ {
+  "id": "E044",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A assumes that a first visit after immigration and no prior treatment rule out earlier PROPEL growth assessments. B cites genetically confirmed achondroplasia, and prior PROPEL participation remains unknown. B's quote about treatment does not address malignancy history."
+ },
+ {
+  "id": "E045",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A treats the secondary Sjogren and non-autoimmune comparison groups as mandatory for a patient who could enter the primary Sjogren cohort. B cites the confirmed diagnosis, and the text leaves the formal diagnostic standard and any exclusions unresolved."
+ },
+ {
+  "id": "E046",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A uses current age as age at optic nerve hypoplasia diagnosis and assumes the patient is outside the already-enrolled group. The text establishes neither point. B gives no citations."
+ },
+ {
+  "id": "E047",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites a skin biopsy showing granulomas, which does not address the required lupus diagnostic criteria or establish that lupus is absent. B supports the age match and leaves the lupus and nephritis requirements unverified."
+ },
+ {
+  "id": "E048",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A treats acute toe inflammation as evidence of active infection and cites a joint Gram stain for systemic fungal infection. B cites the joint aspirate, age, and sex, and leaves the unreported screening requirements unresolved."
+ },
+ {
+  "id": "E049",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A supports the age and sex criteria and acknowledges missing ophthalmologic details. B assumes the reported 50/100 was best spectacle-corrected distance acuity, which the text does not specify. Its quote for the race criterion contains no information about race."
+ },
+ {
+  "id": "E050",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both outputs cite the patient's stated age of 15 and the trial's 18–30 age requirement. The same age limit applies to both cohorts and settles the trial-level verdict."
+ }
+]

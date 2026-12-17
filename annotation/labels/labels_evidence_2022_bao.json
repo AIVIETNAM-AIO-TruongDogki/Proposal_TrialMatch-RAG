@@ -1,0 +1,63 @@
+{
+ "task": "evidence",
+ "year": 2022,
+ "annotator": "bao",
+ "exported_at": "2026-12-17T06:37:04.186Z",
+ "labels": {
+  "E001": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "at": "2026-12-17T04:30:52.214Z"
+  },
+  "E002": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "at": "2026-12-17T04:32:08.734Z"
+  },
+  "E003": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "at": "2026-12-17T04:33:04.745Z"
+  },
+  "E004": {
+   "A": {},
+   "B": {}
+  }
+ }
+}

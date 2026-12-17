@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E011",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both quote verbatim age and gout diagnosis. The tophus criterion is unaddressed, but that is missing information, not a contradiction, so 'not ruled out' is supported and no decisive criterion is missed."
+ },
+ {
+  "id": "E012",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both quote real spans for adenomyosis pain and age. B cites 'does not have pain with intercourse' for postcoital bleeding, which is not about bleeding. The hysterectomy plan versus birth-spacing criterion is vague, not an explicit contradiction."
+ },
+ {
+  "id": "E013",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "All quotes appear verbatim (A drops a trailing comma). The evidence on lateral epicondyle tenderness, duration under 2 years, and topical-only steroid supports 'not ruled out'. No exclusion is explicitly met."
+ },
+ {
+  "id": "E014",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Bilateral absence of the vas deferens means obstructive azoospermia, which fails the trial's non-obstructive requirement. A misses this and attaches the vas deferens finding to cryptorchidism and 'no medical conditions' to medication criteria. B cites the decisive finding correctly."
+ },
+ {
+  "id": "E015",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The patient fits Group 1 (suspected GCA, over 50). A wrongly applies the Group 2 criterion 'free from GCA' and the 'Group 1' header as violations, so its verdict is unsupported and those criteria are mislabelled. B's 'not ruled out' is supported."
+ },
+ {
+  "id": "E016",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A correctly cites age and DMD diagnosis. B bases 'ineligible' on the healthy-group criterion 'no chronic illness' and the 'other than DMD' exclusion, both misapplied, and its reasoning is truncated. The mislabelled criteria drive a wrong verdict."
+ },
+ {
+  "id": "E017",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite current Allopurinol use, which explicitly meets the uric-acid-lowering exclusion, plus the prior gout diagnosis. The quotes are verbatim and the evidence suffices for 'ineligible'."
+ },
+ {
+  "id": "E018",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "The trial targets corneal opacity and the patient has albinism. A infers absence of opacity from fundus findings that never mention the cornea. B marks the corneal-opacity inclusion satisfied using only age and the albinism statement, which mislabels the key criterion."
+ },
+ {
+  "id": "E019",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The inclusion criteria are alternatives joined by 'or'. The patient meets [0]: failed puberty, low testosterone, low GnRH. A's rationale supports eligibility. B declares 'ineligible' from failing the other alternatives [1] and [2] and never cites [0]."
+ },
+ {
+  "id": "E020",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The biopsy shows absence of ganglia, meaning Hirschsprung, which is an explicit exclusion. B also cites the decisive age violation (7 months, trial is 2–16 years). B's misapplication of the healthy-control criterion does not affect the verdict."
+ }
+]

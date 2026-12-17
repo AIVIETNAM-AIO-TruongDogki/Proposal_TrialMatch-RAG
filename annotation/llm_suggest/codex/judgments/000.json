@@ -1,0 +1,155 @@
+[
+ {
+  "id": "J0001",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her symptomatic knee osteoarthritis fits the study. Eligibility for knee replacement and prior knee replacement are unspecified."
+ },
+ {
+  "id": "J0002",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The findings point to asbestos-related pulmonary fibrosis, while the trial targets severe COPD. Pulmonary fibrosis would also explicitly exclude him if he had COPD."
+ },
+ {
+  "id": "J0003",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The presenting lesion is a dorsal wrist mass. The trial treats external genital or perianal warts."
+ },
+ {
+  "id": "J0004",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He has confirmed Duchenne muscular dystrophy. The required nonsense mutation is possible because the vignette gives no sequencing result."
+ },
+ {
+  "id": "J0005",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "Ultrasound shows no intrauterine gestational sac, and the abnormal β-hCG rise raises concern for ectopic pregnancy. Whether she is seeking medical abortion is unclear."
+ },
+ {
+  "id": "J0006",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "He has hemophilia A and is within the age range. Inhibitor status is unspecified, and the reported 40% factor VIII activity has no stated timing relative to replacement therapy."
+ },
+ {
+  "id": "J0007",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He is an adult with reflux and a hiatal hernia demonstrated on barium swallow. Referral for manometry is unspecified."
+ },
+ {
+  "id": "J0008",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "He is seven months old, below the two-year minimum. The biopsy shows absent ganglia, indicating an organic cause of constipation covered by the exclusion."
+ },
+ {
+  "id": "J0009",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Her findings suggest dermatomyositis with swallowing symptoms, which fits the study's connective tissue disease focus. Whether a diagnosis was already established is unclear."
+ },
+ {
+  "id": "J0010",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Asbestos bodies with pulmonary fibrosis and bilateral pleural thickening support the two qualifying findings. The vignette shows no explicit exclusion."
+ },
+ {
+  "id": "J0011",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The vignette describes bleeding in early pregnancy. The study investigates bleeding in intrauterine contraceptive device users, and the vignette provides no indication of device use."
+ },
+ {
+  "id": "J0012",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "She has tinnitus, but documented left sensorineural hearing loss makes the bilateral normal-hearing requirement unlikely to be met. The specific audiometric thresholds are unspecified."
+ },
+ {
+  "id": "J0013",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "He has hemophilia A, but at age 20 he falls below the study's requirement of age above 50."
+ },
+ {
+  "id": "J0014",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   9
+  ],
+  "reason": "The cough-enlarging bulge above the inguinal ligament suggests an inguinal hernia, an explicit exclusion from this trial of sportsman's groin pain."
+ },
+ {
+  "id": "J0015",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His weakness is attributed to diagnosed ALS. The trial studies physical performance in patients with multiple sclerosis."
+ },
+ {
+  "id": "J0016",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The biopsy and diagnosis establish Duchenne muscular dystrophy. The study targets dystroglycanopathies, a different group of muscular dystrophies."
+ },
+ {
+  "id": "J0017",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The mucosal bleeding pattern and low collagen-binding activity suggest von Willebrand disease. The study covers specified rare deficiencies, and the low factor VIII result alone does not establish combined factor V and VIII deficiency."
+ },
+ {
+  "id": "J0018",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her conductive hearing loss accompanies a perforated tympanic membrane and a pearly middle-ear mass. The study targets hearing loss in patients with osteogenesis imperfecta."
+ },
+ {
+  "id": "J0019",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her skin lesions accompany granulomas and hilar lymphadenopathy, and she takes no medications. The study investigates skin lesions in patients receiving subcutaneous anticoagulants."
+ },
+ {
+  "id": "J0020",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "She presents with early pregnancy bleeding, but ultrasound shows no intrauterine gestational sac. The trial requires an intrauterine pregnancy visible on ultrasound."
+ }
+]

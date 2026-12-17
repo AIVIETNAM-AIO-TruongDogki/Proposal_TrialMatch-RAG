@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E031",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A's ineligible verdict rests on [8] alcohol abuse, but the text only says he drinks occasionally and has recently drunk more. Abuse is inferred, so [8] is mislabelled. B cites the ET diagnosis and the bilateral tremor; its not-ruled-out verdict fits the text."
+ },
+ {
+  "id": "E032",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The patient has tinnitus ('ringing in her right ear') and recurrent episodes, which match exclusion [22] (prior tinnitus) and [8] (similar prior events). A cites only age and misses both. B cites the tinnitus quote for [22]; whether present tinnitus counts as 'prior' is mildly debatable."
+ },
+ {
+  "id": "E033",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The patient is an infant and the trial is for adult pregnant women. Both outputs correctly cite age [0]. A labels exclusion [7] (under 18) as 'satisfied', which is a mislabel, and its reasoning is truncated. B labels [0] and [7] consistently."
+ },
+ {
+  "id": "E034",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the pain-duration criterion [0] correctly. The timing of the prior PT and OTC treatment [7] is not stated, so it is missing information, not a violation. B's [7] reasoning is self-contradictory and truncated but does not change the verdict."
+ },
+ {
+  "id": "E035",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites no evidence at all; quote_exists and quote_relevant are 'yes' only vacuously. B treats the text's silence about NTUH treatment as a violation, which breaks the missing-information rule. B's quote 'routine checkup' does not speak to where she was treated."
+ },
+ {
+  "id": "E036",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The trial requires disseminated Lyme [4]. The patient has only a 3-day erythema migrans and is otherwise healthy, which points to early localized disease. B cites this correctly. A cites only age and misses the disseminated-disease requirement."
+ },
+ {
+  "id": "E037",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "This is a control arm that requires no history of rosacea [2]. A misses [2]. B cites [2] correctly but quotes only 'facial redness', not the papules, pustules and telangiectasias. The word rosacea never appears in the text, so the diagnosis is inferred."
+ },
+ {
+  "id": "E038",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The patient has no type 1 diabetes ('no other medical conditions'), so inclusion [0] is clearly not met. A does not cite [0] and relies only on the glucocorticoid exclusion [4]. B cites both [0] and [4]."
+ },
+ {
+  "id": "E039",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A 7-year-old girl does not fit a trial for adult first-time mothers. A attaches 'A 7-year-old girl' to the gestation criterion [2] instead of mother/age [0]/[1]; the age evidence still justifies the verdict. B cites nothing and misses the mismatch."
+ },
+ {
+  "id": "E040",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "No criterion is explicitly contradicted. Erosion, swollen joints and RF/CCP status are not reported. A's many exclusion checks cite verbatim text. B maps 'moderately severe' to NRS≥4, a reasonable reading. Both not-ruled-out verdicts are supported."
+ }
+]

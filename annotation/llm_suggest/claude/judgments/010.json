@@ -1,0 +1,195 @@
+[
+ {
+  "id": "J0201",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Ten weeks after last period, positive and abnormally rising β-hCG, no gestational sac in the uterus. Vital signs normal, so no hemodynamic instability. Fits this suspected-ectopic pregnancy trial."
+ },
+ {
+  "id": "J0202",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "reason": "COVID matches, but the trial needs ICU admission with severe respiratory failure and fever >38°C. Patient has mild illness, normal vital signs and temperature 37.9°C, with no oxygen or ventilation need."
+ },
+ {
+  "id": "J0203",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   3,
+   10,
+   14
+  ],
+  "reason": "Findings (erythema, telangiectasias, sun-triggered papules and pustules) describe rosacea, not perimenstrual acne. X is also defensible via [10]/[14], and an IUD is not on the accepted birth-control list."
+ },
+ {
+  "id": "J0204",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   3
+  ],
+  "reason": "Primary Sjögren's with dry eyes and mouth matches. But she is 40, has had 2 vaginal deliveries and no surgery, so she has childbearing potential, which [3] excludes."
+ },
+ {
+  "id": "J0205",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Oculocutaneous albinism matches the condition, but the patient is 4 years old and the trial requires age 12 or older."
+ },
+ {
+  "id": "J0206",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Trial is for children with corneal opacity. The patient has oculocutaneous albinism and no corneal opacity is described."
+ },
+ {
+  "id": "J0207",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Clinical tennis elbow with symptoms for over a year matches, but the patient is 17 and the trial requires age 35–60."
+ },
+ {
+  "id": "J0208",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Gastric diffuse-type adenocarcinoma with signet ring cells, age 63, no prior treatment. Stage, resectability and labs are not reported, which counts as possibly met."
+ },
+ {
+  "id": "J0209",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Findings suggest a Zenker diverticulum, not esophageal cancer or Barrett's. The trial targets early cancer or dysplasia; non-cancer gastroscopy controls make X/E arguable."
+ },
+ {
+  "id": "J0210",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Pleural effusion with nodular pleural thickening needing aspiration and biopsy fits the inclusion. The biopsy already suggests mesothelioma, so 'undiagnosed' is debatable."
+ },
+ {
+  "id": "J0211",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "Trial is for Barrett's esophagus or intestinal metaplasia. The patient has an upper-esophageal outpouching (Zenker diverticulum) with no Barrett's."
+ },
+ {
+  "id": "J0212",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Dorsal wrist ganglion is a listed condition and age 19 is above 18. Planned surgery is not stated (counts as possibly met); no exclusions apply."
+ },
+ {
+  "id": "J0213",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Adult with a positive COVID PCR, which meets inclusion. Male, so the pregnancy exclusion does not apply."
+ },
+ {
+  "id": "J0214",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Diabetic patient with hearing loss meets the trial's only inclusion. No otologic surgery and no wax or foreign body. The cholesteatoma is not an exclusion, but N is arguable."
+ },
+ {
+  "id": "J0215",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Child with suspected sting, hypotension, tachycardia, hives and wheezing meets anaphylaxis criteria. The trial accepts all ages; no medication reaction or angioedema."
+ },
+ {
+  "id": "J0216",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   17
+  ],
+  "reason": "Trial is for undiagnosed sicca patients and excludes anyone previously diagnosed with Sjögren's. The patient has confirmed Sjögren disease."
+ },
+ {
+  "id": "J0217",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "Urticarial plaques are present, but the trial is for adults only and excludes severe anaphylaxis. The patient is a 7-year-old with anaphylaxis."
+ },
+ {
+  "id": "J0218",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Adult with confirmed COVID, cough and fever, a plausible pneumonia suspect. A CT referral is not stated (counts as possibly met); no implants or pregnancy."
+ },
+ {
+  "id": "J0219",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Trial is for cyclic mastalgia. The patient has dysmenorrhea from adenomyosis and no breast pain."
+ },
+ {
+  "id": "J0220",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "Lyme disease matches, but the trial requires disseminated disease (neuro, arthritis, acrodermatitis). The patient has early localized erythema migrans only."
+ }
+]

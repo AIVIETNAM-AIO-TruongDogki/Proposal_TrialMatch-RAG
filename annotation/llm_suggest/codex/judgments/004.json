@@ -1,0 +1,179 @@
+[
+ {
+  "id": "J0081",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The endoscopy shows gastric adenocarcinoma, which meets the stated cancer criterion. The stage and hospital are unspecified."
+ },
+ {
+  "id": "J0082",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Her post-extraction bleeding is relevant to the study procedure. She takes no medications, so she fails the dual antiplatelet therapy requirement."
+ },
+ {
+  "id": "J0083",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   3
+  ],
+  "reason": "His symptomatic heartburn and acid reflux meet the exclusion for symptoms indicative of GERD."
+ },
+ {
+  "id": "J0084",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The weakness, eyelid rash, and muscle biopsy point to dermatomyositis. The study examines neuromuscular function in rheumatoid arthritis and healthy controls."
+ },
+ {
+  "id": "J0085",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   9
+  ],
+  "reason": "He has Alzheimer's disease and type 2 diabetes, which fits the broad chronic endocrine exclusion. The separate major-disease criterion specifies uncontrolled diabetes, and his level of control is unspecified."
+ },
+ {
+  "id": "J0086",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The loss of the red reflex and worsening vision suggest cataracts. The trial follows a cohort studied for age-related macular degeneration."
+ },
+ {
+  "id": "J0087",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "The patient is undergoing evaluation for suspected cauda equina syndrome. The trial treats persistent pain attributed to failed back surgery."
+ },
+ {
+  "id": "J0088",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Night-driving difficulty overlaps with the study outcome. The loss of the red reflex suggests cataracts, and the study requires age-related macular degeneration."
+ },
+ {
+  "id": "J0089",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Daytime sleep attacks and rapid REM onset suggest narcolepsy. The study treats sleep disturbances in patients with relapsing-remitting multiple sclerosis."
+ },
+ {
+  "id": "J0090",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "The lung specimen contains asbestos bodies, supporting asbestos-related fibrosis. The trial requires systemic sclerosis."
+ },
+ {
+  "id": "J0091",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The solitary, transilluminating wrist mass suggests a ganglion cyst. The trial targets lipedema above the knee or nodular Dercum's disease."
+ },
+ {
+  "id": "J0092",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His rash is consistent with atopic dermatitis, the condition studied. The vaccine study is designed for adults, and he is two years old."
+ },
+ {
+  "id": "J0093",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   5
+  ],
+  "reason": "The patient has fragile X syndrome, and the study accepts minors with representative consent. Prior molecular testing at the specified laboratory is unreported."
+ },
+ {
+  "id": "J0094",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "She has confirmed Sjogren's disease and dry mouth, matching the study population. Prior screening participation and individual classification test results are unspecified."
+ },
+ {
+  "id": "J0095",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "His reflux and upper abdominal symptoms fit the endoscopy study, which also considers hiatal hernia. Presentation to the specified endoscopy unit is unreported."
+ },
+ {
+  "id": "J0096",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   10
+  ],
+  "reason": "He has Alzheimer's disease and type 2 diabetes, which fits the broad chronic endocrine exclusion. The separate major-disease criterion specifies uncontrolled diabetes, and his level of control is unspecified."
+ },
+ {
+  "id": "J0097",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "His radiating low back pain fits the study's symptom target. Suspected cauda equina syndrome raises uncertainty about the match. Pain duration, qualifying imaging, and prior injections are unspecified."
+ },
+ {
+  "id": "J0098",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "His findings suggest hypertrophic cardiomyopathy. He is 23, and the study reviews records from patients evaluated at age 21 or younger. His age at any qualifying evaluation is unreported."
+ },
+ {
+  "id": "J0099",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The fed bioequivalence study recruits healthy volunteers. She has recurrent mucosal bleeding and abnormal coagulation results."
+ },
+ {
+  "id": "J0100",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The fasting bioequivalence study recruits healthy volunteers. She has recurrent mucosal bleeding and abnormal coagulation results."
+ }
+]

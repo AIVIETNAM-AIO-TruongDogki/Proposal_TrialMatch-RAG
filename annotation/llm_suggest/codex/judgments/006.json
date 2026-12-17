@@ -1,0 +1,151 @@
+[
+ {
+  "id": "J0121",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The leg papules, oral lesions, and sawtooth rete ridges suggest lichen planus. The trial studies erosive pustular dermatosis of the leg."
+ },
+ {
+  "id": "J0122",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Duchenne muscular dystrophy is confirmed. The mutation subtype, age at symptom onset, and corticosteroid history are unspecified."
+ },
+ {
+  "id": "J0123",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Sudden raised plaques, hypotension, and wheezing after a suspected sting suggest anaphylaxis. The registry covers specified severe cutaneous adverse reactions."
+ },
+ {
+  "id": "J0124",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The presentation concerns a current pregnancy of unknown location. The study recruits patients with recurrent pregnancy loss between pregnancies and explicitly excludes current pregnancy."
+ },
+ {
+  "id": "J0125",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He has Alzheimer disease with memory complaints and meets the age requirement. The consultation site and insurance details are unspecified."
+ },
+ {
+  "id": "J0126",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The recurrent itchy rash fits atopic dermatitis, and he meets the age range. The rash could be milder than the required severity, and the varicella vaccination date is unspecified."
+ },
+ {
+  "id": "J0127",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He is an adult with current fever, muscle aches, and a positive COVID-19 PCR result."
+ },
+ {
+  "id": "J0128",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   3
+  ],
+  "reason": "Exertional syncope, a harsh systolic murmur, and asymmetric septal hypertrophy strongly suggest an alternative cardiac cause, although the vignette leaves causation unconfirmed."
+ },
+ {
+  "id": "J0129",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "The recurrent itchy rash suggests atopic dermatitis, which plausibly falls under the trial's allergic disease exclusion."
+ },
+ {
+  "id": "J0130",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "He fits the age range and the fragile X population. The record reports cytogenetic findings, leaving the required molecular documentation unclear."
+ },
+ {
+  "id": "J0131",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "His rash is consistent with atopic dermatitis, but he is two years old and the trial requires adults."
+ },
+ {
+  "id": "J0132",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He is an eight-year-old boy with biopsy-confirmed Duchenne muscular dystrophy. Cardiac screening results are unspecified."
+ },
+ {
+  "id": "J0133",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The lung findings support asbestos-related fibrosis. The study recruits patients presenting with COVID-19 symptoms and explicitly excludes interstitial lung disease at presentation."
+ },
+ {
+  "id": "J0134",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her daytime sleep attacks and rapid REM onset suggest narcolepsy. The study addresses sleep disturbance in adults aged 55 or older with probable Alzheimer disease."
+ },
+ {
+  "id": "J0135",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He is an adult with crystal-confirmed gout in the first metatarsophalangeal joint. Nationality and prior attendance at the specified clinic are unspecified."
+ },
+ {
+  "id": "J0136",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The visit centers on suspected cauda equina syndrome. The trial targets chronic function-limiting low back pain, and the duration of his back pain is unspecified."
+ },
+ {
+  "id": "J0137",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Hilar lymphadenopathy, elevated ACE, and noncaseating granulomas point to sarcoidosis. The trial treats non-Hodgkin lymphoma."
+ },
+ {
+  "id": "J0138",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1,
+   5
+  ],
+  "reason": "His symptoms fit lateral epicondylitis, but the elbow pain has lasted several months, exceeding the 12-week limit."
+ },
+ {
+  "id": "J0139",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her presentation suggests narcolepsy in an outpatient setting. The trial studies delirium prevention in hospitalized adults aged 65 or older."
+ },
+ {
+  "id": "J0140",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He is 51, is homozygous for C282Y, and has ferritin of 550 µg/L with transferrin saturation of 55%. The vignette describes no exclusion."
+ }
+]

@@ -6,7 +6,7 @@
 #
 #   nohup bash scripts/auto_resume.sh > logs/auto_resume.log 2>&1 &
 cd "$(dirname "$0")/.."
-INTERVAL=${INTERVAL:-600}
+INTERVAL=${INTERVAL:-40}
 while [ ! -f results/_s4_vs_s5.2023.json ]; do
   if PYTHONPATH=. .venv/bin/python - <<'PY' 2>/dev/null
 import sys

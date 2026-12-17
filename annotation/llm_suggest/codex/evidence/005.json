@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E051",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A infers presbyopia from age alone. B correctly applies the minimum age and pregnancy or nursing criteria. The remaining criteria are unresolved, with no explicit disqualifier in the text."
+ },
+ {
+  "id": "E052",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the patient's age of 31 and the requirement to be under 18. A's assumptions about the location and timing of Lyme exposure are immaterial to the verdict."
+ },
+ {
+  "id": "E053",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Age and menstrual history support the age and menopausal criterion. B overstates what the diagnosis and negative pregnancy test establish about imaging and the other reproductive exclusions. Those unknowns still leave the patient not ruled out."
+ },
+ {
+  "id": "E054",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A overstates the documented CT protocol, but that uncertainty does not rule the patient out. B treats the biopsy description as confirmation of a known cause of the effusion. The patient text gives findings without a confirmed cause."
+ },
+ {
+  "id": "E055",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the decisive age mismatch: 17 versus a minimum of 18. B attaches unrelated quotes to workers' compensation and recent research participation. Its eczema claim also assumes an injection-site location, which the age-based verdict does not require."
+ },
+ {
+  "id": "E056",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites the relevant diagnosis and sex. B infers current childbearing potential from age, sexual activity, and prior births. The text leaves current childbearing potential unresolved, so this exclusion does not settle the verdict."
+ },
+ {
+  "id": "E057",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The text confirms Addison disease and glucocorticoid replacement, with the specific drug unknown. A treats that unknown as a violation. B marks cortisone acetate use as satisfied without support, but its not-ruled-out verdict holds with the drug unspecified."
+ },
+ {
+  "id": "E058",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "A treats adult age and sex as sufficient for healthy-volunteer status despite exertional syncope and abnormal echocardiography. B cites the echocardiogram, but its evidence leaves the safety or study-interference qualifier unestablished. The healthy-volunteer requirement independently rules the patient out."
+ },
+ {
+  "id": "E059",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Neither output provides quoted evidence, so existence and relevance have no counterexamples, and the verdicts lack quoted support. B identifies missing screening information. The patient text gives no decisive contradiction."
+ },
+ {
+  "id": "E060",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A reverses the written exclusion for more than seven days since active bleeding and misses the severity requirement. B cites 40% FVIII activity, which falls in the trial summary's mild range and fails the severe-disease requirement."
+ }
+]

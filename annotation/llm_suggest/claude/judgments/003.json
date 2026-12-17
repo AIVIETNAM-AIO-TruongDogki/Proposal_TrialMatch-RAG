@@ -1,0 +1,175 @@
+[
+ {
+  "id": "J0061",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has a dorsal wrist ganglion-like mass; trial is for genital/anal warts. Wrong condition."
+ },
+ {
+  "id": "J0062",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Labs suggest von Willebrand disease, not HHT. She is neither an HHT patient nor a healthy normal control, so the trial population does not fit."
+ },
+ {
+  "id": "J0063",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   2,
+   6
+  ],
+  "reason": "Diffuse-type signet-ring gastric adenocarcinoma could be a malignant stomach lesion of suspected hereditary cause. Family history and germline status are not stated, which counts as missing. Age 63 is fine."
+ },
+ {
+  "id": "J0064",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "Erythema trial excludes more than 2 facial inflammatory lesions; patient has multiple papules and pustules (papulopustular rosacea). [4] >2 inflammatory lesions"
+ },
+ {
+  "id": "J0065",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "2-year-old with a recurrent itchy rash since infancy on cheeks, trunk and arms fits atopic dermatitis; age 1-18 is met. Residence and site diagnosis are not stated; no exclusions apply."
+ },
+ {
+  "id": "J0066",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "PCR-positive COVID with at least 5 listed symptoms (fever, chills, cough, fatigue, body aches) starting 3 days ago. No severe symptoms; Tylenol is allowed."
+ },
+ {
+  "id": "J0067",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   1,
+   2
+  ],
+  "reason": "Suspected cauda equina syndrome, not lumbar spinal stenosis with neurogenic claudication. Pain worsens with flexion rather than being relieved by it, and there is no MRI-confirmed stenosis."
+ },
+ {
+  "id": "J0068",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   10,
+   1
+  ],
+  "reason": "45,XO Turner syndrome is an established genetic diagnosis explaining the short stature. [10] known genetic cause; height at 5th percentile is also not below -2 SDS [1]."
+ },
+ {
+  "id": "J0069",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "41-year-old with papulopustular rosacea, erythema and telangiectasia, using an IUD (acceptable contraception). Lesion count and severity scores are not stated; no exclusion clearly applies."
+ },
+ {
+  "id": "J0070",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "ALS patient already on riluzole 50 mg BID; trial excludes previous riluzole treatment. [4] prior riluzole"
+ },
+ {
+  "id": "J0071",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Biopsy (epithelioid cells, long microvilli) indicates mesothelioma, not NSCLC. The trial requires malignant pleural effusion from NSCLC; the disease only partly matches."
+ },
+ {
+  "id": "J0072",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   8
+  ],
+  "reason": "Healthy-volunteer bioequivalence study; patient has a symptomatic bleeding disorder (likely von Willebrand disease)."
+ },
+ {
+  "id": "J0073",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   2,
+   32
+  ],
+  "reason": "Knee pain, but age 66 is outside 18-45 [0] and X-ray shows osteoarthritis [2][32]. Trial targets patellofemoral chondromalacia, not OA, so N is also defensible."
+ },
+ {
+  "id": "J0074",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   3
+  ],
+  "reason": "Achondroplasia matches, but the trial enrols adults only and excludes minors under 18. [3] patient is 3 years old"
+ },
+ {
+  "id": "J0075",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1,
+   8
+  ],
+  "reason": "Osteoporosis screening for hospitalized women. Patient is an outpatient at a routine checkup [1] and already had recent densitometry confirming osteoporosis [8]."
+ },
+ {
+  "id": "J0076",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Gastric adenocarcinoma patient; trial is for Barrett's esophagus after sleeve gastrectomy. Wrong condition and population."
+ },
+ {
+  "id": "J0077",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   5
+  ],
+  "reason": "Likely ectopic pregnancy, not abnormal uterine bleeding workup for hyperplasia. Pregnancy is excluded and age 32 is under 35."
+ },
+ {
+  "id": "J0078",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Tinnitus with sensorineural hearing loss and postmenopausal status fit. THI grade unknown. Picture suggests Meniere's disease and tinnitus is only occasional, so a 'diagnosed tinnitus' match is uncertain."
+ },
+ {
+  "id": "J0079",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Trial is for Graves' disease receiving radioactive iodine; patient has hypothyroidism and Meniere-like symptoms. Wrong condition."
+ },
+ {
+  "id": "J0080",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Documented chronic asbestos exposure (former construction worker) with pleural thickening. Exposure timing and Ontario residence are not stated; no prior cancer."
+ }
+]

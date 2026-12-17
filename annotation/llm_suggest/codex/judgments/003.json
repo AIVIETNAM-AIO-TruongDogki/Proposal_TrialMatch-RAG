@@ -1,0 +1,160 @@
+[
+ {
+  "id": "J0061",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The patient has a transilluminating dorsal wrist mass. The trial enrolls patients with genital or anal warts."
+ },
+ {
+  "id": "J0062",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The mucosal bleeding, family history, and coagulation findings suggest von Willebrand disease. The study enrolls patients with hereditary hemorrhagic telangiectasia and healthy controls."
+ },
+ {
+  "id": "J0063",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Diffuse signet-ring gastric adenocarcinoma fits the study's provision for lesions of suspected hereditary origin. The study permits enrollment on suspicion."
+ },
+ {
+  "id": "J0064",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "Inflammatory papules and pustules across the forehead, cheeks, and nose exceed the two-lesion limit."
+ },
+ {
+  "id": "J0065",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The recurrent itchy rash since infancy is consistent with atopic dermatitis, and he meets the age range. The diagnosing clinic and county of residence are unspecified."
+ },
+ {
+  "id": "J0066",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "PCR confirms COVID-19. He has five qualifying symptoms within four days: fever, cough, fatigue, body aches, and chills."
+ },
+ {
+  "id": "J0067",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "His radiating pain worsens with flexion, while the study requires leg pain relieved by flexion or sitting. The suspected cauda equina syndrome also makes the condition match uncertain."
+ },
+ {
+  "id": "J0068",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   10
+  ],
+  "reason": "The 45,X karyotype establishes Turner syndrome, a known genetic explanation for her growth abnormality."
+ },
+ {
+  "id": "J0069",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Facial papules, pustules, erythema, and telangiectasia fit rosacea. The exact lesion count and severity grades are unspecified, and the trial accepts an IUD."
+ },
+ {
+  "id": "J0070",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "He already takes riluzole for ALS, and previous riluzole treatment is an exclusion."
+ },
+ {
+  "id": "J0071",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The pleural effusion fits the study's presenting complication, but the pleural biopsy with very long microvilli favors mesothelioma. The trial targets effusions caused by non-small-cell lung cancer."
+ },
+ {
+  "id": "J0072",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "This bioequivalence study enrolls healthy volunteers. She has active bleeding, a recurrent bleeding history, and abnormal coagulation findings."
+ },
+ {
+  "id": "J0073",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "Knee pain with stairs overlaps with the study population, but she is 66 and the radiographs show osteoarthritic changes. The trial requires age 18–45 and radiographs without osteoarthritis."
+ },
+ {
+  "id": "J0074",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   3
+  ],
+  "reason": "She has confirmed achondroplasia, the study's target condition, but is three years old and the study excludes anyone under 18."
+ },
+ {
+  "id": "J0075",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   8
+  ],
+  "reason": "The current workup includes bone densitometry, and the study excludes anyone who underwent densitometry within the past three years."
+ },
+ {
+  "id": "J0076",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He has diffuse gastric adenocarcinoma. The study evaluates Barrett's esophagus during long-term follow-up after sleeve gastrectomy."
+ },
+ {
+  "id": "J0077",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   5
+  ],
+  "reason": "She presents with vaginal spotting at age 32, below the trial's age cutoff. The rising β-hCG after a missed period also supports pregnancy, an exclusion."
+ },
+ {
+  "id": "J0078",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She reports tinnitus and has documented sensorineural hearing loss. The criteria permit postmenopausal women, and the tinnitus severity grade and lidocaine response are unspecified."
+ },
+ {
+  "id": "J0079",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She is already taking levothyroxine for hypothyroidism. The trial enrolls patients with Graves' disease who are scheduled for radioactive iodine ablation."
+ },
+ {
+  "id": "J0080",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His documented prior asbestos exposure fits the screening population. Exposure timing and Ontario residency are unspecified."
+ }
+]

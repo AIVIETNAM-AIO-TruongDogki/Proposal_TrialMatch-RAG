@@ -1,0 +1,1987 @@
+{
+ "task": "evidence",
+ "year": 2022,
+ "annotator": "llm-consensus+neon",
+ "labels": {
+  "E001": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "at": "2026-12-17T04:30:52.214Z",
+   "source": "human"
+  },
+  "E002": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "at": "2026-12-17T04:32:08.734Z",
+   "source": "human"
+  },
+  "E003": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "at": "2026-12-17T04:33:04.745Z",
+   "source": "human"
+  },
+  "E004": {
+   "A": {},
+   "B": {},
+   "source": "human"
+  },
+  "E005": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.decisive_missed"
+   ]
+  },
+  "E006": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E007": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed",
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E008": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E009": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E010": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.unstated_inference",
+    "A.decisive_missed"
+   ]
+  },
+  "E011": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E012": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E013": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E014": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.unstated_inference"
+   ]
+  },
+  "E015": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.unstated_inference"
+   ]
+  },
+  "E016": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.quote_relevant",
+    "B.unstated_inference"
+   ]
+  },
+  "E017": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E018": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "B.quote_sufficient",
+    "B.unstated_inference",
+    "B.decisive_missed"
+   ]
+  },
+  "E019": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.unstated_inference"
+   ]
+  },
+  "E020": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.unstated_inference",
+    "A.decisive_missed"
+   ]
+  },
+  "E021": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E022": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.decisive_missed",
+    "B.decisive_missed"
+   ]
+  },
+  "E023": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed",
+    "B.decisive_missed"
+   ]
+  },
+  "E024": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed",
+    "B.quote_sufficient",
+    "B.unstated_inference"
+   ]
+  },
+  "E025": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.unstated_inference",
+    "B.decisive_missed"
+   ]
+  },
+  "E026": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.decisive_missed"
+   ]
+  },
+  "E027": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient"
+   ]
+  },
+  "E028": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E029": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed",
+    "B.decisive_missed"
+   ]
+  },
+  "E030": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E031": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "A.decisive_missed"
+   ]
+  },
+  "E032": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed",
+    "B.quote_sufficient",
+    "B.unstated_inference"
+   ]
+  },
+  "E033": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.decisive_missed"
+   ]
+  },
+  "E034": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E035": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E036": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E037": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed"
+   ]
+  },
+  "E038": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E039": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient"
+   ]
+  },
+  "E040": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant"
+   ]
+  },
+  "E041": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "A.quote_sufficient",
+    "A.decisive_missed",
+    "B.quote_sufficient",
+    "B.unstated_inference"
+   ]
+  },
+  "E042": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E043": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.quote_relevant"
+   ]
+  },
+  "E044": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E045": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed"
+   ]
+  },
+  "E046": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.unstated_inference",
+    "B.decisive_missed"
+   ]
+  },
+  "E047": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "A.quote_sufficient",
+    "A.unstated_inference",
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E048": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed"
+   ]
+  },
+  "E049": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.decisive_missed",
+    "B.quote_relevant",
+    "B.quote_sufficient",
+    "B.unstated_inference"
+   ]
+  },
+  "E050": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E051": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E052": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E053": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E054": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.decisive_missed",
+    "B.quote_sufficient"
+   ]
+  },
+  "E055": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E056": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.decisive_missed"
+   ]
+  },
+  "E057": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E058": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.quote_sufficient",
+    "B.unstated_inference",
+    "B.decisive_missed"
+   ]
+  },
+  "E059": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E060": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E061": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.quote_relevant"
+   ]
+  },
+  "E062": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed",
+    "B.quote_sufficient"
+   ]
+  },
+  "E063": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant"
+   ]
+  },
+  "E064": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E065": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E066": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.decisive_missed",
+    "B.quote_sufficient",
+    "B.unstated_inference"
+   ]
+  },
+  "E067": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed",
+    "B.quote_relevant",
+    "B.quote_sufficient"
+   ]
+  },
+  "E068": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.unstated_inference",
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E069": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "A.decisive_missed",
+    "B.decisive_missed"
+   ]
+  },
+  "E070": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.unstated_inference"
+   ]
+  },
+  "E071": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E072": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_exists",
+    "B.quote_exists"
+   ]
+  },
+  "E073": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant"
+   ]
+  },
+  "E074": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E075": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E076": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E077": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E078": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E079": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E080": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E081": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "A.quote_sufficient",
+    "A.decisive_missed",
+    "B.quote_relevant",
+    "B.unstated_inference"
+   ]
+  },
+  "E082": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E083": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.decisive_missed",
+    "B.decisive_missed"
+   ]
+  },
+  "E084": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E085": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "A.unstated_inference",
+    "B.decisive_missed"
+   ]
+  },
+  "E086": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "A.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E087": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.quote_sufficient"
+   ]
+  },
+  "E088": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E089": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant"
+   ]
+  },
+  "E090": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  },
+  "E091": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant"
+   ]
+  },
+  "E092": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant",
+    "A.quote_sufficient",
+    "A.decisive_missed",
+    "B.quote_relevant",
+    "B.unstated_inference",
+    "B.decisive_missed"
+   ]
+  },
+  "E093": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E094": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E095": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.quote_relevant"
+   ]
+  },
+  "E096": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "yes",
+    "decisive_missed": "yes"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "A.unstated_inference"
+   ]
+  },
+  "E097": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E098": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "no",
+    "unstated_inference": "no",
+    "decisive_missed": "yes"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "no",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E099": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": []
+  },
+  "E100": {
+   "A": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "no",
+    "decisive_missed": "no"
+   },
+   "B": {
+    "quote_exists": "yes",
+    "quote_relevant": "yes",
+    "quote_sufficient": "yes",
+    "unstated_inference": "yes",
+    "decisive_missed": "no"
+   },
+   "source": "llm",
+   "tiebreak": [
+    "B.quote_sufficient",
+    "B.decisive_missed"
+   ]
+  }
+ }
+}

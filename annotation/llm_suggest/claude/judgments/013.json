@@ -1,0 +1,37 @@
+[
+ {
+  "id": "J0261",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Trial covers GERD and hiatal hernia surgery. The patient has reflux and a hiatal hernia with a third of the stomach herniated, which likely meets repair criteria. GERD documentation by endoscopy or monitoring is not stated. No exclusions apply."
+ },
+ {
+  "id": "J0262",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   3,
+   4
+  ],
+  "reason": "8-year-old boy with biopsy-confirmed DMD and proximal weakness. Nonsense mutation status, CK and 6-minute-walk distance are not stated, so they count as possibly met. Male and age ≥5 are met. No exclusion is stated."
+ },
+ {
+  "id": "J0263",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Trial is for perioperative immediate hypersensitivity. The patient has anaphylaxis after an insect sting, not in a perioperative setting."
+ },
+ {
+  "id": "J0264",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Contraception trial in healthy women. The patient has lichen planus and does not seek contraception, so the trial is unrelated to her condition. She fits the demographics, so X is defensible."
+ }
+]

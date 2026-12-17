@@ -163,6 +163,25 @@ function outputBox(item, key) {
   return box;
 }
 
+function suggestBox(item) {
+  const g = item.suggest;
+  if (!g || !Object.keys(g).length) return "";
+  const box = el("div", { class: "out" }, el("h3", {},
+    "LLM suggestions (not labels — decide yourself)" + (g.agree === false ? " · MODELS DISAGREE" : "")));
+  for (const m of ["codex", "claude"]) {
+    const x = g[m]; if (!x) continue;
+    let head;
+    if (set.task === "judgments") head = `${m}: ${x.label}${x.uncertain ? " (uncertain)" : ""}` +
+      (x.deciding_criteria && x.deciding_criteria.length ? ` · criteria ${x.deciding_criteria.join(", ")}` : "");
+    else head = `${m}: ` + ["A", "B"].map((o) => o + " " + AUDIT_CHECKS.map(([k]) =>
+      (x[o] || {})[k] === "yes" ? "Y" : (x[o] || {})[k] === "no" ? "n" : "?").join("")).join(" · ");
+    box.append(el("div", {}, el("b", {}, head)), el("div", { class: "muted" }, x.reason || ""));
+  }
+  if (set.task === "evidence") box.append(el("div", { class: "muted" },
+    "Order of Y/n: exists, relevant, sufficient, unstated inference, decisive missed"));
+  return box;
+}
+
 function updatePos() {
   const done = set.items.filter(isDone).length;
   $("#pos").textContent = `${i + 1} / ${set.items.length} · ${set.items[i].id} · labelled ${done}`;
@@ -177,6 +196,7 @@ function render() {
          el("h2", {}, "Note (optional)"),
          el("textarea", { oninput: (ev) => { labels[item.id].note = ev.target.value; save(); } },
             (labels[item.id] || {}).note || "")]));
+  left.append(suggestBox(item));
   const right = el("section", {}, ...trialPane(item.trial));
   $("#main").replaceChildren(left, right);
   updatePos();

@@ -1,0 +1,190 @@
+[
+ {
+  "id": "J0021",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "Essential tremor of the upper limbs at age 60 meets [0], and he has no other conditions. He drinks alcohol, but [2] only requires a 24-hour washout before the study day, which he could meet."
+ },
+ {
+  "id": "J0022",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1,
+   3
+  ],
+  "reason": "Known gout with a swollen first MTP joint meets [0] and [1]. The joint was just aspirated; the summary excludes recent aspiration, but criterion [3] lists only injection."
+ },
+ {
+  "id": "J0023",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   8
+  ],
+  "reason": "The trial enrols healthy term neonates to set normal values. This patient is a 4-year-old with oculocutaneous albinism, a known ocular disorder, so he is the wrong population."
+ },
+ {
+  "id": "J0024",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Diagnosed ALS with limb onset, already on riluzole. FVC and severity are not stated, so they count as possibly met. No exclusion applies."
+ },
+ {
+  "id": "J0025",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1,
+   4
+  ],
+  "reason": "The biopsy confirms Hirschsprung disease, the trial's condition, but the patient is 7 months old and the trial requires newborn to 3 months ([1]); [4] excludes children over 3 months."
+ },
+ {
+  "id": "J0026",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   7
+  ],
+  "reason": "Radicular LBP with a positive leg-raise sign fits the trial. However, perianal pinprick gives no anal contraction and cauda equina is suspected, which suggests saddle anesthesia [7]. The 6-week duration is not stated."
+ },
+ {
+  "id": "J0027",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "The trial uses healthy volunteers without platelet or coagulation disorders. The patient has a bleeding disorder that looks like von Willebrand disease. She could also be scored X on [1]."
+ },
+ {
+  "id": "J0028",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   2,
+   5
+  ],
+  "reason": "Despite the haemophilia conditions, the criteria describe healthy male volunteers with no bleeding history. The patient is a woman with a personal and family bleeding disorder."
+ },
+ {
+  "id": "J0029",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "ALS with limb (spinal) onset about 1 year ago, which fits the recently diagnosed group. No family history is stated and there is no bulbar onset. No exclusions apply."
+ },
+ {
+  "id": "J0030",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The patient has a dorsal wrist ganglion cyst and the trial treats palmoplantar warts. Different condition."
+ },
+ {
+  "id": "J0031",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The presentation (erythema, telangiectasias, flushing with sun) is rosacea, not acne vulgaris. The trial is for moderate acne vulgaris."
+ },
+ {
+  "id": "J0032",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The trial is a retrospective study of children with cryptorchidism found to have vas or epididymal anomalies during surgery. The patient is an adult with CBAVD and suspected CF, with no cryptorchidism."
+ },
+ {
+  "id": "J0033",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   10
+  ],
+  "reason": "He is over 50 with epigastric discomfort, a plausible candidate for the gastric preneoplasia endoscopy study. But he already has a diagnosed gastric adenocarcinoma, which falls under the stomach cancer exclusion [10]."
+ },
+ {
+  "id": "J0034",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   1,
+   6
+  ],
+  "reason": "Alzheimer disease at age 70 meets the age criterion. Cohort membership, farming background, residence and handedness are not stated. Dementia severity is unclear but probably not severe."
+ },
+ {
+  "id": "J0035",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   3,
+   4,
+   16
+  ],
+  "reason": "The patient has narcolepsy. The trial enrols healthy subjects or RLS/PLMS patients, and she fits neither group. The healthy arm excludes significant sleep disorders [16]."
+ },
+ {
+  "id": "J0036",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   3,
+   11
+  ],
+  "reason": "High-dose dexamethasone suppression suggests de novo pituitary Cushing's disease with no prior surgery. The trial requires recurrent, failed or non-surgical disease [3] and excludes de novo surgical candidates [11]."
+ },
+ {
+  "id": "J0037",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Lateral epicondylitis present since last year, while the trial requires acute LE of under 3 months [0]. Topical corticosteroid use may also hit [6]."
+ },
+ {
+  "id": "J0038",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Delayed puberty, low testosterone, low GnRH and anosmia point to hypogonadotropic hypogonadism (Kallmann syndrome). This meets inclusion [0], and no other pituitary deficiency or exclusionary drug is stated."
+ },
+ {
+  "id": "J0039",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "66-year-old with knee pain, morning stiffness under 30 minutes, crepitus and osteophytes on X-ray, consistent with primary knee OA. No inflammatory, autoimmune or psychiatric exclusion applies."
+ },
+ {
+  "id": "J0040",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   9
+  ],
+  "reason": "Radiating LBP at age 57 fits the trial. But suspected cauda equina, with absent anal reflex to perianal pinprick and bowel symptoms, meets the CNS/cauda equina exclusion [9]."
+ }
+]

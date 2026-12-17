@@ -1,0 +1,189 @@
+[
+ {
+  "id": "J0161",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "AD diagnosed by NIA-AA and age is fine. Dementia may be beyond mild given dependence in many activities. Wife can serve as relative. Monogenic family history not stated."
+ },
+ {
+  "id": "J0162",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Adult with PCR-confirmed COVID and fever. CT and dyspnea are not reported, which is missing information rather than a contradiction. No hypoxemia and no exclusions stated."
+ },
+ {
+  "id": "J0163",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "47-year-old with osteoarthritis and knee effusion, likely knee OA longer than 3 months, age 40-70. Popliteal swelling suggests a Baker cyst, not serious pathology. Radiograph grade not stated."
+ },
+ {
+  "id": "J0164",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "AD by consensus criteria and age 70 within 18-90. ENT voice-dysfunction criterion is not mentioned, so treated as possibly met, though it may be required."
+ },
+ {
+  "id": "J0165",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Knee OA with effusion on chronic NSAIDs, so plausibly failed simple analgesics. KL grade and VAS not given. Popliteal swelling is not clearly an exclusion."
+ },
+ {
+  "id": "J0166",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Varicella vaccine trial in healthy Indian children. The patient presents with atopic-type rash; the trial is not for his condition."
+ },
+ {
+  "id": "J0167",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Patient underwent diagnostic upper endoscopy, which is the only inclusion. The lesion was newly detected, so the exclusion does not apply. Observational study of UGI lesions."
+ },
+ {
+  "id": "J0168",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   3,
+   9
+  ],
+  "reason": "[3] BMI 31 is not normal weight. Also [9] hiatal hernia (1/3 of stomach) is a significant GI illness other than GERD."
+ },
+ {
+  "id": "J0169",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "Trial is for actinic keratosis/photoaging aged 45-75. The 27-year-old has lichen planus."
+ },
+ {
+  "id": "J0170",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Anogenital wart study. Patient has a dorsal wrist ganglion cyst."
+ },
+ {
+  "id": "J0171",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   5,
+   13
+  ],
+  "reason": "AMD dark-adaptation device study. Patient has cataract, not AMD. Cataract also conflicts with good ocular health, though VA is about 6/12, so X is defensible."
+ },
+ {
+  "id": "J0172",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Schnitzler syndrome trial. Patient has dermatomyositis."
+ },
+ {
+  "id": "J0173",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "Lupus nephritis trial. Patient has sarcoidosis (noncaseating granulomas, hilar adenopathy, elevated ACE)."
+ },
+ {
+  "id": "J0174",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1,
+   4
+  ],
+  "reason": "Osteoporotic fracture study, age over 50 fine. [1] Her vertebral compression fracture is not a peripheral fracture requiring trauma hospitalisation; she came for a routine checkup."
+ },
+ {
+  "id": "J0175",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Cellulite shock-wave trial. Patient has a wrist ganglion cyst."
+ },
+ {
+  "id": "J0176",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Turner syndrome GH study. Patient has achondroplasia (FGFR3), not Turner syndrome."
+ },
+ {
+  "id": "J0177",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "47,XXY Klinefelter male, otherwise healthy, weight 77 kg. No thrombosis, brain disease or other exclusions stated."
+ },
+ {
+  "id": "J0178",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Case report of esophageal perforation in a male with COPD. Patient is a woman with Zenker diverticulum."
+ },
+ {
+  "id": "J0179",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Acne vulgaris trial. Patient has lichen planus; [12] other chronic inflammatory skin disease would exclude anyway."
+ },
+ {
+  "id": "J0180",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Trial targets essential voice tremor. Patient has essential hand tremor and no voice tremor is described. X is arguable since the condition partly matches."
+ }
+]

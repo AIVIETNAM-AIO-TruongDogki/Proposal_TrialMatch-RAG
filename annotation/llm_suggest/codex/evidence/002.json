@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E021",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites the absence of other conditions to infer that the presenting bleeding disorder falls outside the listed cohorts. B cites compatible age and bleeding history, and the cohort diagnosis remains unresolved."
+ },
+ {
+  "id": "E022",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites radiating pain provoked by leg raising. The perianal finding describes a reflex and leaves saddle sensation undetermined. B cites bowel movement timing for the back-pain duration criterion, which its rationale correctly leaves unresolved."
+ },
+ {
+  "id": "E023",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The infant's age alone supports both verdicts. A misuses the infant's trisomy as evidence that the subject carries an affected fetus. Both omit the known-aneuploidy exclusion [4], and B also omits the pregnancy requirement [1]."
+ },
+ {
+  "id": "E024",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites age and medical history but leaves the central adrenal insufficiency criterion unsupported. B cites diagnosis and treatment starting now. Its verdict assumes disease duration equals time since diagnosis, and the text leaves disease onset undetermined."
+ },
+ {
+  "id": "E025",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "Confirmed Sjogren disease supports a possible inclusion route for A, with formal AECG classification unverified. B assumes the formal criteria were met and treats the alternative sicca route as mandatory."
+ },
+ {
+  "id": "E026",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A uses absence of trauma to infer absence of qualifying back surgery. B likewise uses trauma history for surgery timing and cites constipation for substance abuse and life expectancy. Its citations leave the required failed-back-surgery history unaddressed, and the patient text leaves it unknown."
+ },
+ {
+  "id": "E027",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A quotes demographics alone and asserts menopause. B also quotes the qualifying lumbar T-score. Menopausal status remains unverified, and the trial-level verdict can remain not ruled out without resolving it."
+ },
+ {
+  "id": "E028",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites confirmed Sjogren disease and compatible symptoms. Some exclusion claims go beyond the history quoted, but the verdict can stand with those exclusions unresolved. B acknowledges screening and diagnostic gaps but supplies no quotes."
+ },
+ {
+  "id": "E029",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A supplies no quotes. B cites difficulty rising from a chair, which is relevant to mobility but leaves timed walking and Brooke grade undetermined. The required ataluren treatment history is also unstated."
+ },
+ {
+  "id": "E030",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite recorded findings consistent with fragile X syndrome. The exact molecular documentation and four-week regimen history remain uncertain, but neither establishes a reason to rule the patient out."
+ }
+]

@@ -1,0 +1,165 @@
+[
+ {
+  "id": "J0181",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   3
+  ],
+  "reason": "The infant is 7 months old, above the 6-month limit. The biopsy also identifies aganglionosis as another cause of his constipation."
+ },
+ {
+  "id": "J0182",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The patient presents with a transilluminating wrist mass. The study targets gynoid lipodystrophy of the thighs and buttocks."
+ },
+ {
+  "id": "J0183",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The presentation fits evaluation for ectopic pregnancy, but the last menstrual period was 70 days ago, beyond the required 42–56 days."
+ },
+ {
+  "id": "J0184",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The 45,XO karyotype and examination findings indicate Turner syndrome. The study targets congenital hypothyroidism diagnosed in the first months of life."
+ },
+ {
+  "id": "J0185",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Recurrent acute gout matches the study condition. The vignette gives no information about completion of the core study and shows no explicit disqualifier."
+ },
+ {
+  "id": "J0186",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   51
+  ],
+  "reason": "Absent apparent foveae and small optic nerves meet the ocular anomaly exclusion. The trial targets strabismic or anisometropic amblyopia, so relevance is also uncertain."
+ },
+ {
+  "id": "J0187",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The adult patient has heartburn and acid reflux. OTC antacid failure leaves PPI response unknown, and the study enrolls both PPI responders and nonresponders."
+ },
+ {
+  "id": "J0188",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   5
+  ],
+  "reason": "The pleural biopsy showing epithelioid cells with very long microvilli strongly suggests malignant pleural mesothelioma, which is excluded. The vignette gives no final pathology diagnosis."
+ },
+ {
+  "id": "J0189",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The patient has confirmed osteoporosis and is 55 years old. The minimum enrollment age is 65."
+ },
+ {
+  "id": "J0190",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "PCR confirms COVID-19, but the described vital signs suggest a NEWS below 5. The full score and pneumonia status are undocumented."
+ },
+ {
+  "id": "J0191",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The patient is a 27-year-old presenting with rash and oral ulcers. The study targets pregnant or newly parenting teenagers."
+ },
+ {
+  "id": "J0192",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "Radiating leg pain overlaps with sciatica, but the absent anal reflex and suspected cauda equina syndrome preclude routine epidural injection pending urgent evaluation."
+ },
+ {
+  "id": "J0193",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The patient has tinnitus and unilateral sensorineural hearing loss with normal hearing on the right. The trial requires bilateral, symmetric noise-induced hearing loss."
+ },
+ {
+  "id": "J0194",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "She has fracture-associated osteoporosis, but she is 55 and has a T10 fracture. Enrollment requires age 75 or older and treatment for a proximal femur fracture."
+ },
+ {
+  "id": "J0195",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her age, mucosal bleeding, family history, and coagulation results fit the von Willebrand disorder cohort. Cycle regularity is unreported, and no exclusion is evident."
+ },
+ {
+  "id": "J0196",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The patient is being evaluated for abnormal early pregnancy. The trial enrolls women within five days of a live birth for postpartum contraception."
+ },
+ {
+  "id": "J0197",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Confirmed Sjögren disease and dry eye symptoms fit the study. Schirmer values and response to conventional management are unreported, and no explicit exclusion applies."
+ },
+ {
+  "id": "J0198",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Dysphagia and cough fit the screening population. The barium swallow shows an esophageal diverticulum, which the study explicitly excludes."
+ },
+ {
+  "id": "J0199",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "The patient has an inguinal hernia, but the scheduled laparoscopic repair conflicts with the trial's required Lichtenstein hernioplasty."
+ },
+ {
+  "id": "J0200",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The skin and oral findings suggest lichen planus. The study is for prevention of cetuximab-associated rash in patients with specified cancers."
+ }
+]

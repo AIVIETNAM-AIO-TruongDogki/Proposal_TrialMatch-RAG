@@ -1,0 +1,152 @@
+[
+ {
+  "id": "J0021",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His age and confirmed upper-limb essential tremor fit the study. The timing of his most recent alcohol use is unspecified."
+ },
+ {
+  "id": "J0022",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   3
+  ],
+  "reason": "The affected joint was just aspirated. The summary applies the three-month restriction to aspiration as well as the injections listed in criterion 3."
+ },
+ {
+  "id": "J0023",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study establishes normal ocular imaging values in healthy newborns. The patient is four years old and has ocular findings associated with albinism."
+ },
+ {
+  "id": "J0024",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He has diagnosed ALS. Riluzole is already underway, and the medication exclusion applies to starting another ALS treatment during the study."
+ },
+ {
+  "id": "J0025",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1,
+   4
+  ],
+  "reason": "His findings fit Hirschsprung disease, and at seven months he exceeds the trial's three-month age limit."
+ },
+ {
+  "id": "J0026",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His back pain radiates into one leg. Pain duration is unspecified, and the absent anal reflex leaves the presence of saddle anesthesia unclear."
+ },
+ {
+  "id": "J0027",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study induces platelet dysfunction in volunteers. Her family history, mucosal bleeding, and abnormal coagulation tests suggest an inherited bleeding disorder."
+ },
+ {
+  "id": "J0028",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The mucosal bleeding pattern, family history, and low CB suggest a different bleeding disorder. The reduced factor VIII level overlaps with hemophilia A."
+ },
+ {
+  "id": "J0029",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His ALS began with limb weakness about a year ago, fitting the recently symptomatic spinal ALS group."
+ },
+ {
+  "id": "J0030",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "A transilluminating dorsal wrist mass suggests a ganglion cyst. The trial treats palmoplantar warts."
+ },
+ {
+  "id": "J0031",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Sun-triggered central facial redness, telangiectasias, and papules suggest rosacea. The study targets moderate acne vulgaris."
+ },
+ {
+  "id": "J0032",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study reviews anomalies found during childhood cryptorchidism surgery. This adult's absent vas deferens was found on ultrasound during an infertility evaluation."
+ },
+ {
+  "id": "J0033",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His gastric symptoms and newly detected lesion fit the diagnostic study. It is unclear whether the personal-history exclusion for stomach cancer covers a lesion just detected at endoscopy."
+ },
+ {
+  "id": "J0034",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He is 70 and has Alzheimer disease, fitting the study's focus. His cohort membership, occupation, and residence are unspecified."
+ },
+ {
+  "id": "J0035",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Daytime sleep attacks and rapid REM onset suggest narcolepsy. The study enrolls healthy sleepers or people with restless legs syndrome or periodic limb movements."
+ },
+ {
+  "id": "J0036",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His endogenous hypercortisolemia and hypertension fit the trial. A pituitary source is plausible, and prior pituitary treatment and surgical candidacy are unspecified."
+ },
+ {
+  "id": "J0037",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   6
+  ],
+  "reason": "His lateral elbow pain has persisted since last year, exceeding the acute episode limit. He currently uses topical hydrocortisone, a local corticosteroid."
+ },
+ {
+  "id": "J0038",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Incomplete pubertal development, low testosterone, low GnRH, and impaired smell fit the study's hypogonadotropic hypogonadism population."
+ },
+ {
+  "id": "J0039",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She is 66 and has activity-related knee pain, brief morning stiffness, and radiographic findings consistent with osteoarthritis."
+ },
+ {
+  "id": "J0040",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   9
+  ],
+  "reason": "Bowel symptoms and an absent anal reflex prompted suspected cauda equina syndrome. These findings may meet the neurologic exclusion, though saddle paresthesia and loss of bowel control are unspecified."
+ }
+]

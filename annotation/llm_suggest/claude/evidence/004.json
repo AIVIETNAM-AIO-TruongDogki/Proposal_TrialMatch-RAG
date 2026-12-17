@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E041",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Trial requires Korean women [0]; patient is explicitly a white woman. A's quotes are accurate, but it never cites [0], so its 'not ruled out' is unsupported. B cites exactly that contradiction."
+ },
+ {
+  "id": "E042",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "The adnexal mass is not mentioned, so it is missing information, not a violation. A cites nothing at all. B treats the missing mass as absent; the ultrasound quote does not say there is no adnexal mass."
+ },
+ {
+  "id": "E043",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A reads 'diaper area is clear' as not wearing diapers, and attaches the cheek/trunk rash to the diaper-rash criterion [5] instead of [6], the decisive one. B correctly cites the chronic itchy rash under [6], known cutaneous pathology."
+ },
+ {
+  "id": "E044",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "PROPEL participation [2] is only implied to be absent (untreated, first US visit); the text never states it. A relies on that inference. B never addresses [2], and it uses 'not received any treatment' as evidence for no malignancy [10]."
+ },
+ {
+  "id": "E045",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Inclusion items [0]-[2] are alternative cohorts (primary SjS, secondary SjS, controls). A marks the secondary and control items as violated and calls the patient ineligible, so the verdict rests on mislabelled criteria. B correctly cites primary SjS."
+ },
+ {
+  "id": "E046",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The only criterion is for new ONH patients aged 2 or under; the patient is 4 and has albinism, not a stated ONH diagnosis. A cites the age conflict. B cites nothing and misses the single decisive criterion."
+ },
+ {
+  "id": "E047",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The patient has sarcoidosis findings and an unremarkable history, with no SLE or lupus nephritis. A cites the SLE inclusion criterion. B cites only age and medication items and ignores the SLE and lupus nephritis requirements [0]/[2]."
+ },
+ {
+  "id": "E048",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A labels the red, swollen toe an active infection [17], despite a negative Gram stain and gout crystals; its verdict rests on that mislabel. B correctly cites the crystal-proven gout diagnosis, male sex and age over 18."
+ },
+ {
+  "id": "E049",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Acuity of 50/100 (20/40) is better than the required 20/80 or worse [7], which is an explicit violation, and no AMD is stated. A cites only age and sex and misses this. B cites [7] correctly."
+ },
+ {
+  "id": "E050",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Age 15 is outside 18–30, which settles the case; both outputs cite it. A also wrongly applies the control-cohort FXS exclusion [21], but the age violation alone supports the verdict."
+ }
+]

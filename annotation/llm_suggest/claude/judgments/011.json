@@ -1,0 +1,192 @@
+[
+ {
+  "id": "J0221",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   6
+  ],
+  "reason": "Left TM perforation fits the trial. Diabetes is type 2 on metformin, not type I [7]. Ear discharge may mean infection [6], and the pearly mass may rule out a standard tympanoplasty [0]; neither is explicit.",
+  "note": ""
+ },
+ {
+  "id": "J0222",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Dizziness and left sensorineural hearing loss match the trial. First-time hearing-aid use and Hebrew speaking are not stated, which counts as missing, not a violation. No exclusion is met."
+ },
+ {
+  "id": "J0223",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "47-year-old with knee osteoarthritis, on NSAIDs for 2 years, so OA symptoms exceed 6 months. No exclusion is stated. The current picture suggests a popliteal (Baker's) cyst, so the match is partial."
+ },
+ {
+  "id": "J0224",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   1,
+   3
+  ],
+  "reason": "Presentation suggests cataract (lost red reflex, night vision), not glaucoma. The trial requires glaucoma [1] and excludes cataract [3]. Could be X if seen as a driving-vision candidate."
+ },
+ {
+  "id": "J0225",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Clinical and radiographic knee osteoarthritis with moderately severe pain. Hypertension is not stated as uncontrolled. No diabetes, joint replacement or prior NGF inhibitor is mentioned."
+ },
+ {
+  "id": "J0226",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "25-year-old with narcolepsy. The trial is delirium prevention in hospitalized adults aged 65-100: wrong condition and age group."
+ },
+ {
+  "id": "J0227",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Von Willebrand disease bleeding after tooth extraction. The trial targets bleeding during cardiac surgery, and the patient is not undergoing cardiac surgery."
+ },
+ {
+  "id": "J0228",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   10
+  ],
+  "reason": "Narcolepsy patient with no Lennox-Gastaut syndrome. The trial targets LGS and even excludes narcolepsy [10]."
+ },
+ {
+  "id": "J0229",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   7
+  ],
+  "reason": "Conductive hearing loss fits a bone-anchored hearing trial, but the patient has diabetes mellitus, an explicit exclusion [7]."
+ },
+ {
+  "id": "J0230",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Von Willebrand bleeding disorder. The trial is DDAVP for bruising after rhinoplasty, and the patient is not undergoing rhinoplasty."
+ },
+ {
+  "id": "J0231",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Homozygous C282Y hemochromatosis matches, but the patient was just diagnosed with high ferritin and transferrin saturation. He has not been in the maintenance phase for 6 months [1]."
+ },
+ {
+  "id": "J0232",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   8
+  ],
+  "reason": "Patient likely has hypertrophic cardiomyopathy. The trial is a desloratadine bioequivalence study in healthy volunteers only."
+ },
+ {
+  "id": "J0233",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "About a third of the stomach herniates through the hiatus, consistent with a type III paraesophageal hernia. Planned laparoscopic surgery is not stated (missing information). No exclusion applies."
+ },
+ {
+  "id": "J0234",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Von Willebrand disease in a non-pregnant woman. The trial enrolls only women at risk of cesarean or postpartum hysterectomy."
+ },
+ {
+  "id": "J0235",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   8
+  ],
+  "reason": "Patient likely has hypertrophic cardiomyopathy. The trial is a desloratadine bioavailability study in healthy volunteers only."
+ },
+ {
+  "id": "J0236",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Patient has dermatomyositis. The trial is limited to Kikuchi's disease (necrotizing lymphadenitis)."
+ },
+ {
+  "id": "J0237",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Food acceptance study in infants or toddlers and their caregivers. Unrelated to a 50-year-old with dermatomyositis."
+ },
+ {
+  "id": "J0238",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "66-year-old with primary knee osteoarthritis, meeting the age 65+ requirement. Hypertension and high cholesterol are not inflammatory or serious conditions."
+ },
+ {
+  "id": "J0239",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Likely Meniere's disease. The trial is noise-induced hearing loss prevention in drill sergeant trainees with normal hearing. Her asymmetric hearing loss is also excluded."
+ },
+ {
+  "id": "J0240",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Acute transient monocular visual disturbance resolving in 15 minutes, seen in the ED, so recent. Meets the single inclusion criterion: transient visual disturbance within the last 8 days."
+ }
+]

@@ -1,0 +1,144 @@
+[
+ {
+  "id": "J0221",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The eardrum perforation matches the trial. The pearly mass and intermittent discharge make tympanoplasty eligibility unclear, and the text does not establish an active infection."
+ },
+ {
+  "id": "J0222",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Dizziness and hearing loss match the study. Hebrew proficiency and prior hearing aid use are unstated, and no exclusion is evident."
+ },
+ {
+  "id": "J0223",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her osteoarthritis history and symptomatic right knee fit the study. The stated NSAID use does not meet any listed exclusion."
+ },
+ {
+  "id": "J0224",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The trial requires diagnosed glaucoma. His bilateral loss of red reflex and reduced acuity point toward cataracts, and his visual fields are normal."
+ },
+ {
+  "id": "J0225",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Knee symptoms and X-ray findings support osteoarthritis. The medication schedule is unstated, and the history of hypertension does not establish that it is uncontrolled."
+ },
+ {
+  "id": "J0226",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study aims to prevent delirium in hospitalized adults aged 65–100. This 25-year-old presents to a clinic with recurrent sleep episodes."
+ },
+ {
+  "id": "J0227",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her bleeding followed a tooth extraction. This trial studies excessive bleeding in patients undergoing cardiac surgery."
+ },
+ {
+  "id": "J0228",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her daytime sleep episodes and rapid REM onset fit a sleep disorder. The trial targets Lennox–Gastaut syndrome, an epileptic encephalopathy."
+ },
+ {
+  "id": "J0229",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   7
+  ],
+  "reason": "Her conductive hearing loss matches the study, but criterion 7 explicitly lists diabetes mellitus as an exclusion."
+ },
+ {
+  "id": "J0230",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her bleeding occurred after dental extraction. The study examines bruising after rhinoplasty involving nasal bone osteotomy."
+ },
+ {
+  "id": "J0231",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His C282Y homozygosity and hemochromatosis match the study. The presentation suggests a new diagnosis, but the text does not establish whether he has been in maintenance for six months."
+ },
+ {
+  "id": "J0232",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "This is a healthy-volunteer study. He presents with exertional syncope and asymmetric interventricular septal hypertrophy."
+ },
+ {
+  "id": "J0233",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "He has a symptomatic hiatal hernia. The text leaves the hernia subtype and laparoscopic surgery plans unstated, so the trial's specific population is only a possible match."
+ },
+ {
+  "id": "J0234",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She presents with nosebleeds and a history of mucosal bleeding. The study enrolls women scheduled for cesarean hysterectomy or with specified obstetric risk factors."
+ },
+ {
+  "id": "J0235",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study enrolls healthy volunteers. His exertional syncope and echocardiographic septal hypertrophy indicate a different clinical population."
+ },
+ {
+  "id": "J0236",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her proximal weakness, rash, and muscle biopsy findings point to a muscle disorder. The trial requires Kikuchi disease, a form of lymphadenitis."
+ },
+ {
+  "id": "J0237",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study examines food acceptance in young children and their caregivers. Her swallowing difficulty and muscle weakness present a different clinical situation."
+ },
+ {
+  "id": "J0238",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She is 66 and has knee symptoms and radiographic changes consistent with osteoarthritis. The text does not establish an inflammatory or serious medical exclusion."
+ },
+ {
+  "id": "J0239",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The trial targets noise-related hearing loss prevention during military training, whereas she presents with existing hearing loss and dizziness. The hearing symptoms overlap, and she also exceeds the age limit of 45."
+ },
+ {
+  "id": "J0240",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His acute visual disturbance resolved in 15 minutes, meeting the study's inclusion criterion for a recent transient visual disturbance."
+ }
+]

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E021",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A cites decisive [0] but supports it only with 'otherwise healthy'. She clearly has a bleeding disorder (low VWF), so excluding the listed diagnoses rests on an unstated inference. B never addresses the [0] diagnosis requirement."
+ },
+ {
+  "id": "E022",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A cites the perianal pinprick deficit but labels the saddle-anesthesia exclusion [7] as not triggered, with truncated reasoning, so [7] is arguably mislabelled. B supports [1] with a bowel-movement quote, which is irrelevant, and never addresses [7]."
+ },
+ {
+  "id": "E023",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite age [0], and an infant clearly fails it. A's quotes are exact substrings, but it attaches the infant's own trisomy to the criterion about a fetus with a chromosomal abnormality [3], which is not what [3] is about. B is clean."
+ },
+ {
+  "id": "E024",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Therapy 'starts' at a new diagnosis after 2 months of symptoms, which contradicts the 12-month disease duration in [0]. B cites this correctly. A cites only age and diabetes and misses [0]."
+ },
+ {
+  "id": "E025",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "[1] and [2] are 'Or' alternatives. Confirmed primary Sjogren satisfies [1]. B treats the alternative [2] as violated and so wrongly concludes ineligible; that is a mislabelled decisive criterion. A is adequate."
+ },
+ {
+  "id": "E026",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A cites the FBSS criterion [1] but supports it with 'no history of trauma', which is irrelevant; the absence of prior surgery is never stated. B uses irrelevant quotes (trauma, constipation) for several exclusions and never addresses the FBSS/prior-surgery requirement [1]."
+ },
+ {
+  "id": "E027",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The patient appears to meet inclusion [0], and no exclusion is stated. A quotes only the age; its T-score and postmenopausal claims are unquoted, but missing information does not overturn 'not ruled out'. B quotes both age and T-score."
+ },
+ {
+  "id": "E028",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A's quotes are verbatim, and the 'not ruled out' verdict is reasonable, though it skips diagnosis [2]. B cites no evidence at all, so quote_exists and quote_relevant are yes only vacuously, and its support is insufficient. Nothing clearly excludes the patient."
+ },
+ {
+  "id": "E029",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "The boy is newly diagnosed, which contradicts ≥9 months of current ataluren in a PTC trial [2]. Neither output cites [2]. A cites nothing (exists/relevant yes only vacuously). B infers non-ambulatory status from difficulty standing, but no walk test is stated."
+ },
+ {
+  "id": "E030",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both quote the FMR1 CGG-expansion documentation verbatim for [0], and B also quotes 'boy' for the pregnancy exclusion. No exclusion is met, so 'not ruled out' is well supported in both."
+ }
+]

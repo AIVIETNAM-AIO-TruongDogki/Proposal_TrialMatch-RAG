@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E081",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A infers screening weight from age alone. B cites current medication use for phototherapy history and overstates several other histories. Both omit the stated adult study population, which rules out a 2-year-old."
+ },
+ {
+  "id": "E082",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the genetic finding consistent with achondroplasia and the clause explicitly excluding achondroplasia-causing FGFR3 variants."
+ },
+ {
+  "id": "E083",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites age, and B adds the applicability of the pregnancy and breastfeeding exclusion. Neither cites the pleural findings that establish a plausible fit. Recurrence and the required thoracoscopy indication remain unverified, with no explicit disqualifier."
+ },
+ {
+  "id": "E084",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite type 2 diabetes, an explicit exclusion. B also cites the healthy-volunteer criterion, which applies to the control cohort and adds no support for excluding the patient from the Alzheimer cohort."
+ },
+ {
+  "id": "E085",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A assumes the planned laparoscopic repair is the first repair. The text leaves prior open repair and persistent postoperative pain unverified. B's alcohol quote addresses one exclusion but provides no evidence about the postoperative population required by the trial."
+ },
+ {
+  "id": "E086",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites illicit drug nonuse for a psychoactive medication criterion and gives no evidence about the target symptoms. B cites relevant symptoms but labels the PPI criterion violated based on antacid nonresponse. Prior PPI response remains unknown, and B's violation label conflicts with its verdict."
+ },
+ {
+  "id": "E087",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A quotes age, BMI, menstrual symptoms, and adenomyosis, supporting a provisional fit. MRI confirmation is unknown, and hysterectomy candidacy gives no information about MRI contraindications. B mentions adenomyosis in its rationale but quotes only age and BMI."
+ },
+ {
+  "id": "E088",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A treats the biopsy description as an established diagnosis and cause of the effusion. B cites the adult age and unilateral effusion, which support a provisional fit. The text leaves the cause and remaining workup requirements unconfirmed."
+ },
+ {
+  "id": "E089",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite age and cytogenetic evidence for fragile X syndrome, supporting a provisional fit. A attaches unrelated quotes to some exclusions, including current medication nonuse for hypersensitivity. Mild intellectual disability leaves the required Clinical Global Impression score unknown."
+ },
+ {
+  "id": "E090",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A treats suggestive dexamethasone and ACTH findings as sufficient to rule out an ectopic source. B cites symptoms and screening checks but provides no support addressing the required ACTH source. The text does not establish that source or the protocol's specified pituitary findings."
+ }
+]

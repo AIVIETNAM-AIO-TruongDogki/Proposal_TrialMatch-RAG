@@ -1,0 +1,149 @@
+[
+ {
+  "id": "J0161",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The trial includes mild dementia. His Alzheimer disease and need for help with some daily activities fit that group, and his father's diagnosis alone does not establish monogenic Alzheimer disease."
+ },
+ {
+  "id": "J0162",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He is an adult with PCR-confirmed COVID-19 and fever. Dyspnea and CT findings are unreported, and the vignette establishes no exclusion."
+ },
+ {
+  "id": "J0163",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her age, longstanding osteoarthritis, and symptomatic knee fit the study. The radiographic grade and numeric pain score are unreported."
+ },
+ {
+  "id": "J0164",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His Alzheimer diagnosis and age fit the study. The vignette leaves the need for ENT evaluation of voice dysfunction unreported."
+ },
+ {
+  "id": "J0165",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her symptomatic knee osteoarthritis fits the trial. Current NSAID use leaves her ability and willingness to switch to acetaminophen during the study open."
+ },
+ {
+  "id": "J0166",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The visit concerns an active recurrent rash, while the study recruits healthy children for varicella prevention. His otherwise healthy appearance makes the healthy-child classification debatable."
+ },
+ {
+  "id": "J0167",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The upper endoscopy was diagnostic and identified a gastric lesion. The study includes diagnostic upper gastrointestinal endoscopy."
+ },
+ {
+  "id": "J0168",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   3,
+   9
+  ],
+  "reason": "His reflux fits the trial, but his BMI of 31 exceeds normal weight for height, and imaging shows a large hiatal hernia."
+ },
+ {
+  "id": "J0169",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her shin and ankle papules, oral lesions, and biopsy findings describe a different condition from the facial actinic keratosis and photoaging under study."
+ },
+ {
+  "id": "J0170",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She presents with a transilluminating dorsal wrist mass. The study enrolls patients presenting with anogenital warts."
+ },
+ {
+  "id": "J0171",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   5
+  ],
+  "reason": "Bilateral loss of the red reflex and reduced acuity suggest impaired ocular health. Her acuity equals the cataract cutoff, so the judgment depends on the broader ocular-health requirement."
+ },
+ {
+  "id": "J0172",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Proximal weakness, eyelid rash, hand papules, and the muscle biopsy point to dermatomyositis. The trial targets Schnitzler syndrome."
+ },
+ {
+  "id": "J0173",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Hilar lymphadenopathy and noncaseating granulomas point to sarcoidosis. The trial targets active proliferative lupus nephritis."
+ },
+ {
+  "id": "J0174",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "She has osteoporosis with a T10 vertebral compression fracture. The study requires a peripheral fracture leading to hospitalization."
+ },
+ {
+  "id": "J0175",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her cosmetic concern is a discrete dorsal wrist mass. The trial treats grade 2–3 cellulite."
+ },
+ {
+  "id": "J0176",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Genetic testing identifies achondroplasia as the cause of her short stature. The study specifically examines growth hormone response in Turner syndrome."
+ },
+ {
+  "id": "J0177",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His confirmed 47,XXY Klinefelter syndrome matches the study cohort. His weight is within the limit, and the vignette establishes no exclusion."
+ },
+ {
+  "id": "J0178",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her barium swallow shows an upper esophageal outpouching. The study concerns spontaneous esophageal perforation."
+ },
+ {
+  "id": "J0179",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her shin papules, oral lesions, and biopsy findings point to lichen planus. The study targets moderate or severe facial and back acne."
+ },
+ {
+  "id": "J0180",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The vignette describes essential tremor affecting the hands, while the study targets essential voice tremor. Voice involvement is unreported, so an overlapping presentation remains possible."
+ }
+]

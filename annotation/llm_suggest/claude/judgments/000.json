@@ -1,0 +1,165 @@
+[
+ {
+  "id": "J0001",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Knee osteoarthritis on NSAIDs, so the trial's condition matches. Nothing says she is eligible for arthroplasty or has had one. Uncertain because the main problem looks like a popliteal (Baker's) cyst."
+ },
+ {
+  "id": "J0002",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Smoker with chronic cough and dyspnea, but biopsy shows pulmonary fibrosis, which exclusion [2] rules out. COPD GOLD III/IV is not documented, so N is also defensible."
+ },
+ {
+  "id": "J0003",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Dorsal wrist ganglion cyst; the trial is for external genital warts. Wrong condition."
+ },
+ {
+  "id": "J0004",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "8-year-old boy with DMD and typical weakness. The nonsense mutation and CK level are not reported, which counts as missing rather than a violation. No exclusion applies."
+ },
+ {
+  "id": "J0005",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "hCG rising abnormally with no intrauterine sac points to suspected ectopic pregnancy, which exclusion [4] covers. She is not described as having a medical abortion, so N is also defensible."
+ },
+ {
+  "id": "J0006",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Hemophilia A with FVIII activity of 40% while on FVIII suggests no inhibitor and non-severe disease, but the trial needs inhibitor patients. Inhibitor status is not stated explicitly."
+ },
+ {
+  "id": "J0007",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Adult with a hiatal hernia and reflux, which matches the trial's condition. HRM referral and data consent are not mentioned, which counts as missing information. No exclusion applies."
+ },
+ {
+  "id": "J0008",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "Biopsy confirms Hirschsprung disease, which exclusion [2] lists. At 7 months he is also below the required age of 2–16 years [0]."
+ },
+ {
+  "id": "J0009",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Dermatomyositis (a connective tissue disease) with dysphagia. No exclusion applies. Uncertain because her diagnosis appears new rather than 'previously established' and myositis is not on the classic list."
+ },
+ {
+  "id": "J0010",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Asbestos exposure with biopsy-proven asbestosis and bilateral pleural thickening, which meets inclusion [0,1]. No malignancy, prior chemo or other exclusion is stated."
+ },
+ {
+  "id": "J0011",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The trial is for IUD users with bleeding. She uses no IUD (inconsistent barrier contraception) and presents with suspected ectopic pregnancy. Wrong population."
+ },
+ {
+  "id": "J0012",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   7,
+   1,
+   5
+  ],
+  "reason": "Tinnitus trial, but episodic vertigo with tinnitus and unilateral sensorineural loss suggests Meniere's [7]. Hearing loss also fails the normal-hearing threshold [1,5]."
+ },
+ {
+  "id": "J0013",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Male with hemophilia A, but at 20 he fails the 'age above 50 years' inclusion [1]."
+ },
+ {
+  "id": "J0014",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   9
+  ],
+  "reason": "Groin hernia trial, but he has a true inguinal hernia, which exclusion [9] rules out. The trial targets sportsman's hernia, so N is also defensible."
+ },
+ {
+  "id": "J0015",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has ALS on riluzole; the trial is for multiple sclerosis. Wrong disease."
+ },
+ {
+  "id": "J0016",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "DMD (absent dystrophin) is a dystrophinopathy, not a dystroglycanopathy, so inclusion [1] is not met. Muscular dystrophy overlaps only partly, so X is defensible."
+ },
+ {
+  "id": "J0017",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Low VWF and FVIII suggest von Willebrand disease, which is not among the listed rare factor deficiencies [0]. The bleeding-disorder population overlaps partly, so N is defensible."
+ },
+ {
+  "id": "J0018",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Cholesteatoma with conductive hearing loss; the trial is for osteogenesis imperfecta-related hearing loss. No OI. Wrong disease."
+ },
+ {
+  "id": "J0019",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Sarcoidosis with erythema nodosum; the trial is about heparin-induced skin lesions in patients on anticoagulants. Wrong condition."
+ },
+ {
+  "id": "J0020",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "First-trimester bleeding fits the trial, but ultrasound shows no gestational sac. That contradicts the required 'intra-uterine pregnancy seen on ultrasound' [1]."
+ }
+]

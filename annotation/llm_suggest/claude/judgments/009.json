@@ -1,0 +1,171 @@
+[
+ {
+  "id": "J0181",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   3
+  ],
+  "reason": "Infant constipation fits the topic, but he is 7 months old (trial: 0-6 months). Biopsy shows aganglionosis (Hirschsprung), which is another cause for the symptoms and is excluded."
+ },
+ {
+  "id": "J0182",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has a dorsal wrist ganglion cyst. The trial is about cosmetic treatment of gynoid lipodystrophy (cellulite), a different condition."
+ },
+ {
+  "id": "J0183",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Suspected ectopic pregnancy matches the trial, but her last period was 10 weeks (~70 days) ago, outside the required gestational age of 42-56 days."
+ },
+ {
+  "id": "J0184",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has Turner syndrome (45,XO). The trial is about congenital hypothyroidism, which is not mentioned."
+ },
+ {
+  "id": "J0185",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Recurrent gouty arthritis flares match the trial. Participation in the core canakinumab study is not mentioned, so treated as possibly met. Defensible as X."
+ },
+ {
+  "id": "J0186",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   1,
+   51
+  ],
+  "reason": "Oculocutaneous albinism with foveal hypoplasia. No strabismic or anisometropic amblyopia is stated. If treated as a candidate, the anatomic ocular anomaly would exclude him."
+ },
+ {
+  "id": "J0187",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Reflux symptoms with a hiatal hernia, adult. PPI response is unknown (he only used antacids), so fitting a GERD subgroup is possibly met. No exclusion applies."
+ },
+ {
+  "id": "J0188",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   5
+  ],
+  "reason": "Bloody pleural effusion fits malignant effusion, but epithelioid cells with long microvilli indicate mesothelioma, which is excluded. The diagnosis is inferred, not stated."
+ },
+ {
+  "id": "J0189",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Osteoporosis by WHO T-score matches the trial, but she is 55 and the trial requires age 65 or over."
+ },
+ {
+  "id": "J0190",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "COVID confirmed by PCR, but the illness is mild with normal vitals and no pneumonia. A NEWS score of 5 or more is clearly not met."
+ },
+ {
+  "id": "J0191",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient is a 27-year-old with lichen planus. The trial is for pregnant or newly parenting teens aged 15-18."
+ },
+ {
+  "id": "J0192",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   4
+  ],
+  "reason": "Radiating leg pain resembles sciatica, but suspected cauda equina syndrome needs urgent workup, which argues against epidural injection. No GP sciatica diagnosis is stated. E or N also defensible."
+ },
+ {
+  "id": "J0193",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Episodic vertigo, tinnitus and unilateral sensorineural hearing loss suggest Ménière's disease, not bilateral noise-induced hearing loss. Could be labelled X under criterion 0."
+ },
+ {
+  "id": "J0194",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Osteoporosis matches, but the trial requires age 75 or over and hospitalization for a proximal femur fracture. She is 55 with a vertebral fracture."
+ },
+ {
+  "id": "J0195",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "23-year-old woman whose bleeding history and low VWF fit von Willebrand disease, which the trial recruits. Cycles are reported regular, and no hormone use or pregnancy is stated."
+ },
+ {
+  "id": "J0196",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has a suspected ectopic pregnancy. The trial is about IUD placement shortly after delivery, which does not apply."
+ },
+ {
+  "id": "J0197",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Confirmed Sjögren's with dry eye symptoms matches the trial. Schirmer values are missing and treated as possibly met. No exclusion is stated."
+ },
+ {
+  "id": "J0198",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Cough and dysphagia fit the trial's symptoms, but the barium swallow shows a pharyngoesophageal (Zenker) diverticulum. Esophageal diverticulum is an exclusion."
+ },
+ {
+  "id": "J0199",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Primary uncomplicated inguinal hernia in an adult male fits, but he is scheduled for laparoscopic repair, not a Lichtenstein open repair as the trial requires."
+ },
+ {
+  "id": "J0200",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has lichen planus and no cancer. The trial is for cetuximab-induced rash in metastatic colorectal or head and neck cancer."
+ }
+]

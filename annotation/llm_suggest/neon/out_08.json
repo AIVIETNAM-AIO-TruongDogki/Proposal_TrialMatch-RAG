@@ -1,0 +1,1 @@
+[{"id":"E051","a":{"A.quote_sufficient":"yes","B.quote_sufficient":"no","B.decisive_missed":"yes"}},{"id":"E054","a":{"A.quote_sufficient":"no","A.decisive_missed":"yes","B.quote_sufficient":"yes"}},{"id":"E056","a":{"A.quote_sufficient":"no","A.decisive_missed":"yes"}},{"id":"E058","a":{"B.quote_sufficient":"yes","B.unstated_inference":"no","B.decisive_missed":"no"}}]

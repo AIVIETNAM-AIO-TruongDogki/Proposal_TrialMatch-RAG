@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E061",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The cited osteoarthritis and NSAID use support a provisional verdict for both. B overstates dosing frequency and uses the office visit to assess mobility aids. The verdict does not depend on those claims."
+ },
+ {
+  "id": "E062",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites no evidence. B's ACTH quote is relevant to the cause of Cushing syndrome, but the level alone does not establish a cause other than adrenal adenoma."
+ },
+ {
+  "id": "E063",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A infers no prior NSAID use from reported Tylenol use and cites hypertension and cholesterol history for unrelated exclusions. B correctly leaves medication history and pain duration open, but its sole age quote supplies only partial trial-level support."
+ },
+ {
+  "id": "E064",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the upper endoscopy that shows the lesion. The account gives no indication of an intervention for a previously detected lesion. A states the lesion's prior status more definitively than the text supports, but the provisional verdict does not require that claim."
+ },
+ {
+  "id": "E065",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The T-score confirms osteoporosis. A treats the compression fracture as evidence of back trauma, but the text gives no mechanism. B's provisional verdict is supported because the fracture does not establish the exclusion."
+ },
+ {
+  "id": "E066",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites age, sex and low testosterone and leaves opioid use unresolved. B uses current hormone results to infer a prior history of hypogonadism and repeats the presenting complaint as evidence for unrelated exclusions."
+ },
+ {
+  "id": "E067",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A marks the headache exclusion as triggered even though its quote identifies vision disturbance as the chief complaint. B cites the presenting complaint as evidence of a provider decision about ketamine, which the text never reports."
+ },
+ {
+  "id": "E068",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A assumes the reported 40% FVIII activity reflects untreated severity, although the patient receives FVIII. B cites age, sex and hemophilia A. Baseline severity and inhibitor status remain unresolved, which permits the provisional verdict."
+ },
+ {
+  "id": "E069",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both establish age. A uses the wrist complaint to assess unrelated diagnoses, and neither supports the scapholunate criteria. A nontender mass does not establish whether the scapholunate joint itself is tender."
+ },
+ {
+  "id": "E070",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The workup culminates in a hemochromatosis diagnosis. A cites that sequence against the requirement for at least one year of maintenance treatment. B cites the genotype and pregnancy entries but omits criterion [11]."
+ }
+]

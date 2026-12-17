@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E001",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A quotes the biopsy verbatim against inclusion [0], but reading it as lichen planus rather than BCC/AK is inferred; the text never names a diagnosis. B cites nothing (quote checks pass vacuously) and says not ruled out, missing [0]: the biopsy is not BCC/AK."
+ },
+ {
+  "id": "E002",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the age violation of [0] (15 years old, trial requires >18) verbatim, which settles eligibility. B's extra satisfied items are also verbatim and relevant."
+ },
+ {
+  "id": "E003",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The patient has endogenous Cushing's. Prior-study participation ([0]) is simply missing, so not ruled out is right. A cites nothing (passes vacuously). B's quotes are verbatim and correctly mark the female-only exclusions as not applying to a man."
+ },
+ {
+  "id": "E004",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite testosterone 65 ng/dL (≤300) and age 19 (18–75) verbatim. The text gives no explicit contradiction to any exclusion, so not ruled out is supported. Whether it was a morning level is unstated, which counts as missing information, not a violation."
+ },
+ {
+  "id": "E005",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A rightly places the patient in the hypercortisolism group. B applies the Obese, Control and Hydrocortisone group criteria ([9],[11],[13],[16],[17]) as if they applied to everyone, so those are mislabelled. Its evidence for [24]–[26] is a generic line, not about those criteria."
+ },
+ {
+  "id": "E006",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The dysphagia symptoms (cough while eating, difficulty swallowing) are cited verbatim and match the inclusion symptoms. Whether she is on an NIH protocol is missing, so not ruled out holds. B's [10] evidence is weak but does not drive the verdict."
+ },
+ {
+  "id": "E007",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A treats bleeding symptoms as a diagnosed concomitant bleeding disorder ([15]), which the text does not state. Neither output cites the low VWF value (CB 0.30) against [11] or the unstated carrier status [1]. Borderline: CB is not literally VWF:Ag/RCo."
+ },
+ {
+  "id": "E008",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite age 23 against the 13–21 limit, which is decisive. A's extra 'violated' items ([3] DDAVP in the past week, [10] bleed in the past 2 weeks) assume timing the text does not give, but the verdict does not depend on them."
+ },
+ {
+  "id": "E009",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite age 24 against the 8–18 range, which is decisive. In A, the patient evidence for [7] (\"doesn't smoke and takes no medications\") says nothing about clotting, blindness, deafness or cancer, so A fails relevance."
+ },
+ {
+  "id": "E010",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The patient has documented asbestosis, not chronic hypersensitivity pneumonitis. A cites inclusion [0] verbatim. B cites only age and pregnancy and misses that [0] is not met (wrong disease)."
+ }
+]

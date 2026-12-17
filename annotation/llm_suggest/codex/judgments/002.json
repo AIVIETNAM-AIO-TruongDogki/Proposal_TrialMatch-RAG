@@ -1,0 +1,198 @@
+[
+ {
+  "id": "J0041",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   3,
+   21
+  ],
+  "reason": "The symptomatic unilateral effusion and pleural biopsy findings are consistent with malignant pleural effusion. Prior diagnostic thoracentesis is allowed."
+ },
+ {
+  "id": "J0042",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "The upper esophageal outpouching explains her symptoms. The study recruits patients scheduled for porfimer sodium photodynamic therapy."
+ },
+ {
+  "id": "J0043",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The shin and oral lesions with sawtooth rete ridges suggest lichen planus. The study targets arsenic-related keratosis of the palms."
+ },
+ {
+  "id": "J0044",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "She takes levothyroxine, which is explicitly excluded. Her Addison disease diagnosis and glucocorticoid replacement are also new, falling short of the required durations."
+ },
+ {
+  "id": "J0045",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   9
+  ],
+  "reason": "His diffuse gastric adenocarcinoma matches the disease of interest, but an existing gastric cancer diagnosis excludes him from this screening study of first-degree relatives."
+ },
+ {
+  "id": "J0046",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1,
+   2
+  ],
+  "reason": "He has diagnosed Alzheimer disease with progressive memory loss, impaired navigation, and loss of independence in routine activities, fitting the dementia cohort."
+ },
+ {
+  "id": "J0047",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   2,
+   3,
+   5,
+   6,
+   7
+  ],
+  "reason": "She is three years old, has genetically confirmed achondroplasia, and has received no treatment. No stated finding rules her out."
+ },
+ {
+  "id": "J0048",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Her daytime sleep attacks and rapid REM onset suggest narcolepsy. The trial targets neurocognitive impairment or delayed sleep onset in childhood cancer survivors."
+ },
+ {
+  "id": "J0049",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Loss of the red reflex and bilateral visual blurring suggest cataracts. The trial recruits patients with open-angle glaucoma and controls with normal eye examinations."
+ },
+ {
+  "id": "J0050",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Facial papules, pustules, erythema, and telangiectasias suggest rosacea. The trial targets melasma."
+ },
+ {
+  "id": "J0051",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   4,
+   9
+  ],
+  "reason": "Hilar lymphadenopathy and noncaseating granulomas point to sarcoidosis. The trial targets active systemic lupus erythematosus flares."
+ },
+ {
+  "id": "J0052",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "She is a seven-year-old with an acute reaction after a suspected sting. The study recruits mothers and premature newborns approaching neonatal discharge."
+ },
+ {
+  "id": "J0053",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "He is 19 and being evaluated for delayed puberty with bilaterally small testes. The study concerns testicular descent and viability in infants aged 6–18 months."
+ },
+ {
+  "id": "J0054",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "His confirmed azoospermia qualifies him for Group 1. The listed testicular abnormality exclusion applies only to the fertile vasectomy controls."
+ },
+ {
+  "id": "J0055",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "She is 19 and presents with a dorsal wrist mass. The vaccine study targets liver or kidney transplant recipients aged 9–17."
+ },
+ {
+  "id": "J0056",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Her mildly itchy lesions are localized to the shins, ankles, and mouth. The study's broad skin-disease population requires widespread involvement or severe, treatment-resistant localized disease."
+ },
+ {
+  "id": "J0057",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "She is a child being evaluated for short stature, which fits the cohort. The vignette leaves the site, dates, and prior specialist follow-up unspecified."
+ },
+ {
+  "id": "J0058",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "He has acute gout, but this visit is to an emergency department. The inclusion criterion specifies a GP, an out-of-hours primary care service, or a walk-in centre."
+ },
+ {
+  "id": "J0059",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1,
+   3
+  ],
+  "reason": "She is nine years old with a 45,X karyotype. The study recruits infants with specified additional sex chromosomes or qualifying mosaicism."
+ },
+ {
+  "id": "J0060",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   2,
+   4,
+   8
+  ],
+  "reason": "He has an acute, severe flare in one joint. His history describes recurrent attacks, which leaves it unclear whether the chronic gouty arthritis exclusion applies."
+ }
+]

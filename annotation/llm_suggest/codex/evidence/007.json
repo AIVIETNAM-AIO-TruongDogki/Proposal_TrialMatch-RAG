@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E071",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A repeatedly cites hypertension and hypercholesteremia for unrelated exclusions, including drug allergies and cardiac implants. B cites osteophytes in a patient with knee pain and acknowledges that pain duration and severity remain unknown."
+ },
+ {
+  "id": "E072",
+  "A": {
+   "quote_exists": "no",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "no",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both change the β in the patient’s hCG text to uppercase Β. Both quote the last menstrual period correctly. Ten weeks exceeds the 42-day limit and independently establishes ineligibility."
+ },
+ {
+  "id": "E073",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A treats the alternative Cushing syndrome criterion as mandatory and cites a general denial of other conditions for recent surgery or trauma. B correctly uses primary adrenal insufficiency as its own inclusion pathway."
+ },
+ {
+  "id": "E074",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite hysterectomy candidacy for adenomyosis, a benign indication. Hospital admission remains unconfirmed, and the patient text gives no basis to rule her out."
+ },
+ {
+  "id": "E075",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both quote confirmed Sjogren disease and age 40. These support the provisional verdict. The specific European-American classification remains unverified."
+ },
+ {
+  "id": "E076",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both quote the 15-minute visual episode, which satisfies the duration limit. The exact date is unstated, and the acute presentation is consistent with the eight-day window."
+ },
+ {
+  "id": "E077",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A interprets the transilluminating mass as a ganglion but overlooks the ganglion exclusion [14]. B cites that exclusion, but its patient quote establishes only a wrist mass. Its verdict depends on inferring a ganglion from the examination."
+ },
+ {
+  "id": "E078",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite adult age and confirmed essential tremor, which support the provisional verdict. B also uses the general statement about other medical conditions for exclusions it does not address, such as implants and past head injury."
+ },
+ {
+  "id": "E079",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A cites progressive memory loss consistent with the Alzheimer dementia cohort. B cites evidence supporting that cohort but treats criteria for the mild cognitive impairment and healthy control cohorts as trial-wide requirements."
+ },
+ {
+  "id": "E080",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both quote the patient’s age of 24, which independently rules him out of the infant study. A’s additional quote about current medication use leaves past androgen exposure unverified."
+ }
+]

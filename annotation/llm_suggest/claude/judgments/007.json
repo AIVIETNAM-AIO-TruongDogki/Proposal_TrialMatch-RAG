@@ -1,0 +1,159 @@
+[
+ {
+  "id": "J0141",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   7
+  ],
+  "reason": "Chronic lateral epicondyle pain with positive palpation and provocation signs fits [0],[1]. Timing of physical therapy and OTC use versus the 3-month window in [7] is unclear, so not an explicit violation."
+ },
+ {
+  "id": "J0142",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has sarcoidosis findings; the trial is cardiovascular risk reduction for diabetes, CKD or atherosclerotic disease. None of these apply."
+ },
+ {
+  "id": "J0143",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "38-year-old adult with PCR-confirmed COVID-19 and mild respiratory symptoms (cough). No hypoxia stated, Ct value not given, and no exclusion explicitly met."
+ },
+ {
+  "id": "J0144",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient presents with a suspected ectopic pregnancy; the trial studies T-shaped uterine anomalies in infertility or recurrent pregnancy loss. Wrong condition."
+ },
+ {
+  "id": "J0145",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Adult with PCR-positive COVID-19, mild symptoms starting 3 days ago, normal vitals and no oxygen need. No prohibited treatments are mentioned."
+ },
+ {
+  "id": "J0146",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "7-year-old with acute anaphylaxis after an insect sting; the trial is for adults (18-75) with chronic symptomatic dermographism. Wrong condition and age group."
+ },
+ {
+  "id": "J0147",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Main presentation is Meniere-like vertigo, but she is 47 and on levothyroxine for hypothyroidism, which fits [0]. Duration and primary etiology are unstated. Could be N if judged only on the main complaint."
+ },
+ {
+  "id": "J0148",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "66-year-old with hand osteoarthritis (DIP nodules, X-ray findings) and pain on daily activity. Over 40, and no exclusion such as steroids, anticoagulants or surgery is stated."
+ },
+ {
+  "id": "J0149",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Patient has Marfan syndrome, which the trial targets. Enrollment in the atenolol vs losartan study [0] is not mentioned, so treat as missing information, not a violation."
+ },
+ {
+  "id": "J0150",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Acute anaphylaxis from a sting, not atopic dermatitis. The trial targets children with eczema treated with Eucrisa."
+ },
+ {
+  "id": "J0151",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Gastric adenocarcinoma could fit a CEA-expressing cancer trial, but the patient is newly diagnosed and untreated, so [2] 'failed standard therapy' is not met."
+ },
+ {
+  "id": "J0152",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "25-year-old with narcolepsy; the trial targets adults 60 and over with mild cognitive impairment or healthy older adults. Wrong condition and age group."
+ },
+ {
+  "id": "J0153",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   9
+  ],
+  "reason": "Constipation trial, but [0] requires age 7-17 and the infant is 7 months. Hirschsprung disease is another treatment-requiring GI disorder [9]. N is defensible because the diagnosis differs."
+ },
+ {
+  "id": "J0154",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has hypertrophic cardiomyopathy; the trial is a bioequivalence study in healthy volunteers only."
+ },
+ {
+  "id": "J0155",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Low back pain radiating to the leg fits [0], but the cause (disc herniation or stenosis) is not yet confirmed. Suspected cauda equina makes injection questionable, though no criterion explicitly excludes it."
+ },
+ {
+  "id": "J0156",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "66-year-old with knee pain, morning stiffness and crepitus, and X-ray osteoarthritis changes. Fits the knee OA stiffness trial; BMI and score are not stated."
+ },
+ {
+  "id": "J0157",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   3
+  ],
+  "reason": "Primary adrenal insufficiency (Addison disease), not glucocorticoid-induced. The trial requires a chronic inflammatory disease treated with glucocorticoids [3], which Hashimoto disease likely is not."
+ },
+ {
+  "id": "J0158",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Zenker diverticulum, not esophageal cancer. The trial requires stage I-III esophageal cancer receiving chemoradiotherapy."
+ },
+ {
+  "id": "J0159",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Patient already has a diagnosis of gastric signet-ring adenocarcinoma; the trial is diagnostic endoscopy for gastritis or H. pylori in dyspeptic patients. Postprandial discomfort partly matches [2]."
+ },
+ {
+  "id": "J0160",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "2-year-old with active, recurrent atopic dermatitis lesions fits [1]. No age limit is shown, and registry enrollment and recent vaccine timing are not stated, so no explicit exclusion."
+ }
+]

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E061",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "All quotes are verbatim. Both outputs support not ruled out with OA and NSAID use. B's links from vital signs and the office visit are weak but loosely relevant. The popliteal and calf swelling could count as a confounding painful condition under [18], but that criterion is vague, so neither output misses something decisive."
+ },
+ {
+  "id": "E062",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites nothing (quote checks are vacuously yes) and misses the non-adenoma cause under [0]/[3] and the diabetes-range glucose. B correctly cites [3] with high-normal ACTH, but the cause is inferred, not stated, and it leaves out the stronger high-dose dexamethasone evidence."
+ },
+ {
+  "id": "E063",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A rules her out on [2] only because she used Tylenol. That shows missing information, not a lack of NSAID use, so A wrongly infers no NSAID use. A's consent quote is filler. B cites only age and gives no evidence of hand OA (the DIP nodes), so its support is too thin."
+ },
+ {
+  "id": "E064",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the endoscopy for inclusion [0] and correctly say the lesion was found at this endoscopy, not earlier [1]. All quotes are verbatim and the support is enough."
+ },
+ {
+  "id": "E065",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A treats the T10 osteoporotic compression fracture as 'trauma to the back', but no trauma is stated. The summary's exclusion of vertebral compression fractures would back A better. B marks [1] satisfied from 'no significant history' and ignores the compression fracture, so B mislabels [1]."
+ },
+ {
+  "id": "E066",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A misses [6]: the low testosterone, low GnRH and small testes show hypogonadism. B correctly cites [6]. But B attaches the same generic chief-complaint sentence to many unrelated exclusions (PSA, warfarin, cancer), and its [13] reasoning is cut off."
+ },
+ {
+  "id": "E067",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A labels [9] (headache as chief complaint) violated while its reasoning says headache is not the chief complaint. Its ineligible verdict rests on that mislabel, and it never cites [2]. B cites [2] with the vision chief complaint, but 'no ketamine need' is inferred, not stated."
+ },
+ {
+  "id": "E068",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A correctly uses FVIII activity of 40% (mild hemophilia, no inhibitors noted) to fail [2]. B cites sex, age and [4] but never addresses the moderate/severe-with-inhibitors requirement [2], which is decisive."
+ },
+ {
+  "id": "E069",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The patient has a dorsal ganglion cyst, not scapholunate instability, and the mass is 'nontender', which contradicts [1] (point tenderness). Both outputs cite only exclusions or age and miss the condition mismatch and inclusion criteria [0]/[1]."
+ },
+ {
+  "id": "E070",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A cites [11] (at least one year of maintenance treatment) against a narrative that reads as a new diagnosis. That is reasonable, but no prior treatment is not stated outright. B cites C282Y and pregnancy only and misses the decisive maintenance-treatment requirement [11]."
+ }
+]

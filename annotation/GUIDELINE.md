@@ -1,8 +1,12 @@
 # Human audit — annotation guideline (draft, freeze after the 30-pair pilot)
 
 specs/12 §6 (supplementary judgments) and §7 (evidence audit). One annotator, non-expert: this is a
-**human audit**, not clinical adjudication. No LLM is used to label anything — the systems under test
-are LLM-based, so LLM labels would be circular.
+**human audit**, not clinical adjudication. The systems under test are LLM-based, so LLM labels alone
+would be circular: the label of record is always the annotator's. To speed up the work, two models
+outside the system under test (GPT-6.2-sol via Codex CLI, Claude Opus 5.5 via Claude Code CLI)
+pre-label each item independently from the same guideline; `annotation/index.html` shows their
+suggestions next to the item, and the annotator reviews every item and decides. The paper reports
+the annotator's agreement with each model and with NIST, and discloses the possible anchoring.
 
 ## Blinding
 

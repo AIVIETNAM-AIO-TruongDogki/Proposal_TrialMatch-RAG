@@ -1,0 +1,148 @@
+[
+ {
+  "id": "J0141",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Chronic lateral epicondyle pain fits the trial. The timing of prior physical therapy is unspecified, so the three-month exclusion cannot be established."
+ },
+ {
+  "id": "J0142",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The presentation concerns granulomatous disease. The trial targets patients with high cardiovascular risk, and the case describes no qualifying risk profile."
+ },
+ {
+  "id": "J0143",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The adult patient has PCR-confirmed COVID-19 with mild symptoms and no stated exclusion."
+ },
+ {
+  "id": "J0144",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The patient is being evaluated for early pregnancy bleeding. The trial studies a specific uterine anomaly in patients with infertility or recurrent reproductive loss."
+ },
+ {
+  "id": "J0145",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The patient is an adult with PCR-confirmed COVID-19, mild symptoms beginning three days ago, and no stated exclusion."
+ },
+ {
+  "id": "J0146",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The child has an acute systemic reaction after a suspected sting. The trial targets adults with chronic symptomatic dermographism."
+ },
+ {
+  "id": "J0147",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "At 47, she is within the age range and takes levothyroxine for hypothyroidism. The treatment duration and hypothyroidism subtype are unspecified."
+ },
+ {
+  "id": "J0148",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her age, activity-related hand pain, brief stiffness, and distal finger joint nodules fit the hand osteoarthritis trial. No criterion is clearly violated."
+ },
+ {
+  "id": "J0149",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "He has Marfan syndrome but explicitly takes no medications, so he cannot be taking the required maintenance study drug."
+ },
+ {
+  "id": "J0150",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The rash occurs with hypotension and wheezing after a suspected sting. The trial targets children with atopic dermatitis."
+ },
+ {
+  "id": "J0151",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "The adenocarcinoma appears newly discovered in a patient with no known prior medical problems. The trial requires failed standard therapy, but prior cancer treatment is not addressed directly."
+ },
+ {
+  "id": "J0152",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The 25-year-old presents with daytime sleep attacks. The trial studies sleep stimulation and memory in adults aged 60 or older."
+ },
+ {
+  "id": "J0153",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The trial includes children with chronic constipation, but the patient is seven months old and the minimum age is seven years."
+ },
+ {
+  "id": "J0154",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study recruits healthy volunteers for a bioequivalence comparison. The patient has exertional syncope and documented septal hypertrophy."
+ },
+ {
+  "id": "J0155",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His low back pain radiating into the leg fits the trial symptoms. Suspected cauda equina syndrome leaves the underlying cause unresolved, and MRI is pending."
+ },
+ {
+  "id": "J0156",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her age, knee pain and stiffness, and radiographic findings fit the knee osteoarthritis trial. Radiographic grade and screening stiffness score are unspecified."
+ },
+ {
+  "id": "J0157",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She starts glucocorticoids to replace deficient hormones after a diagnosis of primary Addison disease. The study concerns complications of long-term glucocorticoid treatment for chronic inflammatory diseases."
+ },
+ {
+  "id": "J0158",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The swallowing symptoms accompany an upper esophageal outpouching. The trial targets patients receiving chemoradiotherapy for localized esophageal or gastroesophageal junction cancer."
+ },
+ {
+  "id": "J0159",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Postmeal epigastric discomfort fits the study's dyspepsia population. Whether the documented gastric adenocarcinoma affects eligibility under the specified Rome criteria is unclear from the trial text."
+ },
+ {
+  "id": "J0160",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The recurrent itchy rash with active lesions fits atopic dermatitis. The listed criteria give no age minimum, and vaccination dates and registry status are unspecified."
+ }
+]

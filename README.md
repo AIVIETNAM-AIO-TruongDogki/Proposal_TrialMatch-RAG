@@ -39,7 +39,7 @@ EXCLUDED/(ELIGIBLE+EXCLUDED) in the top 10 falls $0.392\to0.265$ (95% CI of the 
 $[-0.169, -0.083]$). Official nDCG@10 does not change detectably ($p=0.51$, CI $[-0.025, +0.048]$) —
 that is "no detectable change", not proof that nothing was lost.
 
-**Controlled comparison (in progress — specs/12).** The ladder above does not show that
+**Controlled comparison (specs/12, complete).** The ladder above does not show that
 *decomposing* eligibility into criteria is what helps. Holding the LLM, patient text, criteria text and
 candidates fixed, a **whole-trial** baseline (S4: one call per trial, one verdict and score, same
 evidence rules) was run on dev 2021 before any further test-set use:
@@ -53,9 +53,25 @@ evidence rules) was run on dev 2021 before any further test-set use:
 
 S4 beats S5 on dev (nDCG diff −0.055, 95% CI [−0.082, −0.028], $p=0.0002$), also on condensed
 lists, and S5 is not significantly better than the no-LLM age/sex filter ($p=0.10$). Configuration
-is frozen (`6720e9b`); 2022 (retrospective) and 2023 (confirmatory, 37 judged questionnaire topics)
-decide the claim. Until then, the defensible value of criterion-level output is auditability, not
-ranking. Numbers: `results/_s4_vs_s5.2021.json`.
+was frozen at `6720e9b` before 2022 and 2023 were run.
+
+| Eligible nDCG@10 | Hybrid | S5 v2 | **S4** | S5 − S4 [95% CI] | p (Holm) |
+|---|---|---|---|---|---|
+| 2021 dev, 75 topics | 0.3506 | 0.4209 | **0.4758** | −0.055 [−0.082, −0.028] | 0.0005 |
+| 2022 retrospective, 50 topics | 0.4031 | 0.4705 | **0.5054** | −0.035 [−0.067, −0.003] | 0.079 |
+| 2023 confirmatory, 37 topics / 8 templates | 0.3846 | 0.4455 | **0.4852** | −0.040 [−0.087, +0.005] | 0.31 |
+
+**Confirmatory outcome: neither H1 (S5 > S4 on eligible nDCG@10) nor H2 (S5 < S4 on X/(E+X)@10) is
+confirmed;** both observed differences go the other way. The 2023 test has only 8 template units, so
+it rules out a large advantage for decomposition rather than proving S4 better; the direction holds
+with the topic as unit and when any one template is left out (`results/_sensitivity.2023.json`).
+The defensible value of criterion-level output is auditability, not ranking, and S4's verbatim
+evidence passes the same checks (≥99.6%) at ~1/7 of the output tokens. Numbers:
+`results/_s4_vs_s5.{2021,2022,2023}.json`, all tables in `paper/tables.md`.
+An LLM-assisted audit on 2022 (`results/_annotation.2022.json`) keeps S4 ahead with supplementary
+judgments added (0.546 vs 0.520) and finds S4's quotes more often relevant and sufficient; the
+supplementary labels track LLM pre-labels almost exactly and the evidence audit was labelled mostly
+by LLMs (Codex/Claude consensus, Gemini Neon tie-break), as disclosed in paper §5.4.
 
 **What is weaker than first reported.** On dev, three tiers (indexing, querying, model choice) showed
 contamination rising as relevance improved, and on test dense → hybrid raises raw contamination@10

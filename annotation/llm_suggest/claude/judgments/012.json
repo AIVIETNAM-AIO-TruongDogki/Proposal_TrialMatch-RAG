@@ -1,0 +1,197 @@
+[
+ {
+  "id": "J0241",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Infant has Hirschsprung disease (aganglionic segment, constipation), not short bowel syndrome with parenteral nutrition dependency and watery stools. Wrong condition."
+ },
+ {
+  "id": "J0242",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Bioequivalence study enrolls healthy volunteers only; patient has a bleeding disorder (likely von Willebrand disease). Wrong population."
+ },
+ {
+  "id": "J0243",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Trial studies asthma risk in infants with atopic dermatitis; patient is a 7-year-old with acute anaphylaxis after a sting. Wrong condition and age group."
+ },
+ {
+  "id": "J0244",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Trial targets HIV-infected mothers disclosing serostatus to their children; the patient is a child with anaphylaxis, and no maternal HIV is mentioned. Not relevant."
+ },
+ {
+  "id": "J0245",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Trial is melatonin for sleep disturbance in multiple sclerosis; patient has narcolepsy with cataplexy-like episodes and no MS. Wrong condition."
+ },
+ {
+  "id": "J0246",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Suspected ectopic pregnancy: amenorrhea, bleeding, positive and abnormally rising hCG, empty uterus. The adnexal mass and pain are not stated, so treated as possibly met."
+ },
+ {
+  "id": "J0247",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   5
+  ],
+  "reason": "Low back pain trial, but the patient has suspected cauda equina syndrome with radiating leg pain. [5] excludes cauda equina symptoms and compressive radiculopathy."
+ },
+ {
+  "id": "J0248",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   2,
+   3
+  ],
+  "reason": "Trial enrolls pregnant adult women for prenatal Down syndrome screening; patient is an infant already born with trisomy 21. Wrong population."
+ },
+ {
+  "id": "J0249",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   5,
+   9
+  ],
+  "reason": "Trial is for male children under 12 with hemophilia and inhibitors; patient is a 23-year-old woman, likely with von Willebrand disease. A related bleeding disorder, but the wrong condition and population."
+ },
+ {
+  "id": "J0250",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Trial studies genital warts and sexual function in adolescents; patient has a dorsal wrist ganglion cyst. Wrong condition."
+ },
+ {
+  "id": "J0251",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Trial targets adults aged 18-65 with metabolic syndrome; patient is a 15-year-old with fragile X and normal labs. Wrong condition and age."
+ },
+ {
+  "id": "J0252",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1,
+   2
+  ],
+  "reason": "55-year-old woman with primary osteoporosis, an untreated vertebral compression fracture, and no exclusions stated. The title names a Han Chinese population and she is white, so eligibility is uncertain."
+ },
+ {
+  "id": "J0253",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1,
+   6
+  ],
+  "reason": "Trial is a genetic study of constitutional thinness in adults; patient is an overweight 9-year-old with Turner syndrome. Wrong condition and age."
+ },
+ {
+  "id": "J0254",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Trial is for open-angle glaucoma or ocular hypertension; patient has bilateral cataract with no raised eye pressure reported. Wrong condition."
+ },
+ {
+  "id": "J0255",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Trial treats resistant granuloma annulare; biopsy shows lichen planus (sawtooth rete ridges, thickened granular layer). Wrong condition."
+ },
+ {
+  "id": "J0256",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Patient has osteoarthritis with knee symptoms, but the trial requires age 50-80 and she is 47."
+ },
+ {
+  "id": "J0257",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1,
+   2
+  ],
+  "reason": "Knee OA trial requires age 50 or older and no joint effusion; patient is 47 and has a knee effusion."
+ },
+ {
+  "id": "J0258",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Asbestosis is confirmed. Exclusion [1] 'other diseases' is vague; hypertension and osteoarthritis could literally exclude him, but the likely intent is other lung disease."
+ },
+ {
+  "id": "J0259",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Trial studies diaper dermatitis; the patient's diaper area is clear and he has atopic dermatitis. Wrong condition. Age 2 is also borderline for [0] and [2]."
+ },
+ {
+  "id": "J0260",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "Patient has hiatal hernia with reflux, but the trial requires recurrent non-cardiac chest pain over 3 months after cardiac workup. Prior antacid use may also count as antireflux treatment [1]."
+ }
+]

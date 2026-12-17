@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E091",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Reflux supports possible enrollment. Referral and consent are unverified, which is compatible with either verdict. A cites past medical history for a criterion about current acute bleeding. Criterion [2] is ambiguously worded as an exclusion."
+ },
+ {
+  "id": "E092",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "Age alone cannot establish weight. A relies on an assumed weight, while B independently supports exclusion under [14] with biopsy evidence of another cause of constipation. Both overlook the trial's stated age range of 7–17 years."
+ },
+ {
+  "id": "E093",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The patient is starting glucocorticoid replacement, so she fails [0], which requires a stable dose for at least three months before entry. A cites the start of therapy. B cites unrelated exclusions and misses [0]."
+ },
+ {
+  "id": "E094",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The biopsy findings support possible pleural malignancy in the setting of a symptomatic effusion. Both outputs overstate the certainty of malignancy, but the tentative verdict is supported without definitive confirmation. The vignette shows no decisive disqualifier."
+ },
+ {
+  "id": "E095",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "Both outputs use gestational age at delivery to satisfy [3], which concerns an ongoing pregnancy at enrollment. The patient is already 15 weeks old and cannot meet the prenatal enrollment criteria. B's general statement about the infant's health does not address transplant history."
+ },
+ {
+  "id": "E096",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "The bleeding history and abnormal assays support a chronic bleeding disorder relevant to exclusion [6]. A assumes the presenting bleeding has no chronic cause. B treats unreported BMI and cycle details as violations. Neither accounts for the bleeding-disorder evidence."
+ },
+ {
+  "id": "E097",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite ferritin of 550 μg/L, above the 50–100 μg/L inclusion range in [1]. B assumes a weight above 50 kg, but the ferritin result independently establishes ineligibility."
+ },
+ {
+  "id": "E098",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A provides no quotes and misses [1], which requires a premature newborn in neonatal care. B establishes ineligibility from the patient's stated age of seven years. B's additional quotes about wheezing and age do not address the cited syndrome or multiple-birth exclusions."
+ },
+ {
+  "id": "E099",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The endoscopy supports the suspicious gastric lesion pathway in [1], and the patient meets the age requirement. Both outputs overstate diagnostic confirmation, but the trial accepts suspicious lesions pending further evaluation, so the verdict does not depend on confirmation."
+ },
+ {
+  "id": "E100",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "The echocardiogram establishes a structural abnormality sufficient for exclusion under [15], which A cites. B relies on [13], which requires a documented cause of syncope. The echocardiogram does not document that causal link, and B omits [15]."
+ }
+]

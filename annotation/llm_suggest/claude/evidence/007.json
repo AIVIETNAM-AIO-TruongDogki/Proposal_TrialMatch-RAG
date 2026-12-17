@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E071",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A pairs every exclusion with an unrelated PMH sentence (hypertension and hypercholesterolemia) and never cites the knee OA inclusion. B cites knee pain plus osteophytes on x-ray, which supports not ruled out. No exclusion is clearly met."
+ },
+ {
+  "id": "E072",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite LMP 10 weeks (>42 days), vaginal spotting and ectopic suspicion. Any one of these is enough for ineligible. The quoted β-hCG differs from the text only by letter case."
+ },
+ {
+  "id": "E073",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Inclusion [0] adrenal insufficiency and [1] Cushing's are alternatives. A labels [1] violated and calls the patient ineligible, which is a mislabel. B correctly cites [0], Addison disease, for not ruled out."
+ },
+ {
+  "id": "E074",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite hysterectomy candidacy for benign adenomyosis, which meets the only inclusion. The negative β-hCG rules out pregnancy. Both support not ruled out."
+ },
+ {
+  "id": "E075",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the confirmed Sjogren diagnosis and age 40, so the age <16 exclusion is not met. This is enough for not ruled out, and no exclusion is clearly met."
+ },
+ {
+  "id": "E076",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the 15-minute transient visual episode against the only inclusion. The 8-day window is not stated but is plausibly met (acute ED visit), so missing info is not a violation."
+ },
+ {
+  "id": "E077",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "The transilluminating dorsal mass is a ganglion, which exclusion [14] rules out. A even calls it a ganglion but misses [14]. B cites [14], but its only quote ('wrist mass') does not show a ganglion. The ganglion label is inferred from transillumination, not stated."
+ },
+ {
+  "id": "E078",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the confirmed ET and age 60, which supports not ruled out. B attaches 'no other medical conditions' to the metal-implant, device and vision/hearing exclusions, and that quote is not about those items."
+ },
+ {
+  "id": "E079",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The trial enrolls alternative cohorts (AD, MCI, at-risk, controls). The patient meets the AD cohort criteria [0-2]. B marks the MCI and control cohort criteria violated and concludes ineligible, which is a mislabel. A's not ruled out is supported."
+ },
+ {
+  "id": "E080",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite age 24 against the inclusion for infants aged 4-12 weeks. This alone settles ineligible."
+ }
+]

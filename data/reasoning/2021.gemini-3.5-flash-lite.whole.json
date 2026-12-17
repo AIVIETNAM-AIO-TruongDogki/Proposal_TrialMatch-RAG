@@ -48838,6 +48838,44 @@
      "patient_evidence_ok": true
     }
    ]
+  },
+  "2021_6|NCT02112279": {
+   "n_criteria": 8,
+   "seconds": 1.64,
+   "prompt_tokens": 1026,
+   "output_tokens": 222,
+   "valid": true,
+   "eligibility_score": 0.85,
+   "decision": "likely_eligible",
+   "decisive_criteria": [
+    {
+     "criterion_idx": 0,
+     "criterion_quote": "Patients must be 18 years of age or older",
+     "patient_evidence": "Patient is a 55yo woman",
+     "effect": "supports"
+    },
+    {
+     "criterion_idx": 3,
+     "criterion_quote": "Patients must have failed at least two courses of appropriate antibiotic therapy for C. diff to be a candidate for this procedure -",
+     "patient_evidence": "She has a history of 2 prior C diff infections",
+     "effect": "supports"
+    }
+   ],
+   "rationale": "The patient meets the age and prior C. diff infection history requirements. Most other criteria lack explicit timing details regarding the 10 days prior to procedure, but nothing stated rules her out.",
+   "evidence_check": [
+    {
+     "criterion_idx": 0,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    },
+    {
+     "criterion_idx": 3,
+     "idx_valid": true,
+     "criterion_quote_ok": true,
+     "patient_evidence_ok": true
+    }
+   ]
   }
  }
 }

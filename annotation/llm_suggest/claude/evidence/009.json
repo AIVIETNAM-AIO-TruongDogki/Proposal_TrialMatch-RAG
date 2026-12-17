@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E091",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "All quotes are verbatim. Acid reflux plausibly fits the endoscopy-referral inclusion. No exclusion is contradicted, so 'not ruled out' is supported in both. A's use of 'medical history unremarkable' for the exclusions is loose but on topic."
+ },
+ {
+  "id": "E092",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "Weight is not stated; the <18 kg conclusion is inferred from age 7 months, though the inference is safe. B also infers Hirschsprung from 'absence of ganglia' for crit 14. Both verdicts are correct, and the weight criterion settles eligibility."
+ },
+ {
+  "id": "E093",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The patient was just diagnosed and is only starting therapy. That fails crit 0 (diagnosed >6 months, stable dose ≥3 months), and A cites it correctly. B never addresses crit 0, so its 'not ruled out' is unsupported."
+ },
+ {
+  "id": "E094",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The biopsy is consistent with pleural malignancy (mesothelioma), and the bloody effusion with dyspnea fits MPE. Nothing contradicts any exclusion. 'Not ruled out' is supported, and all quotes are verbatim."
+ },
+ {
+  "id": "E095",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The trial enrols pregnant women. The patient is an infant, so 'Singleton pregnancy' and Panorama screening clearly fail. Both outputs misapply the infant's birth gestational age to crit 3. Neither cites the population mismatch, so 'not ruled out' is unsupported."
+ },
+ {
+  "id": "E096",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "The labs show a bleeding disorder (likely von Willebrand), a systemic or organic cause of HMB that meets crit 3/6. A mislabels crit 6 as satisfied. B treats missing regularity and BMI information as a violation, even though monthly cycles suggest regularity, and misses the bleeding disorder."
+ },
+ {
+  "id": "E097",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Ferritin of 550 is outside the required 50–100, an explicit violation. Both outputs cite it verbatim. B's inference about weight does not affect the verdict."
+ },
+ {
+  "id": "E098",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The trial is for mothers of premature newborns, and the patient is a 7-year-old. A cites nothing, so quote checks pass trivially, and it misses the clear crit 1 mismatch. B cites crit 1 correctly, but its wheezes and 'girl is brought' quotes have nothing to do with crit 6 or crit 7."
+ },
+ {
+  "id": "E099",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The gastric signet-ring adenocarcinoma matches the malignant-lesion inclusion, and the age criterion is met. No exclusion applies, so 'not ruled out' is well supported by both. All quotes are verbatim."
+ },
+ {
+  "id": "E100",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "Asymmetric septal hypertrophy is structural heart disease, which crit 15 excludes; A cites it directly. B relies only on crit 13, which needs HCM documented as the source of syncope. The text does not state that, so B's verdict rests on an inference."
+ }
+]

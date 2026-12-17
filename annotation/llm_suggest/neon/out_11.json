@@ -1,0 +1,1 @@
+[{"id":"E070","a":{"A.unstated_inference":"yes"}},{"id":"E072","a":{"A.quote_exists":"yes","B.quote_exists":"yes"}},{"id":"E073","a":{"A.quote_relevant":"no"}},{"id":"E081","a":{"A.quote_relevant":"yes","A.quote_sufficient":"yes","A.decisive_missed":"no","B.quote_relevant":"no","B.unstated_inference":"no"}}]

@@ -1,0 +1,161 @@
+[
+ {
+  "id": "J0121",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The biopsy (sawtooth rete ridges, band-like infiltrate) and oral lesions point to lichen planus, not erosive pustular dermatosis. She has no pustules or erosions, and she is young rather than elderly."
+ },
+ {
+  "id": "J0122",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   2,
+   4
+  ],
+  "reason": "Boy with DMD confirmed by biopsy. The nonsense mutation, steroid use and 6MWD are not stated, and missing information is not a violation. Only 10-15% of DMD is nonsense-mutation, hence uncertain."
+ },
+ {
+  "id": "J0123",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Anaphylaxis after an insect sting (hypotension, urticarial plaques, wheeze). The registry is for severe drug reactions (SJS/TEN/DRESS/AGEP/GBFDE)."
+ },
+ {
+  "id": "J0124",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Suspected ectopic pregnancy. The trial studies recurrent pregnancy loss in non-pregnant women. Her condition does not match, and the current pregnancy would also violate [2]."
+ },
+ {
+  "id": "J0125",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "70-year-old with Alzheimer disease diagnosed by NIA-AA criteria, which meets >55. The site and insurance criteria are not stated, so they are treated as possibly met."
+ },
+ {
+  "id": "J0126",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   3,
+   4
+  ],
+  "reason": "2-year-old with probable atopic dermatitis, within 12-36 months. Vaccinations are up to date, but varicella timing and AD severity are not stated. Treated as possibly met."
+ },
+ {
+  "id": "J0127",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "38-year-old with PCR-confirmed COVID, fever, cough, chills and myalgia. Meets the age and symptom criteria, and no exclusion applies."
+ },
+ {
+  "id": "J0128",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   3
+  ],
+  "reason": "[3] needs syncope 'without any other obvious cause'. Exertional syncope with septal hypertrophy and a murmur suggests HCM as an obvious cause. HCM is not on exclusion list [9], hence uncertain."
+ },
+ {
+  "id": "J0129",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "MMRV vaccine trial in healthy children. The patient presents with chronic atopic dermatitis, and allergic disease is excluded [1]. Varicella vaccination is likely already done [5]. X is defensible."
+ },
+ {
+  "id": "J0130",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "15-year-old with fragile X confirmed (FMR1 CGG expansion), within the 3.5-16 summary range. Takes no medications. No exclusion is met."
+ },
+ {
+  "id": "J0131",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "[0] adults only. The patient is a 2-year-old with atopic dermatitis. The trial disease matches but the age does not (rule 2). N is defensible as wrong age group by design."
+ },
+ {
+  "id": "J0132",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "8-year-old male with DMD confirmed by muscle biopsy, which meets [0]. Cardiac function, steroids and labs are not stated. No exclusion is clearly met."
+ },
+ {
+  "id": "J0133",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Asbestosis with pleural disease and no COVID. The trial is for COVID patients presenting to hospital, so the condition does not match."
+ },
+ {
+  "id": "J0134",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "25-year-old with narcolepsy and cataplexy. The trial is for sleep disturbance in Alzheimer disease, age ≥55."
+ },
+ {
+  "id": "J0135",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "39-year-old with gouty arthritis of the MTP joint. Indonesian nationality and the Tomohon clinic are not stated, which is treated as possibly met. No other inflammatory arthritis."
+ },
+ {
+  "id": "J0136",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "Acute suspected cauda equina syndrome. The trial is for chronic (≥6 months) function-limiting low back pain treated by adhesiolysis. The condition only partly overlaps, so X is defensible."
+ },
+ {
+  "id": "J0137",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Sarcoidosis (noncaseating granulomas, hilar nodes, raised ACE). The trial is for non-Hodgkin lymphoma."
+ },
+ {
+  "id": "J0138",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1,
+   5
+  ],
+  "reason": "Lateral epicondylitis matches, but the pain has lasted since last year. [1] requires pain for less than 12 weeks and [5] excludes pain over 12 weeks."
+ },
+ {
+  "id": "J0139",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "25-year-old outpatient with narcolepsy. The trial is delirium prophylaxis in hospitalized patients aged ≥65."
+ },
+ {
+  "id": "J0140",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "C282Y homozygous, age 51, ferritin 550 (300-1000) and raised transferrin saturation of 55%. BMI 24. No venesection is mentioned."
+ }
+]

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E001",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A quotes the biopsy findings that support a different skin disease from those required by criterion 0. The text leaves the lichen planus diagnosis implicit. B gives no quotes and misses the mismatch with the required histology."
+ },
+ {
+  "id": "E002",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both outputs quote the patient's age of 15 and the requirement to be older than 18. That explicit age mismatch settles the verdict."
+ },
+ {
+  "id": "E003",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A identifies the unknown prior-study participation in its rationale and supplies no quoted evidence. B's quotes address only sex-related exclusions. The required prior visits remain unverified, so neither output misses an established disqualifier."
+ },
+ {
+  "id": "E004",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both quote an age within range and a testosterone value below the threshold. The draw time is unknown, so calling the morning criterion satisfied overstates the evidence. The provisional verdict can stand with the draw time unknown."
+ },
+ {
+  "id": "E005",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A's age and elevated cortisol quotes support possible enrollment in the hypercortisolism group. B uses stated findings to apply criteria from other groups as disqualifiers. Its general presentation quote does not address several exclusions, including incapability. No applicable disqualifier is established."
+ },
+ {
+  "id": "E006",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both quote a listed swallowing symptom and an age above the exclusion cutoff. B overstates what the medical history establishes about the ability to follow directions. The provisional verdict does not depend on that ability being confirmed."
+ },
+ {
+  "id": "E007",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A treats bleeding symptoms as proof of a separate bleeding disorder. The text does not establish that diagnosis. B quotes factor VIII activity below the threshold, which supports its provisional verdict while carrier status and other requirements remain unknown."
+ },
+ {
+  "id": "E008",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the shared maximum age of 21 and the patient's age of 23. A also assumes the bleed and DDAVP use occurred within the exclusion windows. The age limit alone settles both verdicts."
+ },
+ {
+  "id": "E009",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite age 24 against the stated range of 8–18. A also attaches smoking and medication status to an exclusion about a history of blood clotting problems, blindness, deafness, or cancer. That quote does not address the exclusion."
+ },
+ {
+  "id": "E010",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A's exposure quote does not establish the asbestosis diagnosis its verdict relies on. Both miss criterion 1's requirement for absence of another diagnosis and the uncited biopsy findings supporting asbestos-related fibrosis. B's age and sex quotes do not address that competing diagnosis."
+ }
+]

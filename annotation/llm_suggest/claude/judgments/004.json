@@ -1,0 +1,187 @@
+[
+ {
+  "id": "J0081",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Biopsy-confirmed gastric adenocarcinoma meets 'gastric cancer patients'; not lymphoma or GIST. Hospital site and early-stage status are not stated, so they count as possibly met."
+ },
+ {
+  "id": "J0082",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Trial is for dental extractions in patients on dual antiplatelet therapy. Patient has a von Willebrand-type inherited bleeding disorder and takes no medications. The bleeding context partly overlaps, so X is defensible."
+ },
+ {
+  "id": "J0083",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   3,
+   2
+  ],
+  "reason": "Obese adult (BMI 31) of eligible age, but the trial excludes GERD symptoms [3] and he has heartburn and acid reflux. He has also taken antacids [2]."
+ },
+ {
+  "id": "J0084",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Patient has dermatomyositis (anti-Jo-1/MDA5, perifascicular inflammation), not rheumatoid arthritis. The trial requires RA and excludes neuromuscular disease."
+ },
+ {
+  "id": "J0085",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   9
+  ],
+  "reason": "AD patient fits the AD arm, but type 2 diabetes is a chronic endocrine condition [9]. E is defensible if only uncontrolled diabetes [10] is meant to exclude."
+ },
+ {
+  "id": "J0086",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Findings (loss of red reflex, night glare, normal fields) suggest cataract, not AMD. The trial is a follow-up of AMD patients from a prior NIH study."
+ },
+ {
+  "id": "J0087",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Trial is spinal cord stimulation for failed back surgery syndrome. Patient has acute suspected cauda equina syndrome and no back surgery is mentioned. Back and leg pain partly overlap, so X is possible."
+ },
+ {
+  "id": "J0088",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Trial requires AMD. The patient's presentation suggests cataract, and AMD is not diagnosed."
+ },
+ {
+  "id": "J0089",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Patient has narcolepsy (cataplexy, hypnagogic hallucinations, short MSLT latency with early REM). Trial is for relapsing-remitting MS with insomnia and fatigue."
+ },
+ {
+  "id": "J0090",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Patient has asbestosis. The trial requires systemic sclerosis."
+ },
+ {
+  "id": "J0091",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Patient has a dorsal wrist ganglion cyst. Trial is for lipedema or Dercum's disease in postmenopausal women or men aged 20-65."
+ },
+ {
+  "id": "J0092",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Atopic dermatitis matches, but the trial is in adults and requires weight of at least 110 lb, which a 2-year-old cannot meet. N is defensible as wrong age group by design."
+ },
+ {
+  "id": "J0093",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   5
+  ],
+  "reason": "Confirmed fragile X full mutation and medically stable. Prior testing at Esoterix is not stated, so it counts as possibly met. As a minor, a guardian can consent [5]."
+ },
+ {
+  "id": "J0094",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "Confirmed primary Sjogren's with xerostomia and gritty eyes; adult. No exclusion is stated. Prior screening protocol participation is not stated, so it counts as possibly met."
+ },
+ {
+  "id": "J0095",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Reflux symptoms and upper abdominal tenderness meet inclusion; no dysphagia, weight loss, bleeding or malignancy. Referral to the VA endoscopy unit is not stated."
+ },
+ {
+  "id": "J0096",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   10
+  ],
+  "reason": "AD patient fits the AD arm, but type 2 diabetes is a chronic endocrine condition [10]. E is defensible if only uncontrolled diabetes [11] is meant to exclude."
+ },
+ {
+  "id": "J0097",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   4
+  ],
+  "reason": "Radicular low back pain into the left leg fits the trial. Duration, failed epidural injections and MRI are not stated, so they count as possibly met. The acute cauda equina picture makes X or N plausible."
+ },
+ {
+  "id": "J0098",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Likely HCM fits the trial condition, but the trial is limited to patients 21 or younger evaluated in 1977-2002. Patient is 23."
+ },
+ {
+  "id": "J0099",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   8
+  ],
+  "reason": "Trial is a bioequivalence study in healthy volunteers. Patient has a bleeding disorder (likely von Willebrand disease)."
+ },
+ {
+  "id": "J0100",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   8
+  ],
+  "reason": "Trial is a bioequivalence study in healthy volunteers. Patient has a bleeding disorder (likely von Willebrand disease)."
+ }
+]

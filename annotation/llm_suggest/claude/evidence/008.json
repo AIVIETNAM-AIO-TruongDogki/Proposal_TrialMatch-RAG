@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E081",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "reason": "Trial is for adults and needs weight ≥110 lbs. A rules the 2-year-old out on weight, but weight is inferred from age, not stated. B misses the weight/adult criterion and treats the rash as an atopic dermatitis diagnosis the text never states, so its 'not ruled out' is unsupported."
+ },
+ {
+  "id": "E082",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite criterion 5, which excludes FGFR3 variants causing achondroplasia. Genetic testing explicitly confirms achondroplasia. The quotes are verbatim and the exclusion is decisive."
+ },
+ {
+  "id": "E083",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "Both cite only age (B also sex). Neither addresses criterion 0, 'recurrent effusion of unknown origin': a biopsy already shows epithelioid cells with long microvilli (mesothelioma-like), so the origin is arguably known. Defensible either way; flagged uncertain."
+ },
+ {
+  "id": "E084",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Type 2 diabetes explicitly meets exclusion 5 (cerebrovascular risk factors including diabetes), and both cite it. B also wrongly applies healthy-control inclusion 0 to an AD patient, who could enter under criterion 1, but the diabetes exclusion still carries its verdict."
+ },
+ {
+  "id": "E085",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "Trial requires persistent pain after open hernia repair. The patient is only scheduled for laparoscopic repair. A cites this correctly. B cites only the alcohol exclusion and misses inclusion 0, which settles ineligibility."
+ },
+ {
+  "id": "E086",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "Age is fine and nothing explicitly excludes him, so 'not ruled out' is defensible. B labels criterion 1 'violated' because antacids gave no relief, but PPI response is simply unstated (missing ≠ violation). That mislabel contradicts B's own verdict."
+ },
+ {
+  "id": "E087",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Age 43, BMI 23 and adenomyosis fit. A attaches the hysterectomy/adenomyosis quote to the MRI-contraindication criterion, where it is not relevant. A also marks MRI confirmation 'satisfied' although no MRI is stated, but the verdict does not depend on it."
+ },
+ {
+  "id": "E088",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A excludes under 'known cause of pleural effusions' by reading the biopsy as mesothelioma. Plausible, but that diagnosis is inferred, not stated. B cites only age and laterality and ignores the biopsy, which bears directly on exclusion 6."
+ },
+ {
+  "id": "E089",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Age 15 and a cytogenetically confirmed fragile X diagnosis fit the trial. The CGI-S score is missing, which is not a violation. All quotes are verbatim. A's 'no medications' quote for acamprosate hypersensitivity is weak but acceptable."
+ },
+ {
+  "id": "E090",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "Trial requires ectopic ACTH secretion. A infers a pituitary source from high-dose dexamethasone suppression with high-normal ACTH: sound, but the text never states the source. B does not address criterion 0 and cites only peripheral criteria."
+ }
+]

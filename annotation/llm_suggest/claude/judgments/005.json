@@ -1,0 +1,184 @@
+[
+ {
+  "id": "J0101",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Osteoporosis with a vertebral compression fracture fits the trial's target, but the patient is 55 and inclusion [0] requires age 60 or older."
+ },
+ {
+  "id": "J0102",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The child has an acute allergic reaction or anaphylaxis after a sting. The trial is for skin disease in pediatric heart-transplant patients, and she has had no transplant."
+ },
+ {
+  "id": "J0103",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "Recurrent atopic-dermatitis-like rash with a clear diaper area, in a 2-year-old. The trial is for irritant diaper dermatitis at 3-18 months. Wrong condition; X for age is also defensible."
+ },
+ {
+  "id": "J0104",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The patient appears to have von Willebrand disease with bleeding after a dental extraction. The trial covers excessive bleeding after cardiac surgery."
+ },
+ {
+  "id": "J0105",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Dorsal wrist ganglion cyst. The trial is for women undergoing reduction mammoplasty."
+ },
+ {
+  "id": "J0106",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Adult seen in the ED after exertional syncope, with structural heart disease (septal hypertrophy). This matches cardiac-syncope profile A. No exclusion is explicitly met."
+ },
+ {
+  "id": "J0107",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Overt dermatomyositis; interstitial lung disease is not documented. The trial is for ILD with weak ANA and no overt connective-tissue disease, so the condition does not match."
+ },
+ {
+  "id": "J0108",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   12
+  ],
+  "reason": "Iron overload with ferritin above 250 partly fits, but exclusion [12] explicitly excludes hemochromatosis with C282Y homozygosity. No NAFLD is stated, so N is also defensible."
+ },
+ {
+  "id": "J0109",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1,
+   2,
+   3,
+   22
+  ],
+  "reason": "HFE C282Y hemochromatosis with raised transferrin saturation. This is neither ferroportin disease (normal saturation required) nor dysmetabolic hepatosiderosis (no other iron cause allowed), and labs are not normal for the control arm."
+ },
+ {
+  "id": "J0110",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The infant has Hirschsprung disease. The trial is for neonates with gastroschisis."
+ },
+ {
+  "id": "J0111",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Suspected cauda equina syndrome in an adult. The trial is for bowel dysfunction caused by spina bifida."
+ },
+ {
+  "id": "J0112",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   6,
+   0
+  ],
+  "reason": "Unilateral bloody effusion, but the biopsy already shows epithelioid cells with long microvilli, consistent with mesothelioma. A known cause excludes him under [6]; the trial wants undiagnosed effusions."
+ },
+ {
+  "id": "J0113",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Reduced bilateral acuity with night-driving problems meets the only criterion, eye impairment. The trial focuses on glaucoma, diabetic eye disease and hemianopia, not cataract, so N is defensible."
+ },
+ {
+  "id": "J0114",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Suspected ectopic pregnancy. The trial studies IVF outcome predictors in infertile women."
+ },
+ {
+  "id": "J0115",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The patient has dermatomyositis. The trial studies RA biomarkers, with SLE, psoriasis and systemic sclerosis as disease controls."
+ },
+ {
+  "id": "J0116",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   1,
+   0
+  ],
+  "reason": "Papulopustular rosacea in a 41-year-old. The trial is for moderate-to-severe acne vulgaris at ages 12-25."
+ },
+ {
+  "id": "J0117",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The patient is an infant with Down syndrome. The trial enrolls pregnant women for prenatal aneuploidy screening."
+ },
+ {
+  "id": "J0118",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Lichen planus in a 27-year-old. The trial enrolls acne vulgaris patients and healthy controls aged 18-25."
+ },
+ {
+  "id": "J0119",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Adult inguinal hernia, but the trial is designed for infants (per the summary), so the age group is wrong by design. X is defensible because the only listed criterion is met."
+ },
+ {
+  "id": "J0120",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "47-year-old with osteoarthritis, a knee effusion and inflammation signs. Radiography and VAS are not stated, so they count as possibly met. The likely Baker's cyst is not an explicit exclusion."
+ }
+]

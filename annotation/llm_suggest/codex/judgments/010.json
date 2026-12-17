@@ -1,0 +1,155 @@
+[
+ {
+  "id": "J0201",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She is in the first trimester with positive β-hCG, no intrauterine gestational sac on ultrasound, and normal vital signs."
+ },
+ {
+  "id": "J0202",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "He has confirmed COVID-19, but his mild presentation and normal respiratory vital signs are inconsistent with the required severe respiratory presentation."
+ },
+ {
+  "id": "J0203",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Sun-triggered facial redness with telangiectasias and papules suggests rosacea. The trial targets recurrent perimenstrual acne."
+ },
+ {
+  "id": "J0204",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   3
+  ],
+  "reason": "She has primary Sjögren’s syndrome and appears to have childbearing potential given her age and reproductive history, although current fertility is unstated."
+ },
+ {
+  "id": "J0205",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "He has oculocutaneous albinism and is four years old. The trial requires participants to be at least 12."
+ },
+ {
+  "id": "J0206",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His eye findings are associated with oculocutaneous albinism. The study enrolls children who require examination for corneal opacity."
+ },
+ {
+  "id": "J0207",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   2
+  ],
+  "reason": "His symptoms match the trial’s clinical definition of tennis elbow. He is 17, below the trial’s minimum age of 35."
+ },
+ {
+  "id": "J0208",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The gastric lesion shows diffuse-type adenocarcinoma with signet ring cells. Stage and resectability are unstated, and the text establishes no exclusion."
+ },
+ {
+  "id": "J0209",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Her workup shows an upper esophageal outpouching. The study targets early esophageal cancer and Barrett’s dysplasia, though she could fit the control pathway if gastroscopy were planned."
+ },
+ {
+  "id": "J0210",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His pleural effusion and thickening prompted aspiration and biopsy. The biopsy raises suspicion for a specific diagnosis, but a final diagnosis is unstated."
+ },
+ {
+  "id": "J0211",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The barium swallow shows an upper esophageal outpouching. The study targets Barrett’s esophagus with histologically confirmed intestinal metaplasia."
+ },
+ {
+  "id": "J0212",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Her dorsal wrist mass is consistent with a ganglion cyst, a listed condition. The trial requires upper-extremity surgery, and her surgical plans are unstated."
+ },
+ {
+  "id": "J0213",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "He is an adult with symptomatic, PCR-confirmed COVID-19, which fits the confirmed-infection cohort."
+ },
+ {
+  "id": "J0214",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She has diabetes and documented hearing loss. Her tympanic perforation and pearly middle-ear mass do not match the listed otoscopy exclusions."
+ },
+ {
+  "id": "J0215",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Generalized raised plaques, wheezing, and hypotension after a suspected sting fit anaphylaxis. The study accepts patients of all ages."
+ },
+ {
+  "id": "J0216",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "She has oral and ocular sicca symptoms. Her prior Sjögren’s diagnosis could exclude her under criterion 17, but the diagnostic criteria used are unstated."
+ },
+ {
+  "id": "J0217",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   2
+  ],
+  "reason": "She has an acute urticarial rash with hypotension and wheezing consistent with severe anaphylaxis, an explicit exclusion. She is also younger than the adult study population."
+ },
+ {
+  "id": "J0218",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His PCR-confirmed COVID-19 and cough fit the study’s respiratory setting. Whether pneumonia was suspected or a chest CT was requested is unstated."
+ },
+ {
+  "id": "J0219",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her cyclical pain is associated with adenomyosis. The trial treats cyclical breast pain."
+ },
+ {
+  "id": "J0220",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   4
+  ],
+  "reason": "Her Lyme disease presents as a single recent erythema migrans lesion, consistent with early localized infection. The trial requires disseminated Lyme disease."
+ }
+]

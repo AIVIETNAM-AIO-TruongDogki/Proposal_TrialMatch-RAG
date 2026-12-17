@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E031",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A infers alcohol abuse from increased drinking and cites general health for a criterion about cognition and consent. B cites confirmed essential tremor and bilateral upper-limb findings, which support the provisional verdict."
+ },
+ {
+  "id": "E032",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A acknowledges diagnostic uncertainty but only cites the patient's age. B uses current ear ringing to infer prior tinnitus. The narrative gives no history establishing that exclusion."
+ },
+ {
+  "id": "E033",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "Both outputs cite the infant's age, which independently establishes ineligibility. A mislabels the under-18 exclusion as satisfied. Both omit the gestational inclusion criterion [3], which a postnatal infant cannot meet."
+ },
+ {
+  "id": "E034",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the required symptom duration. B also cites prior treatment, but its timing is unknown and the current ointment is for eczema. The record leaves recent elbow treatment and specific provocation test results open, supporting the provisional verdict."
+ },
+ {
+  "id": "E035",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A supplies no quotes, so neither quote check has a counterexample and the verdict has no cited support. B's routine-checkup quote gives no treatment location. B infers that the patient received no care at the required hospital."
+ },
+ {
+  "id": "E036",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites age alone and misses the disseminated-disease requirement [4]. B cites the localized erythema migrans presentation, which the trial description identifies with early Lyme disease, and ties it to the required disseminated presentation."
+ },
+ {
+  "id": "E037",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "A cites age and IUD use, which provide no support for the required rosacea-free history. B's facial-redness quote is relevant to rosacea, but redness alone cannot establish the rosacea history that B assumes."
+ },
+ {
+  "id": "E038",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both cite the stated glucocorticoid replacement, which meets the exclusion as written. B also cites the explicit absence of other conditions, establishing that the patient lacks the required long-standing type 1 diabetes [0]."
+ },
+ {
+  "id": "E039",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "The stated age of seven establishes failure of the minimum age criterion [1]. A gives the correct verdict but attaches the age quote to gestational age at delivery, leaving the decisive age criterion uncited. B supplies no quotes and misses the same criterion."
+ },
+ {
+  "id": "E040",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A's age, hand symptoms, imaging, and analgesic response support the provisional verdict, but its hypertension history is unrelated to prior trial enrollment. B cites qualifying age and relevant pain severity. The pain description leaves the numeric threshold unverified, which does not establish ineligibility."
+ }
+]

@@ -1,0 +1,153 @@
+[
+ {
+  "id": "J0241",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The biopsy shows distal intestinal aganglionosis with constipation. The study targets short bowel syndrome with increased stool output."
+ },
+ {
+  "id": "J0242",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study recruits healthy volunteers for amlodipine bioequivalence testing. She has recurrent mucosal bleeding and abnormal coagulation results."
+ },
+ {
+  "id": "J0243",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "This is an acute reaction after a suspected sting in a seven-year-old. The study follows infants with atopic dermatitis or eczema."
+ },
+ {
+  "id": "J0244",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study concerns HIV disclosure by mothers with HIV. The vignette concerns a child's acute reaction after a suspected sting."
+ },
+ {
+  "id": "J0245",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her sleep attacks and rapid REM onset suggest narcolepsy. The trial targets sleep disturbance associated with multiple sclerosis or clinically isolated syndrome."
+ },
+ {
+  "id": "J0246",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Spotting, an abnormal β-hCG rise, and an empty uterus fit suspected ectopic pregnancy. The ultrasound description leaves adnexal mass status unstated."
+ },
+ {
+  "id": "J0247",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   5
+  ],
+  "reason": "Radiating low back pain and an absent anal reflex prompted evaluation for cauda equina syndrome. Criterion 5 excludes cauda equina symptoms."
+ },
+ {
+  "id": "J0248",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "This study enrolls pregnant adults for prenatal trisomy 21 testing. The patient is a 15-week-old infant with confirmed trisomy 21."
+ },
+ {
+  "id": "J0249",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "This trial targets boys under 12 with hemophilia A or B and inhibitors. The patient is an adult woman with mucosal bleeding and reduced collagen-binding activity."
+ },
+ {
+  "id": "J0250",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She presents for a wrist mass. The study recruits adolescents with genital warts or healthy adolescents attending contraceptive counseling."
+ },
+ {
+  "id": "J0251",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The vignette concerns a 15-year-old with fragile X syndrome. The trial targets adults with metabolic syndrome."
+ },
+ {
+  "id": "J0252",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "She has osteoporosis with a thoracic fracture. The trial title specifies Han Chinese and the condition field lists lower-leg fracture. She is described as white, and the numbered criteria leave ancestry and fracture site unspecified."
+ },
+ {
+  "id": "J0253",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She is an overweight nine-year-old with a 45,X karyotype. The study recruits adults from families with constitutional thinness."
+ },
+ {
+  "id": "J0254",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Progressive blurred vision and loss of the red reflex suggest cataracts. The trial targets primary open-angle glaucoma or ocular hypertension."
+ },
+ {
+  "id": "J0255",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The oral lesions and sawtooth rete ridges suggest lichen planus. The trial targets treatment-resistant granuloma annulare."
+ },
+ {
+  "id": "J0256",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Her knee symptoms and osteoarthritis fit the trial, but she is 47 and criterion 0 requires age 50 to 80."
+ },
+ {
+  "id": "J0257",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0,
+   1
+  ],
+  "reason": "She is 47, below the minimum age of 50, and has a documented knee effusion. The inclusion criteria require knee pain without effusion."
+ },
+ {
+  "id": "J0258",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "The findings fit asbestosis, and he has hypertension and osteoarthritis. Criterion 1 excludes other diseases, though its wording leaves unclear whether it covers nonpulmonary conditions."
+ },
+ {
+  "id": "J0259",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The rash affects the cheeks and upper extremities, and the diaper area is clear. The study targets diaper dermatitis."
+ },
+ {
+  "id": "J0260",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "He already tried OTC antacids for reflux. Criterion 1 excludes prior empiric antireflux treatment, though it is unclear whether his self-treatment counts as a regimen."
+ }
+]

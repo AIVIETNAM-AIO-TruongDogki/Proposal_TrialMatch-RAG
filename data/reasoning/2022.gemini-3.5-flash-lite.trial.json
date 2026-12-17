@@ -100706,6 +100706,470 @@
    "seconds": 3.48,
    "prompt_tokens": 1129,
    "output_tokens": 811
+  },
+  "2022_31|NCT01161108": {
+   "decisions": [
+    {
+     "criterion_idx": 0,
+     "section": "inclusion",
+     "label": "violated",
+     "criterion_quote": "Children aged 5-17 years",
+     "patient_evidence": "A 25-year-old woman comes to the clinic with her roommate.",
+     "reasoning": "The patient is 25 years old, which violates the age range of 5-17 years."
+    },
+    {
+     "criterion_idx": 1,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Children with epilepsy with at least 2 partial or generalized seizures per month over the last 3 months prior to starting the trial",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention epilepsy or seizures."
+    },
+    {
+     "criterion_idx": 2,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Children with neurodevelopmental disability, i.e. significant delay in development requiring special educational setting or educational assistant",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention any neurodevelopmental disability or educational status."
+    },
+    {
+     "criterion_idx": 3,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Anti-epileptic drugs (AED's) expected to remain unchanged for duration of trial (14 weeks)",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention anti-epileptic drugs."
+    },
+    {
+     "criterion_idx": 4,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Not currently using melatonin or any other medication for sleep",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not state whether the patient is using melatonin or other sleep medications."
+    },
+    {
+     "criterion_idx": 5,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Chronic insomnia - reported by parent(s) to include one of the following: sleep onset latency of greater than one hour, duration of sleep less than 8.5 hours per night with either/or both these problems occurring at least 3 nights per week and that have occurred 3 months prior to trial, or night wakings of more than 2 per night for same time period",
+     "patient_evidence": "",
+     "reasoning": "The narrative presents symptoms suggestive of narcolepsy but does not mention chronic insomnia criteria details or parent reports."
+    },
+    {
+     "criterion_idx": 6,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Planned epilepsy surgery or change in AED's during treatment trial",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention epilepsy surgery or AED changes."
+    },
+    {
+     "criterion_idx": 7,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Sleep disturbances that are treatable such as obstructive sleep apnea",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention obstructive sleep apnea or other treatable sleep disturbances."
+    },
+    {
+     "criterion_idx": 8,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Allergy or severe adverse effects to melatonin",
+     "patient_evidence": "",
+     "reasoning": "The narrative is silent regarding allergy or adverse effects to melatonin."
+    },
+    {
+     "criterion_idx": 9,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Allergy or severe adverse effects to any of the ingredients of the study product or placebo (e.g. lactose)",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention allergies or adverse effects to study ingredients."
+    },
+    {
+     "criterion_idx": 10,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Lactose intolerance",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not state whether the patient has lactose intolerance."
+    },
+    {
+     "criterion_idx": 11,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Pregnant",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention pregnancy status."
+    },
+    {
+     "criterion_idx": 12,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Breastfeeding",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention if the patient is breastfeeding."
+    },
+    {
+     "criterion_idx": 13,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Known liver disease",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention liver disease."
+    },
+    {
+     "criterion_idx": 14,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Ketogenic diet",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention the patient's diet."
+    },
+    {
+     "criterion_idx": 15,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Other drugs being used for sedation",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention any other drugs being used for sedation."
+    },
+    {
+     "criterion_idx": 16,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Immunosuppressive drugs",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention immunosuppressive drugs."
+    },
+    {
+     "criterion_idx": 17,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Known blood clotting abnormalities or who are on anticoagulant therapy (e.g. warfarin, blood thinners)",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention blood clotting abnormalities or anticoagulant therapy."
+    }
+   ],
+   "n_criteria": 18,
+   "seconds": 4.71,
+   "prompt_tokens": 1340,
+   "output_tokens": 1429
+  },
+  "2022_36|NCT00305799": {
+   "decisions": [
+    {
+     "criterion_idx": 0,
+     "section": "unknown",
+     "label": "unverifiable",
+     "criterion_quote": "Diagnosis of solid tumor",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention any diagnosis of a solid tumor."
+    },
+    {
+     "criterion_idx": 1,
+     "section": "unknown",
+     "label": "unverifiable",
+     "criterion_quote": "Received an oxaliplatin-containing chemotherapy regimen within the past 15 months",
+     "patient_evidence": "",
+     "reasoning": "The narrative makes no mention of chemotherapy or oxaliplatin."
+    },
+    {
+     "criterion_idx": 2,
+     "section": "unknown",
+     "label": "unverifiable",
+     "criterion_quote": "No known CNS metastases",
+     "patient_evidence": "",
+     "reasoning": "The narrative is silent regarding central nervous system metastases."
+    },
+    {
+     "criterion_idx": 3,
+     "section": "unknown",
+     "label": "unverifiable",
+     "criterion_quote": "No history of spinal injuries",
+     "patient_evidence": "",
+     "reasoning": "There is no mention of spinal injuries in the patient narrative."
+    },
+    {
+     "criterion_idx": 4,
+     "section": "unknown",
+     "label": "unverifiable",
+     "criterion_quote": "ECOG performance status 0-3",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not state the patient's ECOG performance status."
+    },
+    {
+     "criterion_idx": 5,
+     "section": "unknown",
+     "label": "unverifiable",
+     "criterion_quote": "No history of chronic renal failure",
+     "patient_evidence": "",
+     "reasoning": "Renal function and chronic renal failure are not discussed in the narrative."
+    },
+    {
+     "criterion_idx": 6,
+     "section": "unknown",
+     "label": "unverifiable",
+     "criterion_quote": "No known HIV/AIDS",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not provide any information regarding HIV or AIDS status."
+    },
+    {
+     "criterion_idx": 7,
+     "section": "unknown",
+     "label": "unverifiable",
+     "criterion_quote": "See Disease Characteristics",
+     "patient_evidence": "",
+     "reasoning": "The criterion is a reference to disease characteristics, which are not detailed in terms of prior concurrent therapy requirements."
+    }
+   ],
+   "n_criteria": 8,
+   "seconds": 2.38,
+   "prompt_tokens": 1053,
+   "output_tokens": 572
+  },
+  "2022_47|NCT00130364": {
+   "decisions": [
+    {
+     "criterion_idx": 0,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Mild to moderate facial atopic dermatitis",
+     "patient_evidence": "",
+     "reasoning": "The patient narrative describes facial redness, papules, and pustules suggestive of rosacea or another condition, but atopic dermatitis is never mentioned."
+    },
+    {
+     "criterion_idx": 1,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Patients intolerant of, or dependent on, topical corticosteroids",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention any prior use of topical corticosteroids or tolerance/dependency status."
+    },
+    {
+     "criterion_idx": 2,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Concurrent skin diseases (infections)",
+     "patient_evidence": "",
+     "reasoning": "The narrative mentions papules and pustules on erythema, but does not explicitly state whether there are concurrent skin infections."
+    },
+    {
+     "criterion_idx": 3,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Immunocompromised",
+     "patient_evidence": "",
+     "reasoning": "The narrative states she is 'otherwise healthy' but does not mention her immune status regarding being immunocompromised."
+    },
+    {
+     "criterion_idx": 4,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Recently received phototherapy or systemic therapy",
+     "patient_evidence": "",
+     "reasoning": "The patient narrative does not mention any recent phototherapy or systemic therapy."
+    }
+   ],
+   "n_criteria": 5,
+   "seconds": 5.85,
+   "prompt_tokens": 982,
+   "output_tokens": 401
+  },
+  "2022_50|NCT01767909": {
+   "decisions": [
+    {
+     "criterion_idx": 0,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Fluent in English or Spanish",
+     "patient_evidence": "",
+     "reasoning": "The narrative does not mention the patient's language fluency."
+    },
+    {
+     "criterion_idx": 1,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Diagnosis of aMCI by Petersen criteria or probable AD by National Institute of Neurological and Communicative Diseases and Stroke/Alzheimer's Disease and Related Disorders Association (NINCDS-ADRDA) criteria",
+     "patient_evidence": "",
+     "reasoning": "The diagnosis was made using NIA-AA criteria, not NINCDS-ADRDA or Petersen criteria."
+    },
+    {
+     "criterion_idx": 2,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Mini Mental State Examination (MMSE) score at screening is greater than or equal to 20",
+     "patient_evidence": "",
+     "reasoning": "No MMSE score is provided in the narrative."
+    },
+    {
+     "criterion_idx": 3,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Clinical Dementia Rating is 0.5-1 at screening",
+     "patient_evidence": "",
+     "reasoning": "Clinical Dementia Rating score is not mentioned."
+    },
+    {
+     "criterion_idx": 4,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Logical Memory is less than or equal to 8 for 16 or more years of education, less than or equal to 4 for 8-15 years of education, less than or equal to 2 for 0-7 years of education. Scores measured at screening on Delayed Paragraph Recall (Paragraph A only) from the Wechsler Memory Scale-Revised",
+     "patient_evidence": "",
+     "reasoning": "Logical Memory scores are not mentioned."
+    },
+    {
+     "criterion_idx": 5,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Able to complete baseline assessments",
+     "patient_evidence": "",
+     "reasoning": "Baseline assessment completion ability is not discussed."
+    },
+    {
+     "criterion_idx": 6,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Modified Hachinski score of less than or equal to 4",
+     "patient_evidence": "",
+     "reasoning": "Modified Hachinski score is not stated."
+    },
+    {
+     "criterion_idx": 7,
+     "section": "inclusion",
+     "label": "satisfied",
+     "criterion_quote": "A study partner able to accompany the participant to most visits and answer questions about the participant",
+     "patient_evidence": "A 70-year-old man comes to the office accompanied by his wife.",
+     "reasoning": "The patient is accompanied by his wife, who answers questions and acts as a study partner."
+    },
+    {
+     "criterion_idx": 8,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "The study partner must have direct contact with the participant more than 2 days per week (minimum of 10 hours per week) and provide supervision of drug administration as needed",
+     "patient_evidence": "",
+     "reasoning": "The exact weekly contact hours and drug administration supervision duties are not specified."
+    },
+    {
+     "criterion_idx": 9,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Stable medical condition for 3 months prior to screening visit",
+     "patient_evidence": "",
+     "reasoning": "Medical stability duration is not stated."
+    },
+    {
+     "criterion_idx": 10,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Stable medications for 4 weeks prior to the screening and baseline visits",
+     "patient_evidence": "",
+     "reasoning": "Medication stability is not mentioned."
+    },
+    {
+     "criterion_idx": 11,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Stable use of permitted medications",
+     "patient_evidence": "",
+     "reasoning": "Permitted medications and their stability are not described."
+    },
+    {
+     "criterion_idx": 12,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "At least six years of education or work history",
+     "patient_evidence": "",
+     "reasoning": "Education level and work history are not provided."
+    },
+    {
+     "criterion_idx": 13,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Clinical laboratory values must be within normal limits or, if abnormal, must be judged to be clinically insignificant by the investigator",
+     "patient_evidence": "",
+     "reasoning": "Clinical laboratory values are not mentioned."
+    },
+    {
+     "criterion_idx": 14,
+     "section": "inclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Visual and auditory acuity adequate for neuropsychological testing",
+     "patient_evidence": "",
+     "reasoning": "Visual and auditory acuities are not reported."
+    },
+    {
+     "criterion_idx": 15,
+     "section": "exclusion",
+     "label": "satisfied",
+     "criterion_quote": "A diagnosis of dementia other than probable AD",
+     "patient_evidence": "The diagnosis of AD is made",
+     "reasoning": "The patient has probable AD, so he does not have a different type of dementia."
+    },
+    {
+     "criterion_idx": 20,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Diabetes (type 1 or type II) requiring pharmacologic treatment (including both insulin dependent and non-insulin dependent diabetes mellitus)",
+     "patient_evidence": "Medical history includes hypertension, hyperlipidemia, and type 2 diabetes mellitus.",
+     "reasoning": "The patient has type 2 diabetes mellitus, but the narrative does not state whether it requires pharmacologic treatment."
+    },
+    {
+     "criterion_idx": 21,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Current or past use of insulin or any other anti-diabetic medication",
+     "patient_evidence": "Medical history includes hypertension, hyperlipidemia, and type 2 diabetes mellitus.",
+     "reasoning": "The narrative states he has type 2 diabetes, but does not state whether he uses insulin or anti-diabetic medication."
+    },
+    {
+     "criterion_idx": 25,
+     "section": "exclusion",
+     "label": "satisfied",
+     "criterion_quote": "Pregnancy or possible pregnancy",
+     "patient_evidence": "A 70-year-old man comes to the office",
+     "reasoning": "The patient is a 70-year-old man, so pregnancy is not possible."
+    },
+    {
+     "criterion_idx": 28,
+     "section": "exclusion",
+     "label": "satisfied",
+     "criterion_quote": "Contraindications for MRI (claustrophobia, craniofacial metal implants of any kind, pacemakers)",
+     "patient_evidence": "MRI reveals diffuse cortical and hippocampal atrophy.",
+     "reasoning": "The patient successfully underwent an MRI, indicating no contraindications."
+    },
+    {
+     "criterion_idx": 29,
+     "section": "exclusion",
+     "label": "satisfied",
+     "criterion_quote": "Residence in a skilled nursing facility at screening",
+     "patient_evidence": "A 70-year-old man comes to the office accompanied by his wife.",
+     "reasoning": "The patient lives in the community and comes from home, not a skilled nursing facility."
+    },
+    {
+     "criterion_idx": 30,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Use of an investigational agent within two months or screening visit",
+     "patient_evidence": "",
+     "reasoning": "The patient narrative is completely silent regarding the use of any investigational agents."
+    },
+    {
+     "criterion_idx": 31,
+     "section": "exclusion",
+     "label": "unverifiable",
+     "criterion_quote": "Regular use of narcotics, anticonvulsants, medications with significant anticholinergic activity, antiparkinsonian medications or any other exclusionary medications",
+     "patient_evidence": "",
+     "reasoning": "The patient narrative does not mention medications related to narcotics, anticonvulsants, anticholinergics, or antiparkinsonians."
+    }
+   ],
+   "n_criteria": 32,
+   "seconds": 14.14,
+   "prompt_tokens": 2703,
+   "output_tokens": 2761
   }
  }
 }

@@ -1,0 +1,163 @@
+[
+ {
+  "id": "J0041",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0,
+   3,
+   21
+  ],
+  "reason": "Symptomatic unilateral bloody pleural effusion with biopsy-proven epithelioid tumor (mesothelioma-like) is a solid malignancy; prior thoracentesis allowed. Trial conditions mention metastatic cancer, which is the slight doubt."
+ },
+ {
+  "id": "J0042",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has a pharyngoesophageal (Zenker) diverticulum; the trial is about sunscreen for porfimer PDT phototoxicity in cancer/Barrett patients."
+ },
+ {
+  "id": "J0043",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has lichen planus; the trial is for arsenical palmar keratosis from contaminated water."
+ },
+ {
+  "id": "J0044",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   1,
+   0
+  ],
+  "reason": "Addison disease matches, but [1] excludes levothyroxine treatment (she takes it), and [0] needs diagnosis ≥12 months with stable dose for 3 months, while her therapy is just starting."
+ },
+ {
+  "id": "J0045",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   9,
+   3
+  ],
+  "reason": "Trial screens first-degree relatives for gastric cancer. The patient already has diffuse gastric adenocarcinoma, so [9] previous gastric cancer diagnosis excludes him. It could also be read as the wrong population (N)."
+ },
+ {
+  "id": "J0046",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "70-year-old with NIA-AA diagnosed AD: memory loss plus executive/orientation problems and functional decline meet the dementia criteria. Nothing contradicts the exclusions."
+ },
+ {
+  "id": "J0047",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "3-year-old with genetically confirmed achondroplasia, age 0-8, untreated, no other skeletal dysplasia. Standing ability is not stated, so treated as possibly met."
+ },
+ {
+  "id": "J0048",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has narcolepsy; the trial is melatonin for neurocognitive deficits in adult survivors of childhood cancer."
+ },
+ {
+  "id": "J0049",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Presentation suggests cataract; the trial studies open-angle glaucoma patients and controls with normal eye findings."
+ },
+ {
+  "id": "J0050",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has rosacea (papulopustular, telangiectasias); the trial is systemic metformin for melasma."
+ },
+ {
+  "id": "J0051",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Patient has sarcoidosis (noncaseating granulomas, hilar adenopathy, high ACE); the trial is for active SLE."
+ },
+ {
+  "id": "J0052",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "7-year-old with anaphylaxis after an insect sting; the trial is for mothers of premature newborns."
+ },
+ {
+  "id": "J0053",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "19-year-old with Kallmann-like hypogonadotropic hypogonadism; the trial is for 6-18-month infants with undescended or nonpalpable testis."
+ },
+ {
+  "id": "J0054",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Man with azoospermia fits Group 1. The testicular-abnormality exclusion applies only to Group 2. Doubt: the cause is already known (CBAVD) while the trial targets unexplained azoospermia."
+ },
+ {
+  "id": "J0055",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "19-year-old with a wrist ganglion cyst; the trial is HPV vaccine response in 9-17-year-old liver/kidney transplant recipients."
+ },
+ {
+  "id": "J0056",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   10,
+   0
+  ],
+  "reason": "Lichen planus could count as a retinoid-responsive disorder, but a fertile woman needs disease severe and recalcitrant to all standard therapy [10]. Hers is mild and untreated. N is also defensible."
+ },
+ {
+  "id": "J0057",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "Child at a first visit for short stature (Turner) fits the cohort. Location (Montpellier) and dates (2017-2018) are not stated, so treated as possibly met."
+ },
+ {
+  "id": "J0058",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   1
+  ],
+  "reason": "Adult with a current acute gout attack and no listed exclusions. Doubt: he presented to an emergency department rather than a GP, out-of-hours service or walk-in centre [1]."
+ },
+ {
+  "id": "J0059",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "9-year-old with Turner syndrome (45,X); the trial enrolls infants aged 6 weeks to 13 months with sex chromosome trisomies or polysomies."
+ },
+ {
+  "id": "J0060",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [
+   8
+  ],
+  "reason": "Age 39, acute first-MTP gout flare meets the inclusions. Doubt: his recurrent gouty arthritis on allopurinol might count as 'chronic gouty arthritis' under exclusion [8]."
+ }
+]

@@ -1,0 +1,150 @@
+[
+ {
+  "id": "J0101",
+  "label": "X",
+  "uncertain": false,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "She has osteoporosis and a vertebral compression fracture, but she is 55 and the trial requires age 60 or older."
+ },
+ {
+  "id": "J0102",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The sudden rash, wheezing, and hypotension after a suspected sting differ from the dermatitis studied in pediatric heart transplant recipients."
+ },
+ {
+  "id": "J0103",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The trial treats irritant diaper dermatitis. His rash affects the cheeks and upper extremities, and his diaper area is clear."
+ },
+ {
+  "id": "J0104",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The trial studies bleeding after cardiac surgery. Her bleeding followed a dental extraction and occurs in the setting of a broader bleeding tendency."
+ },
+ {
+  "id": "J0105",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her presenting problem is a dorsal wrist mass. The study enrolls patients undergoing breast reduction surgery."
+ },
+ {
+  "id": "J0106",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "Exertional syncope and septal hypertrophy fit the cardiac syncope profile. The broad cardiovascular-risk exclusion is ambiguous given the exertional episode and family history of sudden death."
+ },
+ {
+  "id": "J0107",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Her weakness, rash, and biopsy findings point to inflammatory muscle disease. The trial enrolls patients presenting with interstitial lung disease."
+ },
+ {
+  "id": "J0108",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   12
+  ],
+  "reason": "His iron overload makes the phlebotomy study relevant, but C282Y homozygosity explicitly excludes him. The trial primarily targets fatty liver disease."
+ },
+ {
+  "id": "J0109",
+  "label": "X",
+  "uncertain": true,
+  "deciding_criteria": [
+   2,
+   3,
+   22
+  ],
+  "reason": "The iron-overload study is relevant, but elevated transferrin saturation conflicts with the ferroportin definition, C282Y hemochromatosis supplies another cause, and abnormal iron studies rule out the normal-laboratory group."
+ },
+ {
+  "id": "J0110",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His bowel symptoms and biopsy point to Hirschsprung disease. The study concerns poor intestinal motility after neonatal gastroschisis repair."
+ },
+ {
+  "id": "J0111",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "His constipation and neurologic findings prompted evaluation for cauda equina syndrome. The trial treats anorectal dysfunction due to spina bifida."
+ },
+ {
+  "id": "J0112",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His unilateral effusion and suspicious pleural findings fit the diagnostic study. The biopsy suggests malignancy, but the text leaves it unclear whether the cause was established."
+ },
+ {
+  "id": "J0113",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His bilateral visual impairment limits driving and fits the listed eye-impairment criterion. The summary describes cohorts with specific causes that differ from his presentation."
+ },
+ {
+  "id": "J0114",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She presents with bleeding during a suspected abnormal pregnancy. The study evaluates hormone measurements as predictors of IVF outcomes in infertility patients."
+ },
+ {
+  "id": "J0115",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The weakness, rash, and muscle biopsy point to dermatomyositis, which is outside the study's rheumatoid arthritis and specified disease-control groups."
+ },
+ {
+  "id": "J0116",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "Sun-sensitive central facial redness and telangiectasias with papules and pustules favor rosacea. The study targets moderate to severe acne vulgaris affecting the face and back."
+ },
+ {
+  "id": "J0117",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The patient is an infant with confirmed Down syndrome. The study enrolls pregnant women for prenatal screening."
+ },
+ {
+  "id": "J0118",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The shin and oral lesions with sawtooth rete ridges point to lichen planus. The study evaluates acne vulgaris and enrolls healthy controls aged 18–25."
+ },
+ {
+  "id": "J0119",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "His inguinal hernia matches the condition named in the inclusion criterion. The summary specifies an infant surgical population, and he is 49."
+ },
+ {
+  "id": "J0120",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "She meets the age minimum and has osteoarthritis with knee pain and effusion. Radiographic confirmation and the walking-pain score are unspecified, and no exclusion is established."
+ }
+]

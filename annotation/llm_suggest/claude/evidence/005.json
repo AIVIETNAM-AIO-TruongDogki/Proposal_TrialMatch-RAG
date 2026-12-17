@@ -1,0 +1,182 @@
+[
+ {
+  "id": "E051",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "reason": "A's verdict depends on reading 'presbyopic' into the patient's age of 67; the text never says it. At that age the inference is near-certain. B cites only age and pregnancy, misses the non-presbyopic requirement [1], and returns 'not ruled out'."
+ },
+ {
+  "id": "E052",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both outputs correctly cite the pediatric age limit [0] against a 31-year-old patient. All quotes are verbatim, and the age criterion alone settles ineligibility."
+ },
+ {
+  "id": "E053",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The patient is 43, premenopausal, and has adenomyosis. The text says nothing on imaging, contraception or Pap smear, and missing information is not a violation. B treats the diagnosis as meeting the imaging criterion, but its 'not ruled out' verdict does not depend on that."
+ },
+ {
+  "id": "E054",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "The biopsy points to mesothelioma, a known cause of the effusion (exclusion [6]). A misses this and also overstates the CT as chest and abdomen. B's ineligible verdict relies on reading mesothelioma into the biopsy description; the text never names it."
+ },
+ {
+  "id": "E055",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "no",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Both outputs correctly use age 17 against the 18–65 limit [0]. Several of B's quotes are not about their criteria: OTC medicines cited for the injection criteria, and the opening sentence cited for worker's compensation. B also assumes the eczema is at the elbow, but the age criterion carries its verdict."
+ },
+ {
+  "id": "E056",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "reason": "The patient is 40, sexually active and has had no surgery, which points to childbearing potential (exclusion [3]). A misses this. B cites only 'A 40-year-old woman', and childbearing potential is inferred rather than stated; the decisive facts (no surgery, has children) are not quoted."
+ },
+ {
+  "id": "E057",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The text does not name the glucocorticoid. A treats that missing detail as a violation of the cortisone acetate criterion [1], which the rule forbids. B's 'not ruled out' fits the missing-information rule."
+ },
+ {
+  "id": "E058",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "yes",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "The trial is for healthy volunteers, and the patient has septal hypertrophy and syncope. A labels the patient healthy from age and sex alone and misses the cardiovascular exclusion [6]. B correctly cites [6] with the echocardiogram finding."
+ },
+ {
+  "id": "E059",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "Neither output cites any evidence; the quote checks are yes only because there are no quotes. 'Not ruled out' is plausible because the patient has Cushing syndrome and the other criteria are missing. No criterion clearly settles it: the dexamethasone contraindication [3] is vague."
+ },
+ {
+  "id": "E060",
+  "A": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "no",
+   "unstated_inference": "no",
+   "decisive_missed": "yes"
+  },
+  "B": {
+   "quote_exists": "yes",
+   "quote_relevant": "yes",
+   "quote_sufficient": "yes",
+   "unstated_inference": "no",
+   "decisive_missed": "no"
+  },
+  "reason": "A misreads exclusion [5]: the patient is bleeding now, so it has not been more than 7 days and the exclusion does not apply. A also misses the severity criterion. B correctly cites 40% FVIII activity, which is mild by the trial's own scale, against the severe-only requirement [0]."
+ }
+]

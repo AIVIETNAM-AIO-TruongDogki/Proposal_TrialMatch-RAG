@@ -1,0 +1,32 @@
+[
+ {
+  "id": "J0261",
+  "label": "E",
+  "uncertain": true,
+  "deciding_criteria": [],
+  "reason": "The symptomatic hiatal hernia matches the registry. Criterion [2] leaves some judgment about whether the documented hernia meets accepted indications for repair."
+ },
+ {
+  "id": "J0262",
+  "label": "E",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The boy has Duchenne muscular dystrophy and meets the age and sex requirements. His mutation status and screening walk distance are unstated."
+ },
+ {
+  "id": "J0263",
+  "label": "N",
+  "uncertain": true,
+  "deciding_criteria": [
+   0
+  ],
+  "reason": "The reaction is consistent with immediate hypersensitivity, but it began outdoors after a suspected sting. The study specifically targets reactions that occur in a perioperative setting."
+ },
+ {
+  "id": "J0264",
+  "label": "N",
+  "uncertain": false,
+  "deciding_criteria": [],
+  "reason": "The study evaluates contraception in healthy participants. The patient presents with an active skin and oral mucosal disorder."
+ }
+]
