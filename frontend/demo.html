@@ -13,6 +13,7 @@
   <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
   <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v2"/></symbol>
   <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8.5" ry="3.2"/><path d="M3.5 5v14a8.5 3.2 0 0 0 17 0V5m-17 7a8.5 3.2 0 0 0 17 0"/></symbol>
+  <symbol id="read" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
   <symbol id="criteria" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1.5"/><path d="M7.5 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M8 10l1.5 1.5L12 9m2.5 2H16m-8 5 1.5 1.5L12 15m2.5 2H16"/></symbol>
   <symbol id="rank" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7" stroke-width="3.4"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
@@ -126,17 +127,25 @@
         <span id="state"></span>
       </div>
       <ol id="steps" aria-label="Matching stages">
-        <li><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Extract profile</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#database"/></svg>Search trials</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#criteria"/></svg>Check criteria</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#rank"/></svg>Rank trials</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#user"/></svg>Profile</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#database"/></svg>Search</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#read"/></svg><span id="review-step">Review</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#rank"/></svg>Rank</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#criteria"/></svg>Details</li>
       </ol>
       <p id="progress" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="method-note">The model ranks trials by its overall judgement of each one. Separate criterion checks explain the top results without changing the order.</p>
       <p id="search-note" hidden></p>
       <div id="errors" role="alert"></div>
       <div id="empty">
         <h3>How to read the results</h3>
-        <dl class="key">
+        <dl class="key" id="whole-key">
+          <div><dt>Overall decision</dt><dd>How well the model thinks the case fits the trial. A clinician must review it.</dd></div>
+          <div><dt>Rationale</dt><dd>The model’s own explanation. It has not been verified.</dd></div>
+          <div><dt>Decisive criteria</dt><dd>Compare quotes that support or rule out a match. Each quote is checked against its source text.</dd></div>
+          <div id="detail-key"><dt>Criterion check</dt><dd>A separate review of every requirement. Look for disagreements with the overall decision.</dd></div>
+        </dl>
+        <dl class="key" id="criterion-key" hidden>
           <div><dt class="satisfied">Met</dt><dd>The case meets the requirement.</dd></div>
           <div><dt class="violated">Not met</dt><dd>The case conflicts with the requirement.</dd></div>
           <div><dt class="unverifiable">Unverifiable</dt><dd>The narrative lacks enough information.</dd></div>

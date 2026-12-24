@@ -30,7 +30,7 @@
 <main class="container manual" id="main">
   <div class="guide-intro">
     <h1>Demo guide</h1>
-    <p>For a first run, <a href="demo.html">open the demo</a>, pick a synthetic example and select <strong>Find matching trials</strong>. Wait for the final ranking before comparing results.</p>
+    <p>For a first run, <a href="demo.html">open the demo</a>, pick a synthetic example and select <strong>Find matching trials</strong>. Once ranks appear beside the trial IDs, you can compare results.</p>
   </div>
   <nav aria-label="On this page">
     <a href="#narrative">Writing a case</a>
@@ -58,14 +58,20 @@
       <ol>
         <li><strong>Extract profile.</strong> Gemini identifies facts in the text. Open <strong>Extracted profile</strong> to check them. “Negated” means the narrative explicitly rules something out.</li>
         <li><strong>Search trials.</strong> The hosted demo searches ClinicalTrials.gov using terms from the profile. It skips trials with unreadable criteria or an age or sex conflict.</li>
-        <li><strong>Check criteria.</strong> The model compares each requirement with the narrative. The verifier checks the quotes. Trial cards appear as the checks finish.</li>
-        <li><strong>Rank trials.</strong> Trials with a “Not met” result rank last. The others sort by the proportion of requirements met. The rank appears beside the trial ID when the order is final.</li>
+        <li><strong>Review trials.</strong> In the default hybrid mode, the model reads up to 10 trials in full. Cards appear as it finishes each one.</li>
+        <li><strong>Rank trials.</strong> Only the model’s overall judgements set the order. The ranking is final as soon as the numbers appear.</li>
+        <li><strong>Check individual criteria.</strong> The model reviews each requirement separately for the top 3 trials. These checks explain the results. A disagreement or a missing breakdown never changes the ranking.</li>
       </ol>
+      <p>If the connection drops before ranks appear, the results are partial. After ranking, you can still review the ordered list and any breakdowns already received.</p>
+      <p>Some servers run just one method. Whole-trial mode stops after ranking. Criterion mode checks each requirement and uses those checks to rank trials.</p>
     </section>
 
     <section id="evidence">
       <h2>Reading a trial card</h2>
-      <p>Read the assessment with its verified count. This counts criteria marked “Met” or “Not met” out of the total. Even a trial labelled “Potentially eligible” can have many unresolved criteria.</p>
+      <p>Start with the overall decision. “Potentially eligible” suggests a possible match. “Likely ineligible” suggests a conflict. “Insufficient information” means the model needs more facts. “Not assessed” means there is no usable decision.</p>
+      <p>The rationale is the model’s own wording and has not been verified. Open <strong>Decisive criteria</strong> to compare the trial and patient quotes. The model marks each pair as supporting or ruling out a match.</p>
+      <p>The verifier checks that each quote occurs in its source, ignoring case and differences in spacing. If either quote is missing, the card counts the withheld citation. A text match alone cannot verify the model’s interpretation.</p>
+      <p><strong>Criterion check.</strong> The bar shows all requirements. The verified count includes only “Met” and “Not met”. Even a promising trial may have many unresolved criteria. Review any disagreement with a clinician.</p>
       <dl class="key">
         <div><dt class="satisfied">Met</dt><dd>The narrative satisfies an inclusion requirement or shows that an exclusion does not apply.</dd></div>
         <div><dt class="violated">Not met</dt><dd>An inclusion requirement fails or an exclusion applies.</dd></div>
@@ -73,19 +79,19 @@
         <div><dt class="not_assessed">Not assessed</dt><dd>The model skipped the criterion or the verifier rejected the answer. It remains unresolved and cannot disqualify the patient.</dd></div>
       </dl>
       <p>Open <strong>Criterion evidence</strong> and compare the trial’s wording with the quoted passage from the patient narrative. Expand <strong>Unverifiable</strong> to see what’s missing. There may be no patient quote if the narrative says nothing about that requirement.</p>
-      <p>The verifier checks that each quote occurs in its source, ignoring case and differences in spacing. Read the passages yourself to judge whether they support the explanation.</p>
     </section>
 
     <section id="sources">
       <h2>Trial status and sources</h2>
       <p>Check the recruitment status and its source on each card. Select the trial ID to open the ClinicalTrials.gov record. Confirm current criteria and recruitment with the trial team.</p>
-      <p><strong>Live search.</strong> The free demo uses a lightweight ClinicalTrials.gov search for open trials. This can include trials that are still preparing to recruit or enrol by invitation. The study evaluates a different search method.</p>
+      <p><strong>Live search.</strong> The free demo searches ClinicalTrials.gov for open trials. This can include trials that are still preparing to recruit or enrol by invitation. The study did not evaluate this live search or the demo’s hybrid method.</p>
       <p><strong>Local search.</strong> The data note gives the date of the TREC snapshot used for trial criteria. Recruitment status can come from a live check. If that check fails or is disabled, the card shows the snapshot status, which may be outdated.</p>
     </section>
 
     <section id="budget">
       <h2>Daily budget and startup</h2>
-      <p>The demo shows the shared daily budget in Gemini calls. One search can use several calls for extraction and trial checks. If too few remain to start a search, try again after the budget resets at midnight UTC. An hourly limit also applies per IP address.</p>
+      <p>The daily budget shows how many Gemini calls remain and how many each search reserves. The default hybrid search reserves 14 calls, one for the profile, 10 for whole trials and 3 for breakdowns. The amount depends on the server settings.</p>
+      <p>If too few calls remain, try again after the shared budget resets at midnight UTC. An hourly limit also applies per IP address.</p>
       <p>On the free host, the first request after about 15 minutes of inactivity can take around 50 seconds while the server starts. These are hosting estimates. Give the page time to load before retrying.</p>
     </section>
 
@@ -112,7 +118,7 @@
       </details>
       <details>
         <summary>Can I change the case and run it again?</summary>
-        <p>Yes. Editing the narrative or choosing an example clears the previous results. Select <strong>Find matching trials</strong> to run a new search against the shared budget.</p>
+        <p>Yes. Editing the narrative clears the results, even during a search. Select <strong>Find matching trials</strong> to start a new search against the shared budget.</p>
       </details>
     </section>
     <a class="primary" href="demo.html">Open the demo</a>

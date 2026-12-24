@@ -71,12 +71,12 @@ def headline(n_criteria: int, n_satisfied: int, n_violated: int,
             f"verified — requires clinician review.")
 
 
-def trial_card(trial: dict, decisions: list[dict], score: float,
-               n_total: int | None = None, rejections: dict | None = None) -> dict:
-    """One ranked trial card, ready to JSON-serialize over SSE.
+def breakdown(decisions: list[dict], n_total: int | None = None,
+              rejections: dict | None = None) -> dict:
+    """Counts, headline and rows of an S5 (criterion-level) result.
 
-    `trial` is a dict from `store.get_trial()`. `decisions` is the verified
-    output of `reason.run_batch_trial()`. No Gemini call happens here.
+    `decisions` is the verified output of `reason.run_batch_trial()`. No Gemini
+    call happens here.
 
     `n_total` is the trial's total criterion count. Criteria without a
     surviving decision (skipped by the model, or a quote the verifier could
@@ -91,11 +91,6 @@ def trial_card(trial: dict, decisions: list[dict], score: float,
     total = max(n_total if n_total is not None else len(rows), len(rows))
     n_na = total - len(rows)
     return {
-        "nct_id": trial["nct_id"],
-        "title": trial.get("title") or "",
-        "phase": trial.get("phase") or "",
-        "status": trial.get("status") or "",
-        "score": score,
         "headline": headline(total, n_sat, n_vio, n_na),
         "n_criteria": total,
         "n_satisfied": n_sat,
@@ -105,3 +100,69 @@ def trial_card(trial: dict, decisions: list[dict], score: float,
         "not_assessed_reasons": dict(rejections or {}),
         "criteria": rows,
     }
+
+
+def _identity(trial: dict) -> dict:
+    return {k: trial.get(k) or "" for k in ("nct_id", "title", "phase", "status")}
+
+
+def trial_card(trial: dict, decisions: list[dict], score: float,
+               n_total: int | None = None, rejections: dict | None = None) -> dict:
+    """One ranked trial card from S5, ready to JSON-serialize over SSE.
+
+    `trial` is a dict from `store.get_trial()`; see `breakdown` for the rest.
+    """
+    return {**_identity(trial), "mode": "criterion", "score": score,
+            **breakdown(decisions, n_total, rejections)}
+
+
+DECISION_COPY = {
+    "likely_eligible": "Potentially eligible",
+    "likely_ineligible": "Likely ineligible",
+    "insufficient_information": "Insufficient information",
+}
+
+
+def whole_trial_card(trial: dict, rec: dict, crit: list[dict], score: float) -> dict:
+    """Card for an S4 (whole-trial) judgement, from `whole_trial.judge()`.
+
+    S4 returns one decision, a short rationale and up to five decisive criteria.
+    A decisive criterion is shown only if both quotes passed the same verbatim
+    checks as S5; the rest are counted in `n_decisive_unverified`. The rationale
+    is the model's own wording and is NOT checked, so the UI must say so.
+    """
+    sections = {c["idx"]: c.get("section") or "unknown" for c in crit}
+    cited = rec.get("decisive_criteria") or []
+    decisive = [{"criterion_idx": it["criterion_idx"],
+                 "section": sections[it["criterion_idx"]],
+                 "effect": it.get("effect"),
+                 "criterion_quote": it["criterion_quote"],
+                 "patient_evidence": it["patient_evidence"]}
+                for it, ok in zip(cited, rec.get("evidence_check") or [])
+                if ok["idx_valid"] and ok["criterion_quote_ok"] and ok["patient_evidence_ok"]]
+    valid = bool(rec.get("valid"))
+    return {
+        **_identity(trial), "mode": "whole", "score": score if valid else None,
+        "decision": rec["decision"] if valid else None,
+        "headline": DECISION_COPY[rec["decision"]] if valid else "Not assessed",
+        "rationale": rec.get("rationale") or "",
+        "decisive": decisive,
+        "n_decisive_unverified": len(cited) - len(decisive),
+        "n_criteria": len(crit),
+    }
+
+
+def trial_detail(nct_id: str, decisions: list[dict], n_total: int,
+                 rejections: dict, whole_decision: str | None) -> dict:
+    """S5 breakdown added to a card that S4 already ranked (demo mode "hybrid").
+
+    The two methods judge independently and can disagree. `conflict` says so
+    instead of hiding it; the ranking stays S4's either way.
+    """
+    out = {"nct_id": nct_id, **breakdown(decisions, n_total, rejections), "conflict": None}
+    if whole_decision == "likely_ineligible":
+        if not out["n_violated"]:
+            out["conflict"] = "no_violation_found"
+    elif whole_decision and out["n_violated"]:
+        out["conflict"] = "violations_found"
+    return out

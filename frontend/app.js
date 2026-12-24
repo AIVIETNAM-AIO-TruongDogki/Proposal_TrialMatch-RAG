@@ -15,6 +15,8 @@ const stepIcons = steps.map(step => step.querySelector("use").getAttribute("href
 let busy = false;
 let overBudget = false;
 let submittedText = null;
+let activeRequest = null;
+let settings = { reasoning: "hybrid" };
 
 const cases = {
   breast: "A 52-year-old woman has HER2-positive metastatic breast cancer with liver metastases. She previously received trastuzumab and paclitaxel. Imaging shows disease progression. ECOG performance status is 1. No known brain metastases.",
@@ -30,7 +32,6 @@ function element(tag, className, text) {
 }
 
 function updateControls() {
-  textarea.readOnly = busy;
   byId("clear").disabled = busy || !textarea.value;
   for (const button of examples) {
     button.disabled = busy;
@@ -53,12 +54,11 @@ async function refreshQuota() {
   const budget = byId("quota-bar");
   const meter = document.querySelector(".meter");
   try {
-    const { calls_used_today: used, daily_cap: cap, remaining } = await getJSON("/quota");
-    if (![used, cap, remaining].every(Number.isFinite)) throw new Error();
-    budget.textContent = `${used}/${cap} Gemini calls used today · ${remaining} left`;
+    const { calls_used_today: used, daily_cap: cap, remaining, calls_per_search: cost } = await getJSON("/quota");
+    if (![used, cap, remaining, cost].every(Number.isFinite)) throw new Error();
+    budget.textContent = `${used}/${cap} Gemini calls used today · ${remaining} left · ${cost} per search`;
     meter.style.setProperty("--used", Math.min(100, cap ? used / cap * 100 : 100) + "%");
-    // /match/stream reserves one extraction call plus LIVE_TOP_N (5).
-    overBudget = remaining < 6;
+    overBudget = remaining < cost;
   } catch {
     budget.textContent = "Today’s Gemini usage is unavailable.";
     meter.style.removeProperty("--used");
@@ -75,14 +75,37 @@ function snapshotLabel(iso) {
   });
 }
 
+function showMethod({ reasoning, trials_read: read, trials_detailed: detailed }) {
+  const criterion = reasoning === "criterion";
+  const hybrid = reasoning === "hybrid" && detailed !== 0;
+  byId("review-step").textContent = criterion ? "Criteria" : "Review";
+  steps[4].hidden = !hybrid;
+  byId("whole-key").hidden = criterion;
+  byId("criterion-key").hidden = !criterion;
+  byId("detail-key").hidden = !hybrid;
+  const trials = read ? `up to ${read} ${read === 1 ? "trial" : "trials"}` : "candidate trials";
+  const top = detailed ? `the top ${detailed}` : "the top results";
+  byId("method-note").textContent = criterion
+    ? `The model checks each requirement for ${trials} and ranks them by those checks.`
+    : `The model reads ${trials} in full. Only its overall judgements set the ranking.` +
+      (hybrid ? ` Separate criterion checks explain ${top} without changing the order.` : "");
+}
+
 async function loadMeta() {
   const mode = byId("mode");
   const note = byId("data-note");
   try {
     const meta = await getJSON("/meta");
+    if (["hybrid", "whole", "criterion"].includes(meta.reasoning)) {
+      settings = meta;
+      if (!results.childElementCount) showMethod(settings);
+    }
     if (meta.retrieval === "ctgov") {
       mode.textContent = "ClinicalTrials.gov live search";
-      note.textContent = "This lightweight search sends only profile terms to ClinicalTrials.gov. Your narrative stays out of the registry query. This is not the evaluated BM25 + dense retrieval pipeline over the TREC snapshot. Criterion checks are unchanged.";
+      note.textContent = "Only profile terms go to ClinicalTrials.gov. Your narrative stays out of the registry query. " +
+        (settings.reasoning === "hybrid"
+          ? "The study did not evaluate this live search or the demo’s hybrid method."
+          : "The study did not evaluate this live search.");
     } else if (meta.retrieval === "local" && meta.corpus_snapshot) {
       mode.textContent = "TREC snapshot · " + snapshotLabel(meta.corpus_snapshot);
       note.textContent = "Trial criteria come from the ClinicalTrials.gov snapshot. " +
@@ -144,10 +167,7 @@ const reasons = new Map([
   ["label_invalid", "Invalid assessment label"],
 ]);
 
-function criterionRow(row) {
-  const item = element("li", "criterion");
-  const [key, label] = outcomes.find(([key]) => key === row.label) || outcomes[2];
-  item.append(element("strong", "outcome " + key, label));
+function quotePair(row) {
   const quotes = element("div", "quotes");
   for (const [title, quote] of [["Trial criterion", row.criterion_quote], ["Patient narrative", row.patient_evidence]]) {
     const block = element("div");
@@ -156,7 +176,13 @@ function criterionRow(row) {
       : element("p", "missing", "No quote provided."));
     quotes.append(block);
   }
-  item.append(quotes);
+  return quotes;
+}
+
+function criterionRow(row) {
+  const item = element("li", "criterion");
+  const [key, label] = outcomes.find(([key]) => key === row.label) || outcomes[2];
+  item.append(element("strong", "outcome " + key, label), quotePair(row));
   if (key === "unverifiable") {
     item.append(element("p", "explanation", row.reasoning || "The available information cannot settle this criterion."));
   } else if (row.reasoning) item.append(element("p", "reasoning", row.reasoning));
@@ -190,6 +216,53 @@ function evidence(card) {
   return details;
 }
 
+function decisiveEvidence(rows) {
+  const details = element("details", "evidence decisive");
+  const summary = element("summary", "", "Decisive criteria");
+  const supporting = rows.filter(row => row.effect === "supports").length;
+  const excluding = rows.length - supporting;
+  const counts = [];
+  if (supporting) counts.push(`${supporting} supporting`);
+  if (excluding) counts.push(`${excluding} against`);
+  summary.append(element("span", "", counts.join(" · ")));
+
+  const list = element("ul");
+  for (const row of rows) {
+    const item = element("li", "criterion");
+    const supports = row.effect === "supports";
+    const section = row.section === "unknown" ? "Unspecified section" :
+      row.section === "inclusion" ? "Inclusion" : "Exclusion";
+    item.append(element("strong", supports ? "outcome satisfied" : "outcome violated",
+      supports ? "Supports a match" : "Rules out a match"),
+      element("span", "source", " · " + section), quotePair(row));
+    list.append(item);
+  }
+  details.append(summary, list);
+  return details;
+}
+
+function overallJudgement(card) {
+  const overall = element("div", "overall");
+  const decision = element("p", "decision");
+  const tone = { likely_eligible: "satisfied", likely_ineligible: "violated",
+    insufficient_information: "unverifiable" }[card.decision] || "not_assessed";
+  decision.append(element("span", "", "Overall"), element("strong", tone, card.headline));
+  overall.append(decision);
+  if (card.rationale) overall.append(element("p", "rationale", card.rationale));
+  const rows = card.decisive;
+  const note = card.rationale ? "Rationale in the model’s own words, unverified." : "No rationale provided.";
+  overall.append(element("p", "reasoning", note + (rows.length ? " Quotes checked against source text." : "")));
+  if (rows.length) overall.append(decisiveEvidence(rows));
+  const withheld = card.n_decisive_unverified;
+  if (withheld) {
+    overall.append(element("p", "not-assessed",
+      `${withheld} cited ${withheld === 1 ? "criterion" : "criteria"} withheld because a quote was missing from its source.`));
+  } else if (!rows.length) {
+    overall.append(element("p", "reasoning", "No decisive criteria cited."));
+  }
+  return overall;
+}
+
 function renderTrialCard(card) {
   const article = element("article", "trial-card");
   const top = element("div", "trial-top");
@@ -210,10 +283,19 @@ function renderTrialCard(card) {
   const source = "Status source: " + (card.status_source || "unknown") +
     (card.status_last_update ? " · Registry updated " + card.status_last_update : "");
   article.append(top, element("h3", "", card.title || "Untitled trial"), element("p", "source", source));
+  if (card.mode === "whole") {
+    article.append(overallJudgement(card), element("div", "breakdown"));
+  } else {
+    article.append(criterionHeadline(card), breakdown(card));
+  }
+  return article;
+}
+
+function criterionHeadline(card) {
   const headline = card.n_criteria ? card.headline : "No criteria available for assessment. Clinician review required.";
   // Separate the assessment, verified fraction and review notice for scanning.
   const summary = element("p", "headline");
-  const parts = headline.split(" — ");
+  const parts = headline.split(" \u2014 ");
   if (parts.length === 3) {
     const [assessment, fraction, review] = parts;
     summary.append(element("strong", "", assessment), element("span", "",
@@ -221,8 +303,11 @@ function renderTrialCard(card) {
   } else {
     summary.textContent = headline;
   }
-  article.append(summary);
+  return summary;
+}
 
+function breakdown(card) {
+  const content = document.createDocumentFragment();
   const bar = element("div", "bar");
   bar.setAttribute("aria-hidden", "true");
   const legend = element("ul", "legend");
@@ -235,17 +320,34 @@ function renderTrialCard(card) {
     }
     legend.append(element("li", key, count + " " + label));
   }
-  article.append(bar, legend);
+  content.append(bar, legend);
   if (card.n_not_assessed) {
     const note = element("div", "not-assessed",
       `No verified answer for ${card.n_not_assessed} of ${card.n_criteria} criteria. These remain unresolved and never disqualify a patient.`);
     for (const [key, count] of Object.entries(card.not_assessed_reasons || {})) {
       note.append(element("p", "", `${reasons.get(key) || key} (${count})`));
     }
-    article.append(note);
+    content.append(note);
   }
-  if (card.criteria.length) article.append(evidence(card));
-  return article;
+  if (card.criteria.length) content.append(evidence(card));
+  return content;
+}
+
+function showDetail(target, detail) {
+  const heading = element("h4", "", "Criterion check");
+  const checked = detail.n_satisfied + detail.n_violated;
+  heading.append(element("span", "", `${checked} of ${detail.n_criteria} criteria verified`));
+  target.replaceChildren(heading);
+  if (detail.conflict) {
+    const reason = detail.conflict === "violations_found"
+      ? "The overall judgement did not rule out a match, but the check found an unmet requirement."
+      : "The overall judgement was “Likely ineligible”, but the check found no unmet requirements.";
+    const warning = element("div", "not-assessed conflict");
+    warning.append(element("strong", "", "Assessments disagree."),
+      element("p", "", reason + " The ranking is unchanged. Review with a clinician."));
+    target.append(warning);
+  }
+  target.append(breakdown(detail));
 }
 
 // Minimal Server-Sent Events reader over fetch(): EventSource can only GET,
@@ -300,6 +402,7 @@ function setState(state, label) {
 }
 
 function resetResults() {
+  activeRequest?.abort();
   results.replaceChildren();
   byId("errors").replaceChildren();
   byId("facts").replaceChildren();
@@ -308,6 +411,7 @@ function resetResults() {
   byId("search-note").textContent = "";
   byId("unknown-note").hidden = true;
   submittedText = null;
+  showMethod(settings);
   setState("", "");
   setStep(-1, "");
 }
@@ -345,12 +449,12 @@ function showSearch(info) {
   note.classList.toggle("warning", Boolean(info.error));
   if (info.source === "ctgov_search") {
     note.textContent = info.error
-      ? `ClinicalTrials.gov search failed (${info.error}).`
+      ? "ClinicalTrials.gov search failed."
       : `ClinicalTrials.gov${info.query ? " · “" + info.query + "”" : ""} · ${info.found} open trials found, ${info.checked ?? info.found} checked, ${info.demographic_excluded} excluded by age or sex, ${info.no_criteria} without readable criteria.`;
   } else if (info.applied) {
     note.textContent = `ClinicalTrials.gov listed ${info.open} of ${info.checked} trials checked as open to patients.`;
   } else {
-    note.textContent = (info.error ? `Live status check failed (${info.error}). ` : "") +
+    note.textContent = (info.error ? "Live status check failed. " : "") +
       `Unfiltered trials. Recruitment status is from the ${info.corpus_snapshot} snapshot and may be outdated.`;
   }
 }
@@ -366,8 +470,14 @@ function fail(message) {
   reportError(message || "Search failed. Please try again.");
 }
 
-async function runMatch(narrative) {
+async function runMatch(narrative, signal) {
   const cards = new Map();
+  const pending = new Map();
+  let ranked = false;
+  let detailCount = 0;
+  let unavailable = 0;
+  let conflicts = 0;
+  let criterion;
   let total = 0;
   let skipped = 0;
   let searchError;
@@ -375,7 +485,75 @@ async function runMatch(narrative) {
   function updateProgress() {
     const processed = cards.size + skipped;
     if (processed >= total && cards.size) setStep(3, "Ranking trials…");
-    else setStep(2, `Checking criteria · ${processed} of ${total} trials processed`);
+    else {
+      const checks = criterion ?? (settings.reasoning === "criterion");
+      setStep(2, `${checks ? "Checking criteria" : "Reading whole trials"} · ${processed} of ${total} trials processed`);
+    }
+  }
+
+  function detailProgress() {
+    const received = detailCount - pending.size - unavailable;
+    const noun = detailCount === 1 ? "breakdown" : "breakdowns";
+    return `${received} of ${detailCount} ${noun} ready` +
+      (unavailable ? ` · ${unavailable} unavailable` : "") +
+      (conflicts ? ` · ${conflicts} ${conflicts === 1 ? "disagreement" : "disagreements"}` : "");
+  }
+
+  function rankTrials(order, detailIds = []) {
+    if (ranked) return;
+    ranked = true;
+    // Move the other cards around the focused card so its controls stay focused.
+    let anchor = document.activeElement.closest(".trial-card");
+    order.forEach((id, index) => {
+      const article = cards.get(id);
+      if (!article) return;
+      article.querySelector(".rank").textContent = "#" + (index + 1);
+      if (article === anchor) anchor = null;
+      else results.insertBefore(article, anchor);
+      const target = article.querySelector(".breakdown");
+      if (!target) return;
+      if (detailIds.includes(id)) {
+        pending.set(id, target);
+        target.append(element("p", "pending", "Checking individual criteria…"));
+      } else {
+        target.append(element("p", "overall-only", "Overall judgement only"));
+      }
+    });
+    detailCount = pending.size;
+    if (detailCount) {
+      steps[4].hidden = false;
+      setState("busy", "Ranked");
+      setStep(4, "Ranking final · " + detailProgress());
+    } else {
+      steps[4].hidden = true;
+      setStep(steps.length, "Ranking final");
+    }
+  }
+
+  function missingDetail(id) {
+    const target = pending.get(id);
+    if (!target) return;
+    target.replaceChildren(element("p", "not-assessed", "Criterion breakdown unavailable. Rank unchanged."));
+    pending.delete(id);
+    unavailable++;
+  }
+
+  function finish(elapsed) {
+    for (const id of pending.keys()) missingDetail(id);
+    const status = [`Ranking final · ${cards.size} ${cards.size === 1 ? "trial" : "trials"}`];
+    if (skipped) status.push(`${skipped} skipped`);
+    if (detailCount) status.push(detailProgress());
+    if (elapsed != null) status.push(`${elapsed}s`);
+    setState(unavailable || skipped ? "partial" : "done",
+      unavailable ? "Details incomplete" : skipped ? "Trials skipped" : "Complete");
+    setStep(unavailable ? 4 : steps.length, status.join(" · "));
+    steps[4].removeAttribute("aria-current");
+  }
+
+  function interrupted(message) {
+    if (!ranked) return fail(message);
+    finish();
+    reportError("The connection ended early. The ranking is final. Any missing breakdowns are marked below.");
   }
 
   const handlers = {
@@ -391,18 +569,40 @@ async function runMatch(narrative) {
       if (total) updateProgress();
     },
     trial_result(card) {
-      byId("unknown-note").hidden = false;
+      if (!cards.size) {
+        criterion = card.mode !== "whole";
+        if (criterion !== (settings.reasoning === "criterion")) {
+          showMethod({ reasoning: criterion ? "criterion" : "hybrid", trials_read: total });
+        }
+        byId("unknown-note").hidden = !criterion;
+      }
       const article = renderTrialCard(card);
       cards.set(card.nct_id, article);
       results.append(article);
       updateProgress();
     },
-    trial_error({ message }) {
+    trial_error() {
       skipped++;
-      reportError("One trial was skipped. " + message);
+      reportError("One trial was skipped because its assessment failed.");
       updateProgress();
     },
-    done({ ranked, elapsed_seconds }) {
+    ranking({ ranked, detail_ids }) {
+      rankTrials(ranked, detail_ids);
+    },
+    trial_detail(detail) {
+      const target = pending.get(detail.nct_id);
+      if (!target) return;
+      byId("unknown-note").hidden = false;
+      showDetail(target, detail);
+      if (detail.conflict) conflicts++;
+      pending.delete(detail.nct_id);
+      setStep(4, "Ranking final · " + detailProgress());
+    },
+    detail_error({ nct_id }) {
+      missingDetail(nct_id);
+      setStep(4, "Ranking final · " + detailProgress());
+    },
+    done({ ranked: order, elapsed_seconds }) {
       if (searchError) {
         fail(searchError === "no condition extracted from the narrative"
           ? "Check that the narrative includes a condition, then try again."
@@ -418,45 +618,43 @@ async function runMatch(narrative) {
         }
         return;
       }
-      // The stream arrives in completion order. Only done.ranked supplies ranks.
-      const focused = results.contains(document.activeElement) && document.activeElement;
-      ranked.forEach((id, index) => {
-        const article = cards.get(id);
-        if (!article) return;
-        article.querySelector(".rank").textContent = "#" + (index + 1);
-        results.append(article);
-      });
-      if (focused) focused.focus();
-      setState("done", skipped ? "With errors" : "Complete");
-      setStep(4, `${cards.size} ${cards.size === 1 ? "trial" : "trials"} ranked in ${elapsed_seconds}s${skipped ? " · " + skipped + " skipped" : ""}`);
+      // Criterion-only searches supply the order at completion.
+      if (!ranked) rankTrials(order);
+      finish(elapsed_seconds);
     },
     error({ message }) {
-      if (message?.includes("het ngan sach")) fail("The daily Gemini budget is exhausted. Try again tomorrow.");
+      if (ranked) interrupted();
+      else if (message?.includes("het ngan sach")) fail("The daily Gemini budget is exhausted. Try again tomorrow.");
       else if (message?.includes("vuot gioi han request")) fail("Hourly search limit reached. Please try again later.");
       else if (message?.includes("demo dang ban")) fail("The demo is busy. Please try again in a few seconds.");
-      else fail(message);
+      else fail();
     },
   };
 
-  const response = await fetch(API_BASE + "/match/stream", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
-    body: JSON.stringify({ narrative }),
-  });
-  if (!response.ok || !response.body) {
-    fail(`Request failed (HTTP ${response.status}). Please try again.`);
-    return;
-  }
-  for await (const { event, data } of readSSE(response)) {
-    if (textarea.value !== submittedText) {
-      resetResults();
+  try {
+    const response = await fetch(API_BASE + "/match/stream", {
+      method: "POST", signal,
+      headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+      body: JSON.stringify({ narrative }),
+    });
+    if (!response.ok || !response.body) {
+      fail(`Request failed (HTTP ${response.status}). Please try again.`);
       return;
     }
-    if (!Object.hasOwn(handlers, event)) continue;
-    handlers[event](JSON.parse(data));
-    if (event === "done" || event === "error") return;
+    for await (const { event, data } of readSSE(response)) {
+      if (signal.aborted) return;
+      if (textarea.value !== submittedText) {
+        resetResults();
+        return;
+      }
+      if (!Object.hasOwn(handlers, event)) continue;
+      handlers[event](JSON.parse(data));
+      if (event === "done" || event === "error") return;
+    }
+    if (!signal.aborted) interrupted("The stream ended unexpectedly. Please try again.");
+  } catch {
+    if (!signal.aborted) interrupted("Could not read the trial search response. Check your connection and try again.");
   }
-  fail("The stream ended unexpectedly. Please try again.");
 }
 
 form.addEventListener("submit", async event => {
@@ -479,11 +677,11 @@ form.addEventListener("submit", async event => {
     matches.focus({ preventScroll: true });
     matches.scrollIntoView({ block: "start" });
   }
+  activeRequest = new AbortController();
   try {
-    await runMatch(narrative);
-  } catch {
-    fail("Could not read the trial search response. Check your connection and try again.");
+    await runMatch(narrative, activeRequest.signal);
   } finally {
+    activeRequest = null;
     busy = false;
     updateControls();
     refreshQuota();

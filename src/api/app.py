@@ -28,8 +28,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sse_starlette.sse import EventSourceResponse
 
-from src.api.pipeline import (CORPUS_SNAPSHOT_DATE, LIVE_TOP_N, MAX_NARRATIVE_CHARS,
-                              RECRUITING_ONLY, run_match)
+from src.api.pipeline import (CALLS_PER_SEARCH, CORPUS_SNAPSHOT_DATE, DETAIL_N, LIVE_TOP_N,
+                              MAX_NARRATIVE_CHARS, REASONING, RECRUITING_ONLY, run_match)
 from src.api.state import RETRIEVAL, AppState
 
 DAILY_CAP = int(os.environ.get("DEMO_GEMINI_DAILY_CAP", "150"))
@@ -76,18 +76,19 @@ if not FRONTEND_DIR:
 
 @app.get("/quota")
 async def quota_status(request: Request):
-    return app.state.trialmatch.quota.status()
+    return {**app.state.trialmatch.quota.status(), "calls_per_search": CALLS_PER_SEARCH}
 
 
 @app.get("/meta")
 async def meta():
     """Static facts the UI must show next to any result."""
+    reasoning = {"reasoning": REASONING, "trials_read": LIVE_TOP_N, "trials_detailed": DETAIL_N}
     if RETRIEVAL == "ctgov":
-        return {"retrieval": "ctgov", "corpus_snapshot": None,
+        return {**reasoning, "retrieval": "ctgov", "corpus_snapshot": None,
                 "corpus_source": "ClinicalTrials.gov API v2, searched at query time",
                 "recruiting_filter": True,
                 "status_source": "ClinicalTrials.gov API v2, at query time"}
-    return {"retrieval": "local","corpus_snapshot": CORPUS_SNAPSHOT_DATE,
+    return {**reasoning, "retrieval": "local", "corpus_snapshot": CORPUS_SNAPSHOT_DATE,
             "corpus_source": "ClinicalTrials.gov snapshot (TREC Clinical Trials 2021/2022)",
             "recruiting_filter": RECRUITING_ONLY,
             "status_source": "ClinicalTrials.gov API v2, checked at query time"
@@ -124,7 +125,7 @@ async def match_stream(request: Request, body: MatchRequest):
                             f"co chu dich cua demo"})}
             return
 
-        ok, why = state.quota.reserve(ip, estimated_calls=1 + LIVE_TOP_N)
+        ok, why = state.quota.reserve(ip, estimated_calls=CALLS_PER_SEARCH)
         if not ok:
             yield {"event": "error", "data": json.dumps({"message": why})}
             return
@@ -133,14 +134,15 @@ async def match_stream(request: Request, body: MatchRequest):
             yield {"event": "error", "data": json.dumps(
                 {"message": "demo dang ban, thu lai sau vai giay"})}
             return
+        usage: dict = {}
         try:
-            async for name, payload in run_match(state, narrative):
-                if name == "done":
-                    state.quota.commit(ip, payload.get("gemini_calls", 0))
+            async for name, payload in run_match(state, narrative, usage):
                 yield {"event": name, "data": json.dumps(payload, ensure_ascii=False)}
         except Exception as e:  # noqa: BLE001 — surface the error over SSE instead of a bare 500
             yield {"event": "error", "data": json.dumps({"message": str(e)})}
         finally:
+            # Also on a disconnect or an error: those calls were spent too.
+            state.quota.commit(ip, usage.get("calls", 0))
             await state.concurrency.release()
 
     return EventSourceResponse(event_gen())

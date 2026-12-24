@@ -166,7 +166,13 @@ PYTHONPATH=. .venv/bin/python -m uvicorn src.api.app:app --port 8000 --no-access
 python -m http.server 8080 --directory frontend
 ```
 
-Runs the real pipeline live for any typed-in narrative, streaming progress over SSE.
+Runs live for any typed-in narrative, streaming progress over SSE. By default
+(`DEMO_REASONING=hybrid`) one whole-trial judgement (S4) ranks 10 retrieved trials, then the
+criterion-level method (S5) explains the top 3; S5 never changes the ranking, and a card says so when
+the two disagree. One search costs about 14 Gemini calls (`DEMO_TOP_N`, `DEMO_DETAIL_N`). S4 and S5
+were evaluated separately in specs/12, not this combination. `whole` and `criterion` run one method
+only. The hosted demo also replaces BM25 + dense retrieval with a live ClinicalTrials.gov search
+(`DEMO_RETRIEVAL=ctgov`), because the indexes do not fit a 512 MB host.
 Rate-limited/budget-capped (`src/api/quota.py`) — it's a real quota consumer. CORS is open by
 default (`DEMO_CORS_ORIGINS` env var to restrict it). Decision support only, never a bare "eligible".
 

@@ -23,9 +23,24 @@ from src.api import ctgov
 from src.corpus import store
 from src.extraction import extract, gemini, query
 from src.generation import render
-from src.reasoning import aggregate, reason
+from src.reasoning import aggregate, reason, whole_trial
 
-LIVE_TOP_N = 5             # separate from reason.TOP_N=20 (research) — a UX/latency knob
+# How the LLM reads the retrieved trials (specs/12 compares the two methods):
+#   "hybrid"    S4 (one whole-trial judgement, 1 call per trial) ranks LIVE_TOP_N
+#               trials, then S5 (one label per criterion, 1+ calls per trial)
+#               explains the DETAIL_N best ones. S5 never changes the ranking: in
+#               the controlled study S4 ranked better in all three years.
+#   "whole"     S4 only.    "criterion"  S5 only (the demo before 2026-12).
+# The combination itself was not evaluated; only S4 and S5 separately were.
+REASONING = os.environ.get("DEMO_REASONING", "hybrid")
+if REASONING not in ("hybrid", "whole", "criterion"):
+    raise ValueError(f"DEMO_REASONING={REASONING!r}: expected hybrid, whole or criterion")
+# Trials the LLM reads; separate from the research window of 20 (UX/quota knob).
+LIVE_TOP_N = int(os.environ.get("DEMO_TOP_N", "5" if REASONING == "criterion" else "10"))
+DETAIL_N = int(os.environ.get("DEMO_DETAIL_N", "3")) if REASONING == "hybrid" else 0
+# Reserved per search: extraction + reading + details. A trial with more than
+# reason.MAX_CRIT_PER_CALL criteria costs extra S5 calls; commit() counts those.
+CALLS_PER_SEARCH = 1 + LIVE_TOP_N + DETAIL_N
 MAX_NARRATIVE_CHARS = 4000  # demo cap: bounds prompt size and quota per request
 RRF_K = 60                  # winning config from Phase 6
 RRF_WEIGHTS = [0.5, 0.5]    # w_lex — winning config from Phase 6
@@ -44,7 +59,8 @@ RECRUITING_ONLY = os.environ.get("DEMO_RECRUITING_ONLY", "1") != "0"
 STATUS_POOL = 300
 
 
-async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
+async def run_match(state, narrative: str, usage: dict | None = None
+                    ) -> AsyncIterator[tuple[str, dict]]:
     """Async generator: yields (event_name, payload) per step.
 
     A single trial's failure (`trial_error`) doesn't cancel the whole request
@@ -53,17 +69,19 @@ async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
     rather than aborting, exactly like `query.main()` does for a topic with a
     failed profile.
 
-    The `done` event's payload carries `gemini_calls` — the caller (app.py)
-    uses this for `quota.commit()`, since it's the ACTUAL call count,
-    different from the estimate used at `quota.reserve()`.
+    `usage["calls"]` counts Gemini calls as they are LAUNCHED, so the caller
+    (app.py) can charge the quota even if the client disconnects or a step
+    fails: a call already running in a thread cannot be taken back. It is the
+    actual count, different from the estimate used at `quota.reserve()`.
     """
     request_id = uuid.uuid4().hex[:12]
     t0 = time.time()
-    n_gemini_calls = 0
+    usage = {} if usage is None else usage
+    usage["calls"] = 0
 
     yield "stage", {"stage": "extracting"}
+    usage["calls"] += 1
     clean, dropped, _meta = await asyncio.to_thread(extract.extract_one, narrative)
-    n_gemini_calls += 1
     yield "profile", {"profile": clean, "dropped": dropped}
 
     yield "stage", {"stage": "retrieving"}
@@ -81,25 +99,51 @@ async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
             state, request_id, clean, narrative)
     yield "candidates", {"nct_ids": ranked, "status_filter": status_filter}
 
-    async def reason_one(nct: str) -> tuple[str, list[dict], int, int, dict]:
+    async def by_criterion(nct: str) -> tuple[str, list[dict], int, dict]:
         crit = store.get_criteria(conn, nct)
         if not crit:
-            return nct, [], 0, 0, {}
+            return nct, [], 0, {}
+        usage["calls"] += -(-len(crit) // reason.MAX_CRIT_PER_CALL)
         rejections: dict[str, int] = {}
         kept, _meta = await asyncio.to_thread(
             reason.run_batch_trial, gemini.MODEL, request_id, nct, crit,
             narrative, conn, False, rejections, reason.MAX_CRIT_PER_CALL)
-        calls = -(-len(crit) // reason.MAX_CRIT_PER_CALL)
-        return nct, kept, calls, len(crit), rejections
+        return nct, kept, len(crit), rejections
 
-    tasks = [asyncio.create_task(reason_one(nct)) for nct in ranked]
+    async def by_trial(nct: str) -> tuple[str, dict, list[dict]]:
+        crit = store.get_criteria(conn, nct)
+        if not crit:
+            return nct, {}, []
+        usage["calls"] += 1
+        rec = await asyncio.to_thread(whole_trial.judge, conn, gemini.MODEL, nct,
+                                      crit, narrative)
+        return nct, rec, crit
+
+    read = by_criterion if REASONING == "criterion" else by_trial
+    tasks = [asyncio.create_task(read(nct)) for nct in ranked]
     scores: dict[str, float] = {}
+    decisions: dict[str, str | None] = {}
+    detailed: list[str] = []
     try:
-        async for event in _collect(tasks, conn, live_status, scores):
-            if event[0] == "_calls":
-                n_gemini_calls += event[1]
-            else:
-                yield event
+        async for event in _collect(tasks, conn, live_status, scores, decisions):
+            yield event
+
+        # Ties (e.g. two disqualified trials) keep retrieval order.
+        final_order = sorted(scores, key=lambda n: (-scores[n], ranked.index(n)))
+        detail_ids = final_order[:DETAIL_N]
+        if detail_ids:
+            yield "ranking", {"ranked": final_order, "detail_ids": detail_ids}
+            tasks = [asyncio.create_task(_tagged(nct, by_criterion(nct)))
+                     for nct in detail_ids]
+            for coro in asyncio.as_completed(tasks):
+                nct, out, error = await coro
+                if error:
+                    yield "detail_error", {"nct_id": nct, "message": error}
+                    continue
+                _, kept, n_total, rejections = out
+                detailed.append(nct)
+                yield "trial_detail", render.trial_detail(
+                    nct, kept, n_total, rejections, decisions.get(nct))
     finally:
         for t in tasks:
             t.cancel()
@@ -109,10 +153,17 @@ async def run_match(state, narrative: str) -> AsyncIterator[tuple[str, dict]]:
             except OSError:
                 pass
 
-    # Ties (e.g. two disqualified trials) keep retrieval order.
-    final_order = sorted(scores, key=lambda n: (-scores[n], ranked.index(n)))
-    yield "done", {"ranked": final_order, "elapsed_seconds": round(time.time() - t0, 1),
-                   "gemini_calls": n_gemini_calls}
+    yield "done", {"ranked": final_order, "detailed": detailed,
+                   "elapsed_seconds": round(time.time() - t0, 1),
+                   "gemini_calls": usage["calls"], "reasoning": REASONING}
+
+
+async def _tagged(nct: str, coro) -> tuple[str, tuple | None, str | None]:
+    """as_completed() loses which task failed; keep the trial id with the error."""
+    try:
+        return nct, await coro, None
+    except Exception as e:  # noqa: BLE001 — a failed explanation must not cancel the ranking
+        return nct, None, str(e)
 
 
 async def _retrieve_local(state, request_id: str, clean: dict | None, narrative: str
@@ -142,25 +193,31 @@ async def _retrieve_local(state, request_id: str, clean: dict | None, narrative:
         "corpus_snapshot": CORPUS_SNAPSHOT_DATE}
 
 
-async def _collect(tasks, conn, live_status: dict, scores: dict):
+async def _collect(tasks, conn, live_status: dict, scores: dict, decisions: dict):
     """Yield one card per trial as soon as its reasoning finishes."""
     for coro in asyncio.as_completed(tasks):
         try:
-            nct, kept, calls, n_total, rejections = await coro
+            nct, result, *rest = await coro
         except Exception as e:  # noqa: BLE001 — one bad trial must not cancel the whole request
             yield "trial_error", {"message": str(e)}
             continue
-        yield "_calls", calls
         trial = store.get_trial(conn, nct)
         if trial is None:
             continue
-        # Method v2 (specs/12 §4): a criterion with no surviving decision counts
-        # as unverifiable, so a trial is never ranked as disqualified just
-        # because its quotes failed verification.
-        score = aggregate.trial_score(kept, rule=AGG_RULE, n_total=n_total)
+        if isinstance(result, dict):        # S4 record from whole_trial.judge
+            # Same fallback as the study: an unparseable output scores 0.5.
+            score = result["eligibility_score"] if result.get("valid") else 0.5
+            decisions[nct] = result.get("decision")
+            card = render.whole_trial_card(trial, result, rest[0], score)
+        else:
+            n_total, rejections = rest
+            # Method v2 (specs/12 §4): a criterion with no surviving decision counts
+            # as unverifiable, so a trial is never ranked as disqualified just
+            # because its quotes failed verification.
+            score = aggregate.trial_score(result, rule=AGG_RULE, n_total=n_total)
+            card = render.trial_card(trial, result, score, n_total=n_total,
+                                     rejections=rejections)
         scores[nct] = score
-        card = render.trial_card(trial, kept, score, n_total=n_total,
-                                 rejections=rejections)
         live = live_status.get(nct)
         if live:
             card["status"] = live["status"] or card["status"]
