@@ -8,8 +8,9 @@ key's own free-tier quota. A transient error (429, 5xx) retries with the next
 key in rotation, up to len(KEYS) times; non-transient errors (bad auth, bad
 args) raise immediately since retrying would just repeat the same failure.
 With fewer than MIN_ATTEMPTS keys (the hosted demo has one), overload and
-network errors are still tried MIN_ATTEMPTS times. A 429 is not: on a single
-key it usually means the daily quota is gone, and waiting would not help.
+network errors are still tried MIN_ATTEMPTS times. So is a per-minute 429,
+after the wait Google asks for (free tier: 15 requests/minute, about one demo
+search). Any other 429 on the last key gives up: the daily quota is gone.
 
 Gemini's response_schema is an OpenAPI subset, not full JSON Schema:
 `additionalProperties` is rejected with a 400, but `minLength`/`enum`/
@@ -82,6 +83,16 @@ def _retry_delay_seconds(e: errors.APIError, default: float = 2.0, cap: float = 
     return default
 
 
+def _per_minute_limit(e: errors.APIError) -> bool:
+    """True if this 429 is the per-minute quota, which clears by itself."""
+    try:
+        return any("PerMinute" in str(v.get("quotaId", ""))
+                   for d in e.details.get("error", {}).get("details", [])
+                   for v in d.get("violations", []))
+    except (AttributeError, TypeError):
+        return False
+
+
 def _to_gemini_schema(node):
     """Strip `additionalProperties` from the schema tree — see module docstring."""
     if isinstance(node, dict):
@@ -129,8 +140,13 @@ def chat_json(model: str, system: str, user: str, schema: dict) -> tuple[dict | 
             last_err = e
             if e.code not in _RETRYABLE_CODES:
                 raise GeminiError(f"{model}: {e}") from e
-            if attempt == attempts or (e.code == 429 and attempt >= len(KEYS)):
+            if attempt == attempts:
                 break
+            if e.code == 429 and attempt >= len(KEYS):      # no fresh key left
+                if not _per_minute_limit(e):
+                    break
+                time.sleep(_retry_delay_seconds(e, cap=60.0) + 1)
+                continue
             time.sleep(_retry_delay_seconds(e))
             continue  # the cycle already advanced to the next key
         except httpx.TransportError as e:
