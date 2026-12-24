@@ -7,6 +7,9 @@ Keys rotate on EVERY call, not just on failure — this spreads load across each
 key's own free-tier quota. A transient error (429, 5xx) retries with the next
 key in rotation, up to len(KEYS) times; non-transient errors (bad auth, bad
 args) raise immediately since retrying would just repeat the same failure.
+With fewer than MIN_ATTEMPTS keys (the hosted demo has one), overload and
+network errors are still tried MIN_ATTEMPTS times. A 429 is not: on a single
+key it usually means the daily quota is gone, and waiting would not help.
 
 Gemini's response_schema is an OpenAPI subset, not full JSON Schema:
 `additionalProperties` is rejected with a 400, but `minLength`/`enum`/
@@ -40,6 +43,7 @@ load_dotenv()
 MODEL = "gemini-3.5-flash-lite"
 _RETRYABLE_CODES = {429, 500, 502, 503, 504}
 HTTP_TIMEOUT_MS = 90_000
+MIN_ATTEMPTS = 3
 
 
 class GeminiError(RuntimeError):
@@ -108,7 +112,8 @@ def chat_json(model: str, system: str, user: str, schema: dict) -> tuple[dict | 
     )
 
     last_err: Exception | None = None
-    for _ in range(len(KEYS)):
+    attempts = max(len(KEYS), MIN_ATTEMPTS)
+    for attempt in range(1, attempts + 1):
         key = next(_cycle)
         # kept alive — GC mid-call raises "client has been closed". The SDK
         # sets NO http timeout by default: one stalled connection blocked a
@@ -122,10 +127,12 @@ def chat_json(model: str, system: str, user: str, schema: dict) -> tuple[dict | 
                 model=model, contents=user, config=config)
         except errors.APIError as e:
             last_err = e
-            if e.code in _RETRYABLE_CODES:
-                time.sleep(_retry_delay_seconds(e))
-                continue  # the cycle already advanced to the next key
-            raise GeminiError(f"{model}: {e}") from e
+            if e.code not in _RETRYABLE_CODES:
+                raise GeminiError(f"{model}: {e}") from e
+            if attempt == attempts or (e.code == 429 and attempt >= len(KEYS)):
+                break
+            time.sleep(_retry_delay_seconds(e))
+            continue  # the cycle already advanced to the next key
         except httpx.TransportError as e:
             # Network-layer failure (DNS, connection, timeout) — happens
             # BEFORE reaching Google's server, so it's not errors.APIError and
@@ -133,7 +140,8 @@ def chat_json(model: str, system: str, user: str, schema: dict) -> tuple[dict | 
             # process. Treated as transient like 429/5xx: no retryDelay to
             # read (no response at all), so wait a fixed interval and retry.
             last_err = e
-            time.sleep(2.0)
+            if attempt < attempts:
+                time.sleep(2.0)
             continue
         elapsed = time.time() - t0
 

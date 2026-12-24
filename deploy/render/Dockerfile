@@ -15,7 +15,12 @@ COPY --chown=app prompts/ prompts/
 COPY --chown=app src/ src/
 COPY --chown=app frontend/ frontend/
 
-ENV DEMO_RETRIEVAL=ctgov \
+# FORWARDED_ALLOW_IPS: uvicorn must read the visitor's IP from X-Forwarded-For.
+# Without it every visitor has the proxy's IP and shares one hourly limit.
+# Render sets this for its Python runtime but not for Docker. The header can be
+# forged, so the daily cap stays the real guard on Gemini calls.
+ENV FORWARDED_ALLOW_IPS=* \
+    DEMO_RETRIEVAL=ctgov \
     DEMO_FRONTEND_DIR=frontend \
     DEMO_QUOTA_PATH=/tmp/demo_quota.json \
     PYTHONUNBUFFERED=1
